@@ -10,13 +10,13 @@ In a project that already uses shadcn/ui, add the theme once. It replaces your
 current colour tokens, so commit first:
 
 ```bash
-npx shadcn@latest add your-github-name/squish-ui/theme
+npx shadcn@latest add blankeistein/squish-ui/theme
 ```
 
 Then add components: `button`, `card`, `switch`, `radio-card` or `progress`.
 
 ```bash
-npx shadcn@latest add your-github-name/squish-ui/button
+npx shadcn@latest add blankeistein/squish-ui/button
 ```
 
 Adding a component without the theme step works, but keeps your existing
@@ -58,8 +58,8 @@ npm test                 # contrast checks across 220 seed colours
 npm run registry:build   # regenerate registry.json and app/theme.css
 ```
 
-Before publishing, set your repository in `lib/site.ts`, run
-`npm run registry:build`, and update the install command above.
+To publish a fork, set your repository in `lib/site.ts`, run
+`npm run registry:build`, and update the install commands above.
 
 ## License
 
