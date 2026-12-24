@@ -1,0 +1,66 @@
+# Squish UI
+
+Open source [shadcn/ui](https://ui.shadcn.com) components with real depth: every
+control drops when pressed and springs back. One seed colour recolours
+everything. Built on Base UI and Tailwind CSS v4.
+
+## Install
+
+In a project that already uses shadcn/ui, add the theme once. It replaces your
+current colour tokens, so commit first:
+
+```bash
+npx shadcn@latest add your-github-name/squish-ui/theme
+```
+
+Then add components: `button`, `card`, `switch`, `radio-card` or `progress`.
+
+```bash
+npx shadcn@latest add your-github-name/squish-ui/button
+```
+
+Adding a component without the theme step works, but keeps your existing
+colours, so edges may not match their fills.
+
+## Make it yours
+
+Open the site, pick a seed colour, depth and roundness, then choose **Copy
+theme** and replace the `:root` and `.dark` tokens in your CSS.
+
+Button labels are white by default, which looks playful but falls below the WCAG
+AA contrast of 4.5:1 on bright fills such as yellow. Turn off **White labels** to
+use dark text where it is needed for AA. All other text meets 4.5:1 for any seed.
+With white labels your seed colour is used exactly as picked, except very dark
+seeds, which are lightened so the edge stays visible. Dark mode may lighten a
+seed so it stands out from the page.
+
+| Token | Meaning |
+| --- | --- |
+| `--depth` | How far a control drops |
+| `--*-edge` | The darker side below each fill |
+| `--pop` | The contrasting second colour |
+
+To give your own element the same press, add `squish` and an edge colour:
+
+```tsx
+<button className="squish bg-primary [--edge:var(--primary-edge)]">Press</button>
+```
+
+The edge is a shadow, so it takes no layout space: leave at least `--depth` of
+room below.
+
+## Develop
+
+```bash
+npm install
+npm run dev              # site on localhost:3000
+npm test                 # contrast checks across 220 seed colours
+npm run registry:build   # regenerate registry.json and app/theme.css
+```
+
+Before publishing, set your repository in `lib/site.ts`, run
+`npm run registry:build`, and update the install command above.
+
+## License
+
+MIT. Not affiliated with shadcn/ui.

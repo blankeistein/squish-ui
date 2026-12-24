@@ -1,0 +1,223 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "squish-ui",
+  "homepage": "https://github.com/your-github-name/squish-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Squish theme",
+      "description": "Colour tokens, depth and the squish utilities.",
+      "cssVars": {
+        "theme": {
+          "color-primary-edge": "var(--primary-edge)",
+          "color-primary-text": "var(--primary-text)",
+          "color-pop": "var(--pop)",
+          "color-pop-foreground": "var(--pop-foreground)",
+          "color-pop-edge": "var(--pop-edge)",
+          "color-secondary-edge": "var(--secondary-edge)",
+          "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-destructive-edge": "var(--destructive-edge)",
+          "color-card-edge": "var(--card-edge)"
+        },
+        "light": {
+          "radius": "18px",
+          "depth": "5px",
+          "ease-squish": "linear(0, 0.45 10%, 1.14 28%, 1.05 42%, 0.97 56%, 1.01 74%, 1)",
+          "background": "#ebf5fe",
+          "foreground": "#0b293f",
+          "card": "#fdfdfd",
+          "card-foreground": "#0b293f",
+          "card-edge": "#b6d2ea",
+          "popover": "#fdfdfd",
+          "popover-foreground": "#0b293f",
+          "primary": "#ffb01f",
+          "primary-foreground": "#ffffff",
+          "primary-edge": "#c88703",
+          "primary-text": "#8e5f03",
+          "pop": "#249ff3",
+          "pop-foreground": "#ffffff",
+          "pop-edge": "#0174b8",
+          "secondary": "#c6e2fb",
+          "secondary-foreground": "#0b293f",
+          "secondary-edge": "#8fbade",
+          "muted": "#d8ebfb",
+          "muted-foreground": "#4b677e",
+          "accent": "#d8ebfb",
+          "accent-foreground": "#0b293f",
+          "destructive": "#d72630",
+          "destructive-foreground": "#ffffff",
+          "destructive-edge": "#990116",
+          "border": "#b6d2ea",
+          "input": "#6e90af",
+          "ring": "#bb7f0b"
+        },
+        "dark": {
+          "background": "#091a27",
+          "foreground": "#eaf3fb",
+          "card": "#14283a",
+          "card-foreground": "#eaf3fb",
+          "card-edge": "#28455e",
+          "popover": "#14283a",
+          "popover-foreground": "#eaf3fb",
+          "primary": "#ffb01f",
+          "primary-foreground": "#ffffff",
+          "primary-edge": "#c88703",
+          "primary-text": "#ffb01f",
+          "pop": "#249ff3",
+          "pop-foreground": "#ffffff",
+          "pop-edge": "#0174b8",
+          "secondary": "#2a4b66",
+          "secondary-foreground": "#eaf3fb",
+          "secondary-edge": "#133047",
+          "muted": "#1c3346",
+          "muted-foreground": "#9ab1c6",
+          "accent": "#1c3346",
+          "accent-foreground": "#eaf3fb",
+          "destructive": "#d72630",
+          "destructive-foreground": "#ffffff",
+          "destructive-edge": "#990116",
+          "border": "#28455e",
+          "input": "#547693",
+          "ring": "#ffb01f"
+        }
+      },
+      "css": {
+        "@keyframes squish-slide": {
+          "from": {
+            "translate": "-100%"
+          },
+          "to": {
+            "translate": "300%"
+          }
+        },
+        "@utility squish-edge": {
+          "box-shadow": "0 var(--depth) 0 0 var(--edge)"
+        },
+        "@utility squish-latched": {
+          "translate": "0 calc(var(--depth) / 2)",
+          "box-shadow": "0 calc(var(--depth) / 2) 0 0 var(--edge)"
+        },
+        "@utility squish": {
+          "position": "relative",
+          "touch-action": "manipulation",
+          "-webkit-tap-highlight-color": "transparent",
+          "box-shadow": "0 var(--depth) 0 0 var(--edge)",
+          "transition": "translate 320ms var(--ease-squish), scale 320ms var(--ease-squish), box-shadow 320ms var(--ease-squish), background-color 120ms, filter 120ms",
+          "&:active:not(:disabled, [data-disabled])": {
+            "translate": "0 var(--depth)",
+            "scale": "var(--squish-x, 1.02) var(--squish-y, 0.95)",
+            "box-shadow": "0 0 0 0 var(--edge)",
+            "transition-duration": "60ms"
+          },
+          "&:active:not(:disabled, [data-disabled])::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset": "calc(var(--depth) * -2) 0 auto",
+            "height": "calc(var(--depth) * 2)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--squish-x": "1 !important",
+            "--squish-y": "1 !important",
+            "transition": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A keycap that drops and springs back.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "your-github-name/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A raised surface with a solid edge.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "your-github-name/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A sliding keycap that stretches while held.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "your-github-name/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-card",
+      "type": "registry:ui",
+      "title": "Radio Card",
+      "description": "Large choices that stay pushed in.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "your-github-name/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/radio-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A chunky bar with a springy fill.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "your-github-name/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
