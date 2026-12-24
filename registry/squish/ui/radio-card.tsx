@@ -5,6 +5,8 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cn } from "cn"
 
+import { startPress } from "@/registry/squish/ui/pressable"
+
 function RadioCardGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (
     <RadioGroupPrimitive
@@ -18,6 +20,7 @@ function RadioCardGroup({ className, ...props }: RadioGroupPrimitive.Props) {
 function RadioCard({
   className,
   children,
+  onPointerDown,
   ...props
 }: Omit<RadioPrimitive.Root.Props, "children"> & {
   children?: React.ReactNode
@@ -25,6 +28,11 @@ function RadioCard({
   return (
     <RadioPrimitive.Root
       data-slot="radio-card"
+      data-press=""
+      onPointerDown={(event) => {
+        startPress(event)
+        onPointerDown?.(event)
+      }}
       className={cn(
         "group/radio-card squish flex cursor-pointer items-center gap-3 rounded-(--radius) border-2 border-border bg-card px-4 py-3 text-left text-card-foreground outline-none select-none [--edge:var(--card-edge)] [--squish-x:1] [--squish-y:0.985]",
         "hover:bg-accent focus-visible:outline-3 focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring",

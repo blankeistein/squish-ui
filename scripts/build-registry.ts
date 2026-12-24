@@ -13,7 +13,10 @@ type Css = { [key: string]: string | Css }
 
 const palette = generatePalette(DEFAULT_SEED)
 
-const PRESSED = "&:active:not(:disabled, [data-disabled])"
+// Components set data-press themselves (see pressable.tsx). Plain elements fall
+// back to :active, and so does the keyboard.
+const PRESSED =
+  "&:is([data-press=down], :active:not([data-press]), :active:focus-visible):not(:disabled, [data-disabled])"
 
 // Keep rules at most one level deep inside a utility. The shadcn CLI rewrites
 // deeper nesting into invalid selectors when it installs them.
@@ -35,12 +38,13 @@ const css: Css = {
     "-webkit-tap-highlight-color": "transparent",
     "box-shadow": "0 var(--depth) 0 0 var(--edge)",
     transition:
-      "translate 320ms var(--ease-squish), scale 320ms var(--ease-squish), box-shadow 320ms var(--ease-squish), background-color 120ms, filter 120ms",
+      "translate 340ms var(--ease-release), scale 340ms var(--ease-release), box-shadow 340ms var(--ease-release), background-color 120ms, filter 120ms",
     [PRESSED]: {
       translate: "0 var(--depth)",
-      scale: "var(--squish-x, 1.02) var(--squish-y, 0.95)",
+      scale: "var(--squish-x, 1.03) var(--squish-y, 0.92)",
       "box-shadow": "0 0 0 0 var(--edge)",
-      "transition-duration": "60ms",
+      // Down is instant. All of the motion is in the release.
+      transition: "none",
     },
     // The surface moves away from a pointer resting on its top rim. This keeps
     // that strip clickable, so the press is never lost.
@@ -73,9 +77,13 @@ const themeVars = {
 const root = {
   "ease-squish":
     "linear(0, 0.45 10%, 1.14 28%, 1.05 42%, 0.97 56%, 1.01 74%, 1)",
+  // Springier: only for the few pixels a pressed control travels.
+  "ease-release":
+    "linear(0, 0.62 9%, 1 17%, 1.3 30%, 1.12 42%, 0.92 56%, 0.98 68%, 1.03 80%, 1)",
 }
 
 const components = [
+  ["pressable", "Pressable", "Instant press handling for any control.", true],
   ["button", "Button", "A keycap that drops and springs back.", true],
   ["card", "Card", "A raised surface with a solid edge.", false],
   ["switch", "Switch", "A sliding keycap that stretches while held.", true],
@@ -115,7 +123,12 @@ const registry = {
         ...(usesBase ? ["@base-ui/react"] : []),
         ...(name === "button" ? ["class-variance-authority"] : []),
       ],
-      registryDependencies: [`${REPO}/theme`],
+      registryDependencies: [
+        `${REPO}/theme`,
+        ...(["button", "radio-card", "switch"].includes(name)
+          ? [`${REPO}/pressable`]
+          : []),
+      ],
       files: [
         { path: `registry/squish/ui/${name}.tsx`, type: "registry:ui" },
       ],

@@ -46,6 +46,9 @@ To give your own element the same press, add `squish` and an edge colour:
 <button className="squish bg-primary [--edge:var(--primary-edge)]">Press</button>
 ```
 
+That uses `:active`, which touch browsers apply late. For an instant press, use
+the `Pressable` button instead, or pass its `startPress` to `onPointerDown`.
+
 The edge is a shadow, so it takes no layout space: leave at least `--depth` of
 room below.
 

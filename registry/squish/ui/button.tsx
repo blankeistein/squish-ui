@@ -1,6 +1,8 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
+import type { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+
+import { Pressable } from "@/registry/squish/ui/pressable"
 
 const buttonVariants = cva(
   "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-(--radius) font-bold whitespace-nowrap outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 [&_.lucide]:stroke-[2.75]",
@@ -44,7 +46,7 @@ function Button({
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
-    <ButtonPrimitive
+    <Pressable
       data-slot="button"
       data-variant={variant}
       data-size={size}

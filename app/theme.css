@@ -64,6 +64,7 @@
 
 :root {
   --ease-squish: linear(0, 0.45 10%, 1.14 28%, 1.05 42%, 0.97 56%, 1.01 74%, 1);
+  --ease-release: linear(0, 0.62 9%, 1 17%, 1.3 30%, 1.12 42%, 0.92 56%, 0.98 68%, 1.03 80%, 1);
 }
 
 @theme inline {
@@ -116,14 +117,14 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   box-shadow: 0 var(--depth) 0 0 var(--edge);
-  transition: translate 320ms var(--ease-squish), scale 320ms var(--ease-squish), box-shadow 320ms var(--ease-squish), background-color 120ms, filter 120ms;
-  &:active:not(:disabled, [data-disabled]) {
+  transition: translate 340ms var(--ease-release), scale 340ms var(--ease-release), box-shadow 340ms var(--ease-release), background-color 120ms, filter 120ms;
+  &:is([data-press=down], :active:not([data-press]), :active:focus-visible):not(:disabled, [data-disabled]) {
     translate: 0 var(--depth);
-    scale: var(--squish-x, 1.02) var(--squish-y, 0.95);
+    scale: var(--squish-x, 1.03) var(--squish-y, 0.92);
     box-shadow: 0 0 0 0 var(--edge);
-    transition-duration: 60ms;
+    transition: none;
   }
-  &:active:not(:disabled, [data-disabled])::before {
+  &:is([data-press=down], :active:not([data-press]), :active:focus-visible):not(:disabled, [data-disabled])::before {
     content: "";
     position: absolute;
     inset: calc(var(--depth) * -2) 0 auto;
