@@ -13,6 +13,19 @@ test("utilities nest at most one level, or the shadcn CLI mangles them", () => {
           assert.equal(typeof value, "string", `${utility} > ${selector} > ${key}`)
 })
 
+test("focus outlines are visible despite outline-none", () => {
+  // Tailwind v4: outline-none also turns off focus-visible:outline-3, unless
+  // outline-solid turns the style back on.
+  for (const item of registry.items)
+    for (const { path } of item.files ?? []) {
+      const source = readFileSync(path, "utf8")
+      if (!source.includes("outline-none")) continue
+      const count = (s: string) => source.split(s).length - 1
+      assert.ok(count("focus-visible:outline-3") > 0, `${path} has no focus style`)
+      assert.equal(count("focus-visible:outline-3"), count("focus-visible:outline-solid"), path)
+    }
+})
+
 test("every registry file exists", () => {
   for (const item of registry.items)
     for (const file of item.files ?? []) assert.ok(existsSync(file.path), file.path)

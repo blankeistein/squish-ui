@@ -11,6 +11,7 @@ import {
 } from "@/lib/palette"
 import { DEFAULT_SEED, REPO } from "@/lib/site"
 import { Button } from "@/registry/squish/ui/button"
+import { Input } from "@/registry/squish/ui/input"
 import { Switch } from "@/registry/squish/ui/switch"
 
 import { CopyButton } from "./copy-button"
@@ -125,7 +126,7 @@ export function Playground() {
               />
             </label>
             <Field label="Seed colour">
-              <input
+              <Input
                 id="seed-hex"
                 value={hexDraft}
                 spellCheck={false}
@@ -136,7 +137,7 @@ export function Playground() {
                   if (hex) setSeed(hex)
                 }}
                 onBlur={() => setHexDraft(seed)}
-                className="h-12 w-full rounded-(--radius) border-2 border-input bg-background px-4 font-bold uppercase outline-none focus-visible:border-ring focus-visible:outline-3 focus-visible:outline-ring aria-invalid:border-destructive"
+                className="font-bold uppercase"
               />
             </Field>
           </div>

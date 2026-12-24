@@ -5,7 +5,7 @@ import { cn } from "cn"
 import { Pressable } from "@/registry/squish/ui/pressable"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-(--radius) font-bold whitespace-nowrap outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 [&_.lucide]:stroke-[2.75]",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-(--radius) font-bold whitespace-nowrap outline-none select-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 [&_.lucide]:stroke-[2.75]",
   {
     variants: {
       variant: {
@@ -24,13 +24,13 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-12 px-7 text-base",
-        xs: "h-7 gap-1.5 px-3.5 text-xs [--depth:3px] [&_svg:not([class*='size-'])]:size-3.5",
+        xs: "h-7 gap-1.5 px-3.5 text-xs [--depth:var(--depth-sm)] [&_svg:not([class*='size-'])]:size-3.5",
         sm: "h-9 gap-2 px-5 text-sm [&_svg:not([class*='size-'])]:size-4",
         lg: "h-14 gap-3 px-10 text-lg [&_svg:not([class*='size-'])]:size-6",
         // Icon buttons are wider by the depth, so face plus edge reads as a square.
         icon: "h-12 w-[calc(3rem+var(--depth))] [&_svg:not([class*='size-'])]:size-6",
         "icon-xs":
-          "h-7 w-[calc(1.75rem+var(--depth))] [--depth:3px] [&_svg:not([class*='size-'])]:size-4",
+          "h-7 w-[calc(1.75rem+var(--depth))] [--depth:var(--depth-sm)] [&_svg:not([class*='size-'])]:size-4",
         "icon-sm": "h-9 w-[calc(2.25rem+var(--depth))] [&_svg:not([class*='size-'])]:size-5",
         "icon-lg": "h-14 w-[calc(3.5rem+var(--depth))] [&_svg:not([class*='size-'])]:size-7",
       },

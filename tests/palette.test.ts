@@ -23,6 +23,7 @@ const TEXT: [string, string][] = [
   ["muted-foreground", "background"],
   ["muted-foreground", "card"],
   ["muted-foreground", "muted"],
+  ["muted-foreground", "secondary"],
   ["primary-text", "background"],
   ["primary-text", "card"],
   ["primary-text", "muted"],

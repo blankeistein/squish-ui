@@ -13,7 +13,8 @@ current colour tokens, so commit first:
 npx shadcn@latest add blankeistein/squish-ui/theme
 ```
 
-Then add components: `button`, `card`, `switch`, `radio-card` or `progress`.
+Then add components: `button`, `card`, `checkbox`, `input`, `progress`,
+`radio-card`, `switch` or `tabs`.
 
 ```bash
 npx shadcn@latest add blankeistein/squish-ui/button

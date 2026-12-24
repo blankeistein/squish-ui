@@ -23,7 +23,7 @@ function Switch({
       }}
       data-size={size}
       className={cn(
-        "peer group/switch relative inline-flex shrink-0 cursor-pointer items-start rounded-full border-2 border-input bg-input p-0.5 shadow-[inset_0_3px_0_rgb(0_0_0/0.16)] transition-colors outline-none after:absolute after:-inset-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-ring data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-8 data-[size=default]:w-14 data-[size=sm]:h-6 data-[size=sm]:w-10",
+        "peer group/switch relative inline-flex shrink-0 cursor-pointer items-start rounded-full border-2 border-input bg-input p-0.5 shadow-[inset_0_3px_0_rgb(0_0_0/0.16)] transition-colors outline-none after:absolute after:-inset-2 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-ring data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-8 data-[size=default]:w-14 data-[size=sm]:h-6 data-[size=sm]:w-10",
         className
       )}
       {...props}

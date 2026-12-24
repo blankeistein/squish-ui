@@ -5,9 +5,12 @@ import { HeartIcon, TrashIcon } from "lucide-react"
 import { REPO } from "@/lib/site"
 import { Button } from "@/registry/squish/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/squish/ui/card"
+import { Checkbox } from "@/registry/squish/ui/checkbox"
+import { Input } from "@/registry/squish/ui/input"
 import { Progress } from "@/registry/squish/ui/progress"
 import { RadioCard, RadioCardGroup, RadioCardTitle } from "@/registry/squish/ui/radio-card"
 import { Switch } from "@/registry/squish/ui/switch"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/squish/ui/tabs"
 
 import { CopyButton } from "./copy-button"
 
@@ -53,6 +56,82 @@ const ITEMS = [
             <TrashIcon />
           </Button>
         </div>
+      </div>
+    ),
+  },
+  {
+    name: "input",
+    title: "Input",
+    text: "Sunk into the page instead of raised above it, so nobody mistakes it for a button.",
+    demo: (
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="grid content-start gap-1.5 font-bold">
+          Name
+          <Input placeholder="Ada Lovelace" autoComplete="off" />
+        </label>
+        <label className="grid content-start gap-1.5 font-bold">
+          Email
+          <Input
+            type="email"
+            defaultValue="ada@example"
+            aria-invalid
+            aria-describedby="email-error"
+            autoComplete="off"
+          />
+          <span id="email-error" className="text-sm font-medium">
+            Add the ending, such as .com
+          </span>
+        </label>
+      </div>
+    ),
+  },
+  {
+    name: "checkbox",
+    title: "Checkbox",
+    text: "A small key that stays pushed in when ticked. Supports a mixed state for partly selected groups.",
+    demo: (
+      <div className="flex flex-wrap gap-x-8 gap-y-5 font-bold">
+        <label className="flex cursor-pointer items-center gap-3">
+          <Checkbox defaultChecked /> Oat milk
+        </label>
+        <label className="flex cursor-pointer items-center gap-3">
+          <Checkbox /> Extra shot
+        </label>
+        <label className="flex cursor-pointer items-center gap-3">
+          <Checkbox indeterminate /> Some toppings
+        </label>
+        <label className="flex items-center gap-3">
+          <Checkbox disabled /> Sold out
+        </label>
+      </div>
+    ),
+  },
+  {
+    name: "tabs",
+    title: "Tabs",
+    text: "One keycap slides under the label you pick. Also comes as a line, and works vertically.",
+    demo: (
+      <div className="grid gap-8 sm:grid-cols-2">
+        <Tabs defaultValue="day">
+          <TabsList>
+            <TabsTrigger value="day">Day</TabsTrigger>
+            <TabsTrigger value="week">Week</TabsTrigger>
+            <TabsTrigger value="month">Month</TabsTrigger>
+          </TabsList>
+          <TabsContent value="day">4 tasks today</TabsContent>
+          <TabsContent value="week">19 tasks this week</TabsContent>
+          <TabsContent value="month">62 tasks this month</TabsContent>
+        </Tabs>
+        <Tabs defaultValue="all">
+          <TabsList variant="line">
+            <TabsTrigger value="all">All</TabsTrigger>
+            <TabsTrigger value="open">Open</TabsTrigger>
+            <TabsTrigger value="done">Done</TabsTrigger>
+          </TabsList>
+          <TabsContent value="all">12 orders</TabsContent>
+          <TabsContent value="open">3 open orders</TabsContent>
+          <TabsContent value="done">9 finished orders</TabsContent>
+        </Tabs>
       </div>
     ),
   },

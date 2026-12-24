@@ -35,7 +35,7 @@ function RadioCard({
       }}
       className={cn(
         "group/radio-card squish flex cursor-pointer items-center gap-3 rounded-(--radius) border-2 border-border bg-card px-4 py-3 text-left text-card-foreground outline-none select-none [--edge:var(--card-edge)] [--squish-x:1] [--squish-y:0.985]",
-        "hover:bg-accent focus-visible:outline-3 focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring",
+        "hover:bg-accent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring",
         // A chosen card stays pushed halfway in, like a latched key.
         "data-checked:squish-latched data-checked:border-ring data-checked:[--edge:var(--ring)]",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",

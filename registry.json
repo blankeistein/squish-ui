@@ -23,6 +23,7 @@
         "light": {
           "radius": "18px",
           "depth": "5px",
+          "depth-sm": "calc(var(--depth) * 0.6)",
           "ease-squish": "linear(0, 0.45 10%, 1.14 28%, 1.05 42%, 0.97 56%, 1.01 74%, 1)",
           "ease-release": "linear(0, 0.62 9%, 1 17%, 1.3 30%, 1.12 42%, 0.92 56%, 0.98 68%, 1.03 80%, 1)",
           "background": "#ebf5fe",
@@ -43,7 +44,7 @@
           "secondary-foreground": "#0b293f",
           "secondary-edge": "#8fbade",
           "muted": "#d8ebfb",
-          "muted-foreground": "#4b677e",
+          "muted-foreground": "#48647b",
           "accent": "#d8ebfb",
           "accent-foreground": "#0b293f",
           "destructive": "#d72630",
@@ -72,7 +73,7 @@
           "secondary-foreground": "#eaf3fb",
           "secondary-edge": "#133047",
           "muted": "#1c3346",
-          "muted-foreground": "#9ab1c6",
+          "muted-foreground": "#a3bbd0",
           "accent": "#1c3346",
           "accent-foreground": "#eaf3fb",
           "destructive": "#d72630",
@@ -219,6 +220,67 @@
       "files": [
         {
           "path": "registry/squish/ui/radio-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A sunken field, the opposite of a button.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A small key that stays pushed in when ticked.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/pressable"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "One keycap slides under the active label.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/pressable"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/tabs.tsx",
           "type": "registry:ui"
         }
       ]

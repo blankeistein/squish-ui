@@ -199,7 +199,7 @@ export function generatePalette(
       muted,
       "muted-foreground": ensure(
         n.mutedForeground,
-        [background, card, muted],
+        [background, card, muted, secondary],
         4.5,
         n.away
       ),
@@ -243,6 +243,17 @@ export function generatePalette(
 export type Shape = { radius: number; depth: number }
 export const DEFAULT_SHAPE: Shape = { radius: 18, depth: 5 }
 
+/** Tokens that do not depend on the colour. */
+export const MOTION: Tokens = {
+  // Depth for small parts: checkboxes, tabs, tiny buttons.
+  "depth-sm": "calc(var(--depth) * 0.6)",
+  "ease-squish":
+    "linear(0, 0.45 10%, 1.14 28%, 1.05 42%, 0.97 56%, 1.01 74%, 1)",
+  // Springier: only for the few pixels a pressed control travels.
+  "ease-release":
+    "linear(0, 0.62 9%, 1 17%, 1.3 30%, 1.12 42%, 0.92 56%, 0.98 68%, 1.03 80%, 1)",
+}
+
 /** Token set as CSS, ready to paste into globals.css. */
 export function toCss({ light, dark }: Palette, shape: Shape = DEFAULT_SHAPE) {
   const lines = (tokens: Tokens) =>
@@ -253,6 +264,7 @@ export function toCss({ light, dark }: Palette, shape: Shape = DEFAULT_SHAPE) {
     `:root {`,
     `  --radius: ${shape.radius}px;`,
     `  --depth: ${shape.depth}px;`,
+    lines(MOTION),
     lines(light),
     `}`,
     ``,
