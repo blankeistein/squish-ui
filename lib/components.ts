@@ -5,6 +5,7 @@ export const COMPONENTS = [
   { name: "alert-dialog", title: "Alert Dialog", group: "Overlays", summary: "A question that needs an answer first." },
   { name: "avatar", title: "Avatar", group: "Display", summary: "A face or initials, alone or in a group." },
   { name: "badge", title: "Badge", group: "Display", summary: "A flat label, so it never looks pressable." },
+  { name: "breadcrumb", title: "Breadcrumb", group: "Navigation", summary: "The way back to where you came from." },
   { name: "button", title: "Button", group: "Actions", summary: "A keycap that drops and springs back." },
   { name: "card", title: "Card", group: "Display", summary: "A raised surface with a solid edge." },
   { name: "checkbox", title: "Checkbox", group: "Forms", summary: "A small key that stays pushed in when ticked." },
@@ -15,6 +16,7 @@ export const COMPONENTS = [
   { name: "field", title: "Field", group: "Forms", summary: "Label, help and error around any control." },
   { name: "input", title: "Input", group: "Forms", summary: "A sunken field, the opposite of a button." },
   { name: "label", title: "Label", group: "Forms", summary: "Names a control, and focuses it when pressed." },
+  { name: "pagination", title: "Pagination", group: "Navigation", summary: "One key per page, the current one lit up." },
   { name: "popover", title: "Popover", group: "Overlays", summary: "A small card next to the key that opened it." },
   { name: "progress", title: "Progress", group: "Feedback", summary: "A chunky bar with a springy fill." },
   { name: "radio-card", title: "Radio Card", group: "Forms", summary: "Large choices that stay pushed in." },
@@ -25,7 +27,8 @@ export const COMPONENTS = [
   { name: "slider", title: "Slider", group: "Forms", summary: "A small key that drops while you drag it." },
   { name: "spinner", title: "Spinner", group: "Feedback", summary: "Three dots that hop while you wait." },
   { name: "switch", title: "Switch", group: "Forms", summary: "A sliding keycap that stretches while held." },
-  { name: "tabs", title: "Tabs", group: "Display", summary: "One keycap slides under the active label." },
+  { name: "table", title: "Table", group: "Display", summary: "Rows and columns on a raised card." },
+  { name: "tabs", title: "Tabs", group: "Navigation", summary: "One keycap slides under the active label." },
   { name: "textarea", title: "Textarea", group: "Forms", summary: "A sunken field that grows as you type." },
   { name: "toast", title: "Toast", group: "Feedback", summary: "Stacking messages with status, action and swipe." },
   { name: "toggle", title: "Toggle", group: "Actions", summary: "A key that switches one thing on or off." },
@@ -34,4 +37,4 @@ export const COMPONENTS = [
 ] as const
 
 export type ComponentName = (typeof COMPONENTS)[number]["name"]
-export const GROUPS = ["Actions", "Forms", "Display", "Feedback", "Overlays"] as const
+export const GROUPS = ["Actions", "Forms", "Display", "Navigation", "Feedback", "Overlays"] as const

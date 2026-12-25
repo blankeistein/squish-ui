@@ -96,6 +96,18 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "Badge", name: "render", type: "ReactElement", text: "Renders this element instead of a span." },
     ],
   },
+  breadcrumb: {
+    text: "Shows where a page sits, with a link to every step above it. The links are flat, so they stay quieter than the buttons on the page.",
+    examples: [
+      { file: "breadcrumb-demo", title: "Preview" },
+      { file: "breadcrumb-menu", title: "Long paths", text: "Put the middle steps in a Dropdown Menu." },
+      { file: "breadcrumb-separator", title: "Another separator" },
+    ],
+    props: [
+      { on: "BreadcrumbLink", name: "render", type: "ReactElement", text: "Uses the link of your router, such as <Link href=\"/shop\" /> from Next.js." },
+      { on: "BreadcrumbSeparator", name: "children", type: "ReactNode", initial: "a chevron", text: "What to show between two steps." },
+    ],
+  },
   button: {
     text: "Drops by its full depth, flattens slightly, then springs back. It has the same variants and sizes as the shadcn/ui button, plus pop.",
     base: "button",
@@ -223,6 +235,22 @@ export const DOCS: Record<ComponentName, Doc> = {
       { file: "label-wrap", title: "Around a control", text: "Wrapped like this, you do not need htmlFor and id." },
     ],
   },
+  pagination: {
+    text: "A row of keys, one per page. The current page takes your theme colour. On phones the keys get smaller and Previous and Next lose their text.",
+    examples: [
+      { file: "pagination-demo", title: "Preview" },
+      { file: "pagination-state", title: "Without links", text: "Render buttons when the page lives in state instead of the address." },
+      { file: "pagination-simple", title: "Only previous and next" },
+    ],
+    props: [
+      { on: "PaginationLink", name: "isActive", type: "boolean", initial: "false", text: "Marks the current page." },
+      { on: "PaginationLink", name: "disabled", type: "boolean", initial: "false", text: "Greys it out and takes away its link. Also for PaginationPrevious and PaginationNext." },
+      { on: "PaginationLink", name: "size", type: "Button sizes", initial: '"icon"', text: "How big it is." },
+      { on: "PaginationLink", name: "render", type: "ReactElement", text: "Uses the link of your router, or a button." },
+      { on: "PaginationPrevious", name: "text", type: "string", initial: '"Previous"', text: "The label. PaginationNext has one too." },
+    ],
+    notes: ["When you translate the text, translate the aria-label too."],
+  },
   popover: {
     text: "A small card next to the key that opened it, for a few settings or a short explanation. The key stays pushed in while it is open.",
     base: "popover",
@@ -340,6 +368,18 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "Switch", name: "checked", type: "boolean", text: "Controls it from outside. Use defaultChecked to only set the start." },
       { on: "Switch", name: "onCheckedChange", type: "(checked: boolean) => void", text: "Runs when it changes." },
     ],
+  },
+  table: {
+    text: "Rows and columns on a raised card. When it is wider than the screen it scrolls sideways by itself.",
+    examples: [
+      { file: "table-demo", title: "Preview" },
+      { file: "table-selection", title: "Selecting rows", text: "Set data-state to selected on a row to colour it." },
+      { file: "table-card", title: "Inside a Card", text: "Put it straight in the Card, not in CardContent. It then runs from side to side without a frame of its own." },
+    ],
+    props: [
+      { on: "TableRow", name: "data-state", type: '"selected"', text: "Colours the row." },
+    ],
+    notes: ["Align numbers to the right and add tabular-nums, so the digits line up."],
   },
   tabs: {
     text: "One keycap slides under the label you pick.",

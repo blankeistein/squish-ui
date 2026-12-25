@@ -1,5 +1,14 @@
 import Link from "next/link"
-import { CheckIcon, CopyIcon, PencilIcon, ShareIcon, TrashIcon, XIcon } from "lucide-react"
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CopyIcon,
+  PencilIcon,
+  ShareIcon,
+  TrashIcon,
+  XIcon,
+} from "lucide-react"
 import { cn } from "cn"
 
 import { COMPONENTS, type ComponentName } from "@/lib/components"
@@ -13,8 +22,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/registry/squish/ui/card"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+} from "@/registry/squish/ui/pagination"
 
-/** Still pictures of components that only show themselves after a press. */
+/** Still pictures of components that only show after a press, or are too wide. */
 const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
   "alert-dialog": (
     <Card className="w-80">
@@ -46,6 +61,19 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
       <span className="flex h-11 items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] bg-secondary px-3"><CopyIcon /> Duplicate</span>
       <span className="flex h-11 items-center gap-2.5 px-3 text-destructive-text"><TrashIcon /> Delete</span>
     </Card>
+  ),
+  pagination: (
+    <Pagination>
+      <PaginationContent>
+        {[<ChevronLeftIcon key="previous" />, 1, 2, 3, <ChevronRightIcon key="next" />].map(
+          (page, index) => (
+            <PaginationItem key={index}>
+              <PaginationLink isActive={page === 2}>{page}</PaginationLink>
+            </PaginationItem>
+          )
+        )}
+      </PaginationContent>
+    </Pagination>
   ),
   popover: (
     <div className="flex flex-col items-center gap-3">
@@ -90,7 +118,7 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
 const SMALLER: Partial<Record<ComponentName, string>> = { field: "field-error" }
 
 /** Taller than the frame. They start at the top and run off the bottom. */
-const TALL = new Set<ComponentName>(["accordion", "card", "empty", "radio-card"])
+const TALL = new Set<ComponentName>(["accordion", "card", "empty", "radio-card", "table"])
 
 async function Thumbnail({ name }: { name: ComponentName }) {
   const still = STILLS[name]
