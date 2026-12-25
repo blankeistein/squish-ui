@@ -55,7 +55,7 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -66,3 +66,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Browser tests
+        run: npm run test:browser
+      # Download it from the run page, then: npx playwright show-report <folder>
+      - uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: browser-report
+          path: playwright-report
+          retention-days: 7
+          if-no-files-found: ignore

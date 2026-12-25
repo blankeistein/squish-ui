@@ -23,6 +23,7 @@ npm run dev              # site on localhost:3000
 | `examples` | The small examples in the docs |
 | `lib` | The component list, the docs text and the theme generator |
 | `app`, `components` | The website |
+| `tests` | Checks of the code, and browser tests in `tests/browser` |
 
 ## Change a component
 
@@ -65,7 +66,13 @@ npm test
 npm run lint
 npm run typecheck
 npm run build
+npm run test:browser     # after the build
 ```
+
+The browser tests press, drag and swipe in Chromium, on a computer and a phone
+screen. They also open every page to look for errors and things that do not fit.
+Install the browser once with `npx playwright install chromium`. When you fix a
+bug you can see or feel, add a test for it in `tests/browser`.
 
 GitHub runs the same checks on every pull request.
 

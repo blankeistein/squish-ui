@@ -10,6 +10,7 @@
     "registry:build": "tsx scripts/build-registry.ts",
     "docs:build": "tsx scripts/build-docs.mts",
     "test": "tsx --test tests/*.test.ts",
+    "test:browser": "playwright test",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

@@ -24,7 +24,7 @@ export async function Preview({ file, title, full }: Example) {
 
   return (
     <div className={FRAME}>
-      <div className="flex min-h-56 items-center justify-center px-5 py-10 sm:px-10">
+      <div data-preview={file} className="flex min-h-56 items-center justify-center px-5 py-10 sm:px-10">
         <Demo />
       </div>
       <CodePanel code={example.code} html={example.html} className="border-t-2 border-border" />
