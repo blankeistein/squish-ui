@@ -12,8 +12,10 @@ import {
 import { DEFAULT_SEED, REPO } from "@/lib/site"
 import { Button } from "@/registry/squish/ui/button"
 import { Input } from "@/registry/squish/ui/input"
+import { Slider } from "@/registry/squish/ui/slider"
 import { Switch } from "@/registry/squish/ui/switch"
 import { Toaster } from "@/registry/squish/ui/toast"
+import { TooltipProvider } from "@/registry/squish/ui/tooltip"
 
 import { CopyButton } from "./copy-button"
 import { Examples } from "./examples"
@@ -143,23 +145,23 @@ export function Playground() {
             </Field>
           </div>
           <Field label="Depth" value={`${shape.depth}px`}>
-            <input
+            <Slider
               id="depth"
-              type="range"
+              aria-label="Depth"
               min={0}
               max={10}
               value={shape.depth}
-              onChange={(e) => setShape({ ...shape, depth: +e.target.value })}
+              onValueChange={(depth) => setShape({ ...shape, depth })}
             />
           </Field>
           <Field label="Roundness" value={`${shape.radius}px`}>
-            <input
+            <Slider
               id="radius"
-              type="range"
+              aria-label="Roundness"
               min={0}
               max={28}
               value={shape.radius}
-              onChange={(e) => setShape({ ...shape, radius: +e.target.value })}
+              onValueChange={(radius) => setShape({ ...shape, radius })}
             />
           </Field>
           <div className="flex flex-col gap-2 text-sm font-bold">
@@ -202,7 +204,9 @@ export function Playground() {
               Copy theme install command
             </CopyButton>
           </div>
-          <Reference />
+          <TooltipProvider>
+            <Reference />
+          </TooltipProvider>
         </section>
       </main>
 

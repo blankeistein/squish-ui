@@ -35,6 +35,14 @@ import {
   RadioCardGroup,
   RadioCardTitle,
 } from "@/registry/squish/ui/radio-card"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/squish/ui/select"
+import { Slider } from "@/registry/squish/ui/slider"
 import { Switch } from "@/registry/squish/ui/switch"
 import { toast } from "@/registry/squish/ui/toast"
 
@@ -115,6 +123,8 @@ function CoffeeOrder() {
 function SavingsGoal() {
   const goal = 1200
   const [saved, setSaved] = React.useState(780)
+  const [weekly, setWeekly] = React.useState(35)
+  const weeks = Math.ceil((goal - saved) / weekly)
   const add = (n: number) => setSaved((s) => Math.min(goal, s + n))
   const done = saved >= goal
 
@@ -132,10 +142,23 @@ function SavingsGoal() {
           <ProgressLabel>Saved so far</ProgressLabel>
           <ProgressValue />
         </Progress>
-        <Progress value={40}>
-          <ProgressLabel>Days of saving</ProgressLabel>
-          <ProgressValue>{() => "36 of 90"}</ProgressValue>
-        </Progress>
+        <div>
+          <p className="flex justify-between gap-3 text-sm">
+            <span className="font-bold">${weekly} a week</span>
+            <span className="text-muted-foreground tabular-nums">
+              {done ? "Done" : `${weeks} ${weeks === 1 ? "week" : "weeks"} to go`}
+            </span>
+          </p>
+          <Slider
+            aria-label="Weekly saving"
+            getAriaValueText={(_, value) => `$${value} a week`}
+            min={10}
+            max={100}
+            step={5}
+            value={weekly}
+            onValueChange={setWeekly}
+          />
+        </div>
       </CardContent>
       <CardFooter className="mt-auto pb-1">
         {done ? (
@@ -164,10 +187,13 @@ const PLANTS = [
   { id: "turn", name: "Turn the cactus", detail: "Sundays", on: false },
 ]
 
+const RHYTHMS = ["Every day", "Every 3 days", "Every week", "Every 2 weeks"]
+
 function PlantReminders() {
   const [plants, setPlants] = React.useState(PLANTS)
   const [open, setOpen] = React.useState(false)
   const [name, setName] = React.useState("")
+  const [rhythm, setRhythm] = React.useState("Every week")
 
   function add(event: React.FormEvent) {
     event.preventDefault()
@@ -175,7 +201,7 @@ function PlantReminders() {
     if (!plant) return
     const id = `new-${Date.now()}`
     // The card has room for four, so the oldest makes way.
-    setPlants([...plants.slice(-3), { id, name: `Water the ${plant}`, detail: "Every week", on: true }])
+    setPlants([...plants.slice(-3), { id, name: `Water the ${plant}`, detail: rhythm, on: true }])
     setOpen(false)
     setName("")
     toast.add({ title: `Reminder set for the ${plant}`, type: "success" })
@@ -208,7 +234,7 @@ function PlantReminders() {
               <DialogHeader>
                 <DialogTitle>Add a plant</DialogTitle>
                 <DialogDescription>
-                  You get a watering reminder every week.
+                  Pick how often it needs water.
                 </DialogDescription>
               </DialogHeader>
               <label className="grid gap-1.5 font-bold">
@@ -220,6 +246,21 @@ function PlantReminders() {
                   autoComplete="off"
                 />
               </label>
+              <div className="grid gap-1.5 font-bold">
+                <span id="rhythm">Remind me</span>
+                <Select value={rhythm} onValueChange={(v) => setRhythm(v as string)}>
+                  <SelectTrigger aria-labelledby="rhythm" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {RHYTHMS.map((r) => (
+                      <SelectItem key={r} value={r}>
+                        {r}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
               <DialogFooter>
                 <Button type="submit" disabled={!name.trim()}>
                   Set reminder

@@ -10,7 +10,7 @@ everything. Built on Base UI and Tailwind CSS v4.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/components-dark.png">
-  <img src="docs/components-light.png" alt="Buttons, radio cards, a card with a progress bar and switches, an input, tabs, checkboxes and badges in the Squish UI style">
+  <img src="docs/components-light.png" alt="Buttons, radio cards, a card with a progress bar, slider and switches, an input, a select, tabs, checkboxes and badges in the Squish UI style">
 </picture>
 
 ## Install
@@ -23,16 +23,18 @@ npx shadcn@latest add blankeistein/squish-ui/theme
 ```
 
 Then add components: `badge`, `button`, `card`, `checkbox`, `dialog`, `input`,
-`progress`, `radio-card`, `switch`, `tabs` or `toast`.
+`progress`, `radio-card`, `select`, `slider`, `switch`, `tabs`, `toast` or
+`tooltip`.
 
 ```bash
 npx shadcn@latest add blankeistein/squish-ui/button
 ```
 
-![A dialog with a form open over an app, and a success toast in the corner](docs/overlays.png)
+![A dialog with an open select over an app, and a success toast in the corner](docs/overlays.png)
 
 For toasts, wrap your app in `<Toaster>` once, then call
-`toast.add({ title: "Saved", type: "success" })` from anywhere.
+`toast.add({ title: "Saved", type: "success" })` from anywhere. For tooltips, wrap it in `<TooltipProvider>` so
+they share one delay.
 
 Adding a component without the theme step works, but keeps your existing
 colours, so edges may not match their fills.

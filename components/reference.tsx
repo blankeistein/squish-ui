@@ -1,6 +1,6 @@
 "use client"
 
-import { HeartIcon, TrashIcon } from "lucide-react"
+import { ArchiveIcon, HeartIcon, ShareIcon, TrashIcon } from "lucide-react"
 
 import { REPO } from "@/lib/site"
 import { Badge } from "@/registry/squish/ui/badge"
@@ -20,11 +20,35 @@ import {
 import { Input } from "@/registry/squish/ui/input"
 import { Progress } from "@/registry/squish/ui/progress"
 import { RadioCard, RadioCardGroup, RadioCardTitle } from "@/registry/squish/ui/radio-card"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/squish/ui/select"
+import { Slider } from "@/registry/squish/ui/slider"
 import { Switch } from "@/registry/squish/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/squish/ui/tabs"
 import { toast } from "@/registry/squish/ui/toast"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/squish/ui/tooltip"
 
 import { CopyButton } from "./copy-button"
+
+const FLAVOURS = [
+  { value: "vanilla", label: "Vanilla" },
+  { value: "hazelnut", label: "Hazelnut" },
+  { value: "caramel", label: "Caramel" },
+  { value: "mango", label: "Mango" },
+  { value: "peach", label: "Peach" },
+]
 
 const ITEMS = [
   {
@@ -94,6 +118,71 @@ const ITEMS = [
             Add the ending, such as .com
           </span>
         </label>
+      </div>
+    ),
+  },
+  {
+    name: "select",
+    title: "Select",
+    text: "The key stays pushed in while its list is open. Type a letter to jump to an option.",
+    demo: (
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-5">
+        <Select items={FLAVOURS} defaultValue="hazelnut">
+          <SelectTrigger aria-label="Syrup" className="w-52">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectLabel>Classic</SelectLabel>
+              {FLAVOURS.slice(0, 3).map((f) => (
+                <SelectItem key={f.value} value={f.value}>
+                  {f.label}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+            <SelectSeparator />
+            <SelectGroup>
+              <SelectLabel>Fruity</SelectLabel>
+              <SelectItem value="mango">Mango</SelectItem>
+              <SelectItem value="peach" disabled>
+                Peach
+              </SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <Select items={FLAVOURS}>
+          <SelectTrigger aria-label="Topping" size="sm" className="w-40">
+            <SelectValue placeholder="Topping" />
+          </SelectTrigger>
+          <SelectContent>
+            {FLAVOURS.map((f) => (
+              <SelectItem key={f.value} value={f.value}>
+                {f.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select disabled>
+          <SelectTrigger aria-label="Sold out" className="w-40">
+            <SelectValue placeholder="Sold out" />
+          </SelectTrigger>
+        </Select>
+      </div>
+    ),
+  },
+  {
+    name: "slider",
+    title: "Slider",
+    text: "The thumb is a small key that drops while you drag it. Pass two values for a range.",
+    demo: (
+      <div className="grid gap-3">
+        <Slider defaultValue={40} aria-label="Volume" />
+        <Slider
+          defaultValue={[20, 70]}
+          aria-label="Price range"
+          getAriaLabel={(i) => (i === 0 ? "Lowest price" : "Highest price")}
+        />
+        <Slider defaultValue={60} disabled aria-label="Locked" />
       </div>
     ),
   },
@@ -299,6 +388,29 @@ const ITEMS = [
         >
           Loading
         </Button>
+      </div>
+    ),
+  },
+  {
+    name: "tooltip",
+    title: "Tooltip",
+    text: "Pops up on hover or keyboard focus to name an icon. Touch screens never show it, so keep an aria-label too.",
+    demo: (
+      <div className="flex flex-wrap gap-x-3 gap-y-5">
+        {[
+          { label: "Share", icon: <ShareIcon />, side: "top" as const },
+          { label: "Archive", icon: <ArchiveIcon />, side: "bottom" as const },
+          { label: "Delete for good", icon: <TrashIcon />, side: "right" as const },
+        ].map((t) => (
+          <Tooltip key={t.label}>
+            <TooltipTrigger
+              render={<Button size="icon" variant="outline" aria-label={t.label} />}
+            >
+              {t.icon}
+            </TooltipTrigger>
+            <TooltipContent side={t.side}>{t.label}</TooltipContent>
+          </Tooltip>
+        ))}
       </div>
     ),
   },

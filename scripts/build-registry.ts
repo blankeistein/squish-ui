@@ -87,11 +87,14 @@ const components = [
   ["switch", "Switch", "A sliding keycap that stretches while held.", true],
   ["radio-card", "Radio Card", "Large choices that stay pushed in.", true],
   ["input", "Input", "A sunken field, the opposite of a button.", true],
+  ["select", "Select", "A key that stays down while its list is open.", true],
+  ["slider", "Slider", "A small key that drops while you drag it.", true],
   ["checkbox", "Checkbox", "A small key that stays pushed in when ticked.", true],
   ["tabs", "Tabs", "One keycap slides under the active label.", true],
   ["badge", "Badge", "A flat label, so it never looks pressable.", true],
   ["dialog", "Dialog", "A card that bounces in over the page.", true],
   ["toast", "Toast", "Stacking messages with status, action and swipe.", true],
+  ["tooltip", "Tooltip", "A flat label that pops up next to a control.", true],
   ["progress", "Progress", "A chunky bar with a springy fill.", true],
 ] as const
 
@@ -128,13 +131,15 @@ const registry = {
         ...(["badge", "button", "tabs"].includes(name)
           ? ["class-variance-authority"]
           : []),
-        ...(["checkbox", "dialog", "toast"].includes(name)
+        ...(["checkbox", "dialog", "select", "toast"].includes(name)
           ? ["lucide-react"]
           : []),
       ],
       registryDependencies: [
         `${REPO}/theme`,
-        ...(["button", "checkbox", "radio-card", "switch", "tabs"].includes(name)
+        ...(["button", "checkbox", "radio-card", "select", "switch", "tabs"].includes(
+          name
+        )
           ? [`${REPO}/pressable`]
           : []),
         ...(["dialog", "toast"].includes(name) ? [`${REPO}/button`] : []),
