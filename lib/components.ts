@@ -3,6 +3,7 @@ export const COMPONENTS = [
   { name: "accordion", title: "Accordion", group: "Display", summary: "Cards that drop open when you press their title." },
   { name: "alert", title: "Alert", group: "Feedback", summary: "A message that stays on the page." },
   { name: "alert-dialog", title: "Alert Dialog", group: "Overlays", summary: "A question that needs an answer first." },
+  { name: "attachment", title: "Attachment", group: "Chat", summary: "A file or photo, with its upload and what went wrong." },
   { name: "avatar", title: "Avatar", group: "Display", summary: "A face or initials, alone or in a group." },
   { name: "badge", title: "Badge", group: "Display", summary: "A flat label, so it never looks pressable." },
   { name: "breadcrumb", title: "Breadcrumb", group: "Navigation", summary: "The way back to where you came from." },
@@ -34,6 +35,7 @@ export const COMPONENTS = [
   { name: "marker", title: "Marker", group: "Chat", summary: "A note between messages, such as the date." },
   { name: "menubar", title: "Menubar", group: "Navigation", summary: "File, Edit and Help, like in a desktop app." },
   { name: "message", title: "Message", group: "Chat", summary: "A bubble with a face, a name and a time." },
+  { name: "message-scroller", title: "Message Scroller", group: "Chat", summary: "A chat that follows new messages, until you scroll up." },
   { name: "native-select", title: "Native Select", group: "Forms", summary: "A key that opens the list of the phone itself." },
   { name: "navigation-menu", title: "Navigation Menu", group: "Navigation", summary: "Menus for the top of a website, sharing one card." },
   { name: "pagination", title: "Pagination", group: "Navigation", summary: "One key per page, the current one lit up." },
@@ -58,6 +60,7 @@ export const COMPONENTS = [
   { name: "toggle", title: "Toggle", group: "Actions", summary: "A key that switches one thing on or off." },
   { name: "toggle-group", title: "Toggle Group", group: "Actions", summary: "A row of keys for one or several choices." },
   { name: "tooltip", title: "Tooltip", group: "Overlays", summary: "A flat label that pops up next to a control." },
+  { name: "trace", title: "Trace", group: "Chat", summary: "The steps of a task, checked off one by one." },
 ] as const
 
 export type ComponentName = (typeof COMPONENTS)[number]["name"]

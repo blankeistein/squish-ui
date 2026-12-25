@@ -79,6 +79,22 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["AlertDialogAction closes the dialog after your onClick. To keep it open while you wait for something, use a Button and control open yourself."],
   },
+  attachment: {
+    text: "A file that someone sends or receives. It shows the upload and what went wrong. Add AttachmentTrigger and the whole card becomes a key.",
+    examples: [
+      { file: "attachment-demo", title: "Preview", text: "Put a Progress in the content to show an upload." },
+      { file: "attachment-group", title: "Photos in a row", text: "Press a card to open it. The row scrolls sideways when it does not fit." },
+      { file: "attachment-sizes", title: "Sizes, and an empty one" },
+    ],
+    props: [
+      { on: "Attachment", name: "state", type: '"idle" | "uploading" | "processing" | "error" | "done"', initial: '"done"', text: "Idle gets a dashed border, error turns red, and a picture fades while it uploads." },
+      size("Attachment", '"default" | "sm" | "xs"', '"default"'),
+      { on: "Attachment", name: "orientation", type: '"horizontal" | "vertical"', initial: '"horizontal"', text: "Vertical puts the picture on top." },
+      variant("AttachmentMedia", '"icon" | "image"', '"icon"', "What is inside. An image fills the square."),
+      { on: "AttachmentTrigger", name: "render", type: "ReactElement", text: "Pass a link to open or download the file." },
+    ],
+    notes: ["AttachmentTrigger and AttachmentAction have no text of their own, so give both an aria-label with the name of the file."],
+  },
   avatar: {
     text: "Shows initials until the picture loads, and keeps showing them if it never does.",
     base: "avatar",
@@ -525,6 +541,29 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["When the avatar is the only thing that shows who is talking, give it an alt text."],
   },
+  "message-scroller": {
+    text: "The part of a chat that scrolls. It stays at the newest message, and stops doing so the moment someone scrolls up to read. A button then brings them back.",
+    examples: [
+      { file: "message-scroller-demo", title: "Preview" },
+      { file: "message-scroller-answer", title: "An answer that is being written", text: "The question goes to the top, and the answer grows below it. Set scrollAnchor on the rows that start a new turn." },
+      { file: "message-scroller-history", title: "Older messages", text: "Rows you add at the top do not move what someone is reading. Keep the button above MessageScrollerContent, not inside it." },
+    ],
+    props: [
+      { on: "MessageScrollerProvider", name: "autoScroll", type: "boolean", initial: "false", text: "Follows a message while it grows, as long as the reader is at the end." },
+      { on: "MessageScrollerProvider", name: "defaultScrollPosition", type: '"start" | "end" | "last-anchor"', initial: '"end"', text: "Where the chat opens." },
+      { on: "MessageScrollerProvider", name: "scrollPreviousItemPeek", type: "number", initial: "64", text: "How many pixels of the previous message stay in view above a new turn." },
+      { on: "MessageScrollerItem", name: "messageId", type: "string", text: "A fixed name for the row, to keep its place and to jump to it." },
+      { on: "MessageScrollerItem", name: "scrollAnchor", type: "boolean", initial: "false", text: "Scrolls this row to the top when it is added." },
+      { on: "MessageScrollerButton", name: "direction", type: '"start" | "end"', initial: '"end"', text: "Which end it goes to." },
+      variant("MessageScrollerButton", "The same as Button", '"outline"', "The colour of the button."),
+      size("MessageScrollerButton", "The same as Button", '"icon-sm"'),
+    ],
+    notes: [
+      "It fills its parent, so the parent needs a height.",
+      "Call useMessageScroller() inside the provider to scroll from your own code, with scrollToMessage, scrollToStart and scrollToEnd.",
+      "The behaviour comes from @shadcn/react, so the parts match those of shadcn/ui.",
+    ],
+  },
   "native-select": {
     text: "Looks like Select, but opens the list of the browser. On a phone that is the picker people already know, which is easy to scroll with a thumb.",
     examples: [
@@ -878,6 +917,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { on: "TooltipProvider", name: "delay", type: "number", initial: "200", text: "How long to wait before showing, in milliseconds." },
       { on: "TooltipContent", name: "side", type: '"top" | "right" | "bottom" | "left"', initial: '"top"', text: "Where it shows. It flips when there is no room." },
     ],
+  },
+  trace: {
+    text: "What an assistant or a long task is doing, step by step. Every step has a round badge in the colour of its status, and can hide details.",
+    base: "collapsible",
+    examples: [
+      { file: "trace-demo", title: "Preview" },
+      { file: "trace-steps", title: "All steps under one line", text: "A step can also be a link." },
+    ],
+    props: [
+      { on: "TraceLine", name: "status", type: '"pending" | "running" | "done" | "error"', text: "The colour of the badge and the text. Leave it out for a neutral step." },
+      { on: "TraceCollapsible", name: "defaultOpen", type: "boolean", initial: "false", text: "Whether the details are open at first." },
+      { on: "TraceCollapsible", name: "open", type: "boolean", text: "Opens and closes it from your own code. Goes with onOpenChange." },
+    ],
+    notes: ["Put role=\"status\" on the step that is running, so screen readers mention it."],
   },
 }
 
