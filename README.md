@@ -6,6 +6,8 @@ Open source [shadcn/ui](https://ui.shadcn.com) components with real depth: every
 control drops when pressed and springs back. One seed colour recolours
 everything. Built on Base UI and Tailwind CSS v4.
 
+**[Try it live](https://squish-ui-eight.vercel.app/)**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/components-dark.png">
   <img src="docs/components-light.png" alt="Buttons, radio cards, a card with a progress bar and switches, an input, tabs, checkboxes and badges in the Squish UI style">
@@ -37,8 +39,9 @@ colours, so edges may not match their fills.
 
 ## Make it yours
 
-Open the site, pick a seed colour, depth and roundness, then choose **Copy
-theme** and replace the `:root` and `.dark` tokens in your CSS.
+Open the [playground](https://squish-ui-eight.vercel.app/), pick a seed colour,
+depth and roundness, then choose **Copy theme** and replace the `:root` and
+`.dark` tokens in your CSS.
 
 Button labels are white by default, which looks playful but falls below the WCAG
 AA contrast of 4.5:1 on bright fills such as yellow. Turn off **White labels** to
