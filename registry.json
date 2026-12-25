@@ -335,6 +335,28 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month of keys to pick a day or a stay from.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/pressable"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -414,6 +436,28 @@
       ]
     },
     {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Search for something to do, and do it.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "cmdk"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/dialog",
+        "blankeistein/squish-ui/input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -430,6 +474,25 @@
       "files": [
         {
           "path": "registry/squish/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A card you can swipe away with your thumb.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/drawer.tsx",
           "type": "registry:ui"
         }
       ]

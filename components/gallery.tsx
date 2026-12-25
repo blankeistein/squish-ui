@@ -62,6 +62,15 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
       <span className="flex h-11 items-center gap-2.5 px-3 text-destructive-text"><TrashIcon /> Delete</span>
     </Card>
   ),
+  drawer: (
+    <div className="flex h-54 w-84 items-end rounded-(--radius) bg-muted p-2.5 pb-4">
+      <Card className="w-full gap-4 p-4 pt-2.5">
+        <span className="mx-auto h-1.5 w-12 rounded-full bg-border" />
+        <span className="text-lg leading-tight font-extrabold">Water goal</span>
+        <Button size="sm" className="mb-1">Save</Button>
+      </Card>
+    </div>
+  ),
   pagination: (
     <Pagination>
       <PaginationContent>
@@ -121,7 +130,7 @@ const SMALLER: Partial<Record<ComponentName, string>> = {
 }
 
 /** Taller than the frame. They start at the top and run off the bottom. */
-const TALL = new Set<ComponentName>(["accordion", "card", "empty", "radio-card", "table"])
+const TALL = new Set<ComponentName>(["accordion", "calendar", "card", "command", "empty", "radio-card", "table"])
 
 async function Thumbnail({ name }: { name: ComponentName }) {
   const still = STILLS[name]

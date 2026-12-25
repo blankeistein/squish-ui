@@ -138,6 +138,25 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "ButtonGroup", name: "aria-label", type: "string", text: "Says what the buttons have in common." },
     ],
   },
+  calendar: {
+    text: "A month where every day is a key. Choose one day, a few, or a stretch from one day to another. For a date picker, put it in a Popover.",
+    examples: [
+      { file: "calendar-demo", title: "Preview" },
+      { file: "calendar-picker", title: "Date picker" },
+      { file: "calendar-range", title: "From one day to another" },
+      { file: "calendar-dropdown", title: "Birthday", text: "Lets people jump to a year straight away." },
+      { file: "calendar-disabled", title: "Days you cannot pick" },
+    ],
+    props: [
+      { on: "Calendar", name: "mode", type: '"single" | "multiple" | "range"', text: "What people can choose. Without it the calendar only shows the days." },
+      { on: "Calendar", name: "captionLayout", type: '"label" | "dropdown" | "dropdown-months" | "dropdown-years"', initial: '"label"', text: "Turns the month and year into menus. Set startMonth and endMonth with it." },
+      { on: "Calendar", name: "disabled", type: "Matcher | Matcher[]", text: "Days nobody can choose, as dates, ranges or weekdays." },
+      { on: "Calendar", name: "numberOfMonths", type: "number", initial: "1", text: "Shows more months side by side." },
+      { on: "Calendar", name: "fixedWeeks", type: "boolean", initial: "true", text: "Always shows six weeks, so the height does not jump." },
+      { on: "Calendar", name: "locale", type: "Locale", initial: "en-US", text: "Language and first day of the week. Import one from react-day-picker/locale." },
+    ],
+    notes: ["The dates are handled by React DayPicker, which installs along with it. Its other props work here too."],
+  },
   card: {
     text: "A raised surface with the same solid edge as a button. It holds still, since it is not a control.",
     examples: [
@@ -192,6 +211,22 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["ComboboxLabel has to sit inside a ComboboxGroup."],
   },
+  command: {
+    text: "A search box with a list of things to do. Put it in a dialog and open it with a shortcut, and people can get anywhere without the mouse.",
+    examples: [
+      { file: "command-demo", title: "Preview" },
+      { file: "command-dialog", title: "In a dialog", text: "Press the button, or Ctrl K. On a Mac that is ⌘ K." },
+      { file: "command-checked", title: "Marking a choice" },
+    ],
+    props: [
+      { on: "Command", name: "label", type: "string", text: "Names the search box for screen readers." },
+      { on: "CommandDialog", name: "title", type: "string", initial: '"Command menu"', text: "Names the dialog for screen readers." },
+      { on: "CommandItem", name: "onSelect", type: "(value: string) => void", text: "Runs on a click or Enter." },
+      { on: "CommandItem", name: "keywords", type: "string[]", text: "Other words that should find it too." },
+      { on: "CommandItem", name: "data-checked", type: "boolean", text: "Marks the current choice." },
+    ],
+    notes: ["The searching is done by cmdk, which installs along with it. To pick a value in a form, use Combobox."],
+  },
   dialog: {
     text: "Bounces in over the page and leaves quickly. Escape or a click outside closes it.",
     base: "dialog",
@@ -204,6 +239,22 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "DialogFooter", name: "showCloseButton", type: "boolean", initial: "false", text: "Adds a Close button after its children." },
     ],
     notes: ["When people must choose before they go on, use Alert Dialog."],
+  },
+  drawer: {
+    text: "A card you can swipe away with your thumb, made for phones. On a computer you can drag it with the mouse. Without the swiping, use Sheet.",
+    base: "drawer",
+    examples: [
+      { file: "drawer-demo", title: "Preview" },
+      { file: "drawer-snap", title: "Halfway stops", text: "With snap points it opens partway, and you drag it up for more." },
+      { file: "drawer-sides", title: "Directions" },
+      { file: "drawer-nested", title: "On top of each other" },
+    ],
+    props: [
+      { on: "Drawer", name: "swipeDirection", type: '"up" | "right" | "down" | "left"', initial: '"down"', text: "Which way you swipe it off the screen. It also comes in from there." },
+      { on: "Drawer", name: "snapPoints", type: "(number | string)[]", text: "Heights it can stop at, from low to high. Use 0 to 1 for a part of the screen, or a string such as \"22rem\". Only for down." },
+      { on: "DrawerContent", name: "showSwipeHandle", type: "boolean", initial: "true", text: "Shows the bar that tells people they can drag." },
+    ],
+    notes: ["Not everyone can swipe, so put a DrawerClose button inside when there is more to do than read."],
   },
   "dropdown-menu": {
     text: "Actions, checkboxes, single choices and submenus. Its button stays pushed in while the menu is open.",
