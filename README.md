@@ -10,7 +10,7 @@ everything. Built on Base UI and Tailwind CSS v4.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/components-dark.png">
-  <img src="docs/components-light.png" alt="Buttons, radio cards, a card with a progress bar, slider and switches, an input, a select, tabs, checkboxes and badges in the Squish UI style">
+  <img src="docs/components-light.png" alt="Buttons, radio cards, a card with a progress bar, slider and switches, an input, a select, tabs, checkboxes, badges and avatars in the Squish UI style">
 </picture>
 
 ## Install
@@ -22,9 +22,9 @@ current colour tokens, so commit first:
 npx shadcn@latest add blankeistein/squish-ui/theme
 ```
 
-Then add components: `badge`, `button`, `card`, `checkbox`, `dialog`, `input`,
-`progress`, `radio-card`, `select`, `slider`, `switch`, `tabs`, `toast` or
-`tooltip`.
+Then add components: `accordion`, `avatar`, `badge`, `button`, `card`,
+`checkbox`, `dialog`, `dropdown-menu`, `input`, `progress`, `radio-card`,
+`select`, `slider`, `switch`, `tabs`, `toast` or `tooltip`.
 
 ```bash
 npx shadcn@latest add blankeistein/squish-ui/button

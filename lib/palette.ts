@@ -208,6 +208,7 @@ export function generatePalette(
       accent: muted,
       "accent-foreground": foreground,
       ...fill("destructive", danger, label),
+      "destructive-text": ensure(danger, [background, card, muted], 4.5, n.away),
       ...fill("success", success, label),
       ...fill("warning", warning, label),
       border: toHex(n.border),

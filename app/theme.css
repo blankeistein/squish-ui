@@ -30,6 +30,7 @@
   --destructive: #d72630;
   --destructive-foreground: #ffffff;
   --destructive-edge: #990116;
+  --destructive-text: #cd1526;
   --success: #17a750;
   --success-foreground: #ffffff;
   --success-edge: #007835;
@@ -66,6 +67,7 @@
   --destructive: #d72630;
   --destructive-foreground: #ffffff;
   --destructive-edge: #990116;
+  --destructive-text: #ff6b65;
   --success: #17a750;
   --success-foreground: #ffffff;
   --success-edge: #007835;
@@ -102,6 +104,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-edge: var(--destructive-edge);
+  --color-destructive-text: var(--destructive-text);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-success-edge: var(--success-edge);

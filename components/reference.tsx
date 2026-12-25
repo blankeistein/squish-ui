@@ -1,8 +1,29 @@
 "use client"
 
-import { ArchiveIcon, HeartIcon, ShareIcon, TrashIcon } from "lucide-react"
+import {
+  ArchiveIcon,
+  CopyIcon,
+  HeartIcon,
+  PencilIcon,
+  ShareIcon,
+  TrashIcon,
+} from "lucide-react"
 
 import { REPO } from "@/lib/site"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/registry/squish/ui/accordion"
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from "@/registry/squish/ui/avatar"
 import { Badge } from "@/registry/squish/ui/badge"
 import { Button } from "@/registry/squish/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/squish/ui/card"
@@ -17,6 +38,22 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/squish/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/registry/squish/ui/dropdown-menu"
 import { Input } from "@/registry/squish/ui/input"
 import { Progress } from "@/registry/squish/ui/progress"
 import { RadioCard, RadioCardGroup, RadioCardTitle } from "@/registry/squish/ui/radio-card"
@@ -41,6 +78,7 @@ import {
 } from "@/registry/squish/ui/tooltip"
 
 import { CopyButton } from "./copy-button"
+import { FACES } from "./faces"
 
 const FLAVOURS = [
   { value: "vanilla", label: "Vanilla" },
@@ -287,6 +325,131 @@ const ITEMS = [
         <Badge variant="outline">
           <HeartIcon /> 24
         </Badge>
+      </div>
+    ),
+  },
+  {
+    name: "avatar",
+    title: "Avatar",
+    text: "Shows initials until the picture loads. Group them to save room, or add a status dot.",
+    demo: (
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
+        <div className="flex items-center gap-4">
+          <Avatar size="lg">
+            <AvatarImage src={FACES.bear} alt="Bruno" />
+            <AvatarFallback>BR</AvatarFallback>
+            <AvatarBadge />
+          </Avatar>
+          <Avatar>
+            <AvatarFallback className="bg-pop text-pop-foreground">AL</AvatarFallback>
+            <AvatarBadge className="bg-warning" />
+          </Avatar>
+          <Avatar size="sm">
+            <AvatarFallback>JO</AvatarFallback>
+          </Avatar>
+        </div>
+        <AvatarGroup>
+          <Avatar>
+            <AvatarImage src={FACES.cat} alt="Cleo" />
+            <AvatarFallback>CL</AvatarFallback>
+          </Avatar>
+          <Avatar>
+            <AvatarImage src={FACES.frog} alt="Finn" />
+            <AvatarFallback>FI</AvatarFallback>
+          </Avatar>
+          <Avatar>
+            <AvatarImage src={FACES.bear} alt="Bruno" />
+            <AvatarFallback>BR</AvatarFallback>
+          </Avatar>
+          <AvatarGroupCount>+5</AvatarGroupCount>
+        </AvatarGroup>
+      </div>
+    ),
+  },
+  {
+    name: "accordion",
+    title: "Accordion",
+    text: "Press a title and the whole card drops, then stays half pushed in while it is open.",
+    demo: (
+      <Accordion defaultValue={["base"]}>
+        <AccordionItem value="base">
+          <AccordionTrigger>Do I need shadcn/ui first?</AccordionTrigger>
+          <AccordionContent>
+            Yes. Set up shadcn/ui in your project, add the Squish theme once, then
+            add components one at a time.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="own">
+          <AccordionTrigger>Can I change the code?</AccordionTrigger>
+          <AccordionContent>
+            Yes. Each component is copied into your project, so it is yours to
+            edit. The licence is MIT.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="motion">
+          <AccordionTrigger>What if someone turns off animations?</AccordionTrigger>
+          <AccordionContent>
+            Components follow the reduced motion setting. Controls still drop when
+            pressed, without the bounce.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  },
+  {
+    name: "dropdown-menu",
+    title: "Dropdown Menu",
+    text: "Actions, checkboxes, single choices and submenus. Its button stays pushed in while the menu is open.",
+    demo: (
+      <div className="flex flex-wrap gap-x-4 gap-y-5">
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button />}>Photo</DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem>
+              <PencilIcon /> Rename <DropdownMenuShortcut>F2</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+              <CopyIcon /> Duplicate
+            </DropdownMenuItem>
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>
+                <ShareIcon /> Share
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownMenuItem>Copy link</DropdownMenuItem>
+                <DropdownMenuItem>Email</DropdownMenuItem>
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+            <DropdownMenuItem disabled>
+              <ArchiveIcon /> Archive
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              variant="destructive"
+              onClick={() => toast.add({ title: "Photo deleted", type: "success" })}
+            >
+              <TrashIcon /> Delete
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
+            View
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>Show</DropdownMenuLabel>
+              <DropdownMenuCheckboxItem defaultChecked>Names</DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem>Dates</DropdownMenuCheckboxItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuRadioGroup defaultValue="new">
+              <DropdownMenuLabel>Sort by</DropdownMenuLabel>
+              <DropdownMenuRadioItem value="new">Newest</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="old">Oldest</DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     ),
   },

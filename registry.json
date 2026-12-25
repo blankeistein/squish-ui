@@ -18,6 +18,7 @@
           "color-secondary-edge": "var(--secondary-edge)",
           "color-destructive-foreground": "var(--destructive-foreground)",
           "color-destructive-edge": "var(--destructive-edge)",
+          "color-destructive-text": "var(--destructive-text)",
           "color-card-edge": "var(--card-edge)",
           "color-success": "var(--success)",
           "color-success-foreground": "var(--success-foreground)",
@@ -56,6 +57,7 @@
           "destructive": "#d72630",
           "destructive-foreground": "#ffffff",
           "destructive-edge": "#990116",
+          "destructive-text": "#cd1526",
           "success": "#17a750",
           "success-foreground": "#ffffff",
           "success-edge": "#007835",
@@ -91,6 +93,7 @@
           "destructive": "#d72630",
           "destructive-foreground": "#ffffff",
           "destructive-edge": "#990116",
+          "destructive-text": "#ff6b65",
           "success": "#17a750",
           "success-foreground": "#ffffff",
           "success-edge": "#007835",
@@ -380,6 +383,66 @@
       "files": [
         {
           "path": "registry/squish/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Actions and options behind one key.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "A face or initials, alone or in a group.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Cards that drop open when you press their title.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/pressable"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/accordion.tsx",
           "type": "registry:ui"
         }
       ]

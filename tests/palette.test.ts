@@ -29,6 +29,9 @@ const TEXT: [string, string][] = [
   ["primary-text", "background"],
   ["primary-text", "card"],
   ["primary-text", "muted"],
+  ["destructive-text", "background"],
+  ["destructive-text", "card"],
+  ["destructive-text", "muted"],
 ]
 
 const UI: [string, string][] = [

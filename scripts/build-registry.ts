@@ -71,6 +71,7 @@ const themeVars = {
   "color-secondary-edge": "var(--secondary-edge)",
   "color-destructive-foreground": "var(--destructive-foreground)",
   "color-destructive-edge": "var(--destructive-edge)",
+  "color-destructive-text": "var(--destructive-text)",
   "color-card-edge": "var(--card-edge)",
   "color-success": "var(--success)",
   "color-success-foreground": "var(--success-foreground)",
@@ -93,6 +94,9 @@ const components = [
   ["tabs", "Tabs", "One keycap slides under the active label.", true],
   ["badge", "Badge", "A flat label, so it never looks pressable.", true],
   ["dialog", "Dialog", "A card that bounces in over the page.", true],
+  ["dropdown-menu", "Dropdown Menu", "Actions and options behind one key.", true],
+  ["avatar", "Avatar", "A face or initials, alone or in a group.", true],
+  ["accordion", "Accordion", "Cards that drop open when you press their title.", true],
   ["toast", "Toast", "Stacking messages with status, action and swipe.", true],
   ["tooltip", "Tooltip", "A flat label that pops up next to a control.", true],
   ["progress", "Progress", "A chunky bar with a springy fill.", true],
@@ -131,15 +135,28 @@ const registry = {
         ...(["badge", "button", "tabs"].includes(name)
           ? ["class-variance-authority"]
           : []),
-        ...(["checkbox", "dialog", "select", "toast"].includes(name)
+        ...([
+          "accordion",
+          "checkbox",
+          "dialog",
+          "dropdown-menu",
+          "select",
+          "toast",
+        ].includes(name)
           ? ["lucide-react"]
           : []),
       ],
       registryDependencies: [
         `${REPO}/theme`,
-        ...(["button", "checkbox", "radio-card", "select", "switch", "tabs"].includes(
-          name
-        )
+        ...([
+          "accordion",
+          "button",
+          "checkbox",
+          "radio-card",
+          "select",
+          "switch",
+          "tabs",
+        ].includes(name)
           ? [`${REPO}/pressable`]
           : []),
         ...(["dialog", "toast"].includes(name) ? [`${REPO}/button`] : []),

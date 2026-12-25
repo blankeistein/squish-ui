@@ -1,8 +1,21 @@
 "use client"
 
 import * as React from "react"
-import { CoffeeIcon, MinusIcon, PlusIcon } from "lucide-react"
+import {
+  BellIcon,
+  BellOffIcon,
+  CoffeeIcon,
+  EllipsisIcon,
+  MinusIcon,
+  PlusIcon,
+} from "lucide-react"
 
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarImage,
+} from "@/registry/squish/ui/avatar"
 import { Badge } from "@/registry/squish/ui/badge"
 import { Button } from "@/registry/squish/ui/button"
 import {
@@ -23,6 +36,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/registry/squish/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/registry/squish/ui/dropdown-menu"
 import { Input } from "@/registry/squish/ui/input"
 import {
   Progress,
@@ -45,6 +64,8 @@ import {
 import { Slider } from "@/registry/squish/ui/slider"
 import { Switch } from "@/registry/squish/ui/switch"
 import { toast } from "@/registry/squish/ui/toast"
+
+import { FACES } from "./faces"
 
 const SIZES = [
   { id: "small", name: "Small", detail: "240 ml", price: 3.2 },
@@ -135,6 +156,18 @@ function SavingsGoal() {
         <CardDescription>
           {done ? "Goal reached. Time to book." : `$${goal - saved} left to save`}
         </CardDescription>
+        <CardAction>
+          <AvatarGroup className="*:size-10 *:ring-card">
+            <Avatar>
+              <AvatarImage src={FACES.cat} alt="Cleo" />
+              <AvatarFallback>CL</AvatarFallback>
+            </Avatar>
+            <Avatar>
+              <AvatarImage src={FACES.frog} alt="Finn" />
+              <AvatarFallback>FI</AvatarFallback>
+            </Avatar>
+          </AvatarGroup>
+        </CardAction>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-6">
         <p className="text-6xl font-black tracking-tight tabular-nums">${saved}</p>
@@ -207,11 +240,32 @@ function PlantReminders() {
     toast.add({ title: `Reminder set for the ${plant}`, type: "success" })
   }
 
+  const setAll = (on: boolean) => setPlants(plants.map((p) => ({ ...p, on })))
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>Plant reminders</CardTitle>
-        <CardDescription>We nudge you, you keep them alive</CardDescription>
+        <CardDescription>{plants.filter((p) => p.on).length} of {plants.length} turned on</CardDescription>
+        <CardAction>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button size="icon-sm" variant="outline" aria-label="Reminder options" />
+              }
+            >
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => setAll(true)}>
+                <BellIcon /> Turn all on
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setAll(false)}>
+                <BellOffIcon /> Turn all off
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </CardAction>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-between gap-5">
         {plants.map((p) => (
@@ -220,7 +274,12 @@ function PlantReminders() {
               <span className="block leading-tight font-bold">{p.name}</span>
               <span className="text-sm text-muted-foreground">{p.detail}</span>
             </span>
-            <Switch defaultChecked={p.on} />
+            <Switch
+              checked={p.on}
+              onCheckedChange={(on) =>
+                setPlants(plants.map((q) => (q.id === p.id ? { ...q, on } : q)))
+              }
+            />
           </label>
         ))}
       </CardContent>
