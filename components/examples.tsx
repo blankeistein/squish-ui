@@ -65,7 +65,6 @@ import { Slider } from "@/registry/squish/ui/slider"
 import { Switch } from "@/registry/squish/ui/switch"
 import { toast } from "@/registry/squish/ui/toast"
 
-import { FACES } from "./faces"
 
 const SIZES = [
   { id: "small", name: "Small", detail: "240 ml", price: 3.2 },
@@ -159,11 +158,11 @@ function SavingsGoal() {
         <CardAction>
           <AvatarGroup className="*:size-10 *:ring-card">
             <Avatar>
-              <AvatarImage src={FACES.cat} alt="Cleo" />
+              <AvatarImage src="/faces/cat.svg" alt="Cleo" />
               <AvatarFallback>CL</AvatarFallback>
             </Avatar>
             <Avatar>
-              <AvatarImage src={FACES.frog} alt="Finn" />
+              <AvatarImage src="/faces/frog.svg" alt="Finn" />
               <AvatarFallback>FI</AvatarFallback>
             </Avatar>
           </AvatarGroup>

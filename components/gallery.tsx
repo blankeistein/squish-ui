@@ -1,0 +1,117 @@
+import Link from "next/link"
+import { CheckIcon, CopyIcon, PencilIcon, ShareIcon, TrashIcon, XIcon } from "lucide-react"
+import { cn } from "cn"
+
+import { COMPONENTS, type ComponentName } from "@/lib/components"
+import { DOCS } from "@/lib/docs"
+import { EXAMPLES } from "@/lib/generated/code"
+import { Button } from "@/registry/squish/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/registry/squish/ui/card"
+
+/** Still pictures of components that only show themselves after a press. */
+const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
+  "alert-dialog": (
+    <Card className="w-80">
+      <CardHeader>
+        <CardTitle>Cancel your booking?</CardTitle>
+        <CardDescription>Someone on the waiting list gets your table.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex justify-end gap-3">
+        <Button size="sm" variant="outline">Keep it</Button>
+        <Button size="sm" variant="destructive">Cancel</Button>
+      </CardContent>
+    </Card>
+  ),
+  dialog: (
+    <Card className="relative w-80">
+      <XIcon className="absolute top-6 right-6 size-5 stroke-[2.75] text-muted-foreground" />
+      <CardHeader>
+        <CardTitle>Rename board</CardTitle>
+        <CardDescription>Everyone sees the new name.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex justify-end">
+        <Button size="sm">Save</Button>
+      </CardContent>
+    </Card>
+  ),
+  "dropdown-menu": (
+    <Card className="w-56 gap-0 rounded-[calc(var(--radius)*0.8+6px)] p-1.5 [&_svg]:size-5 [&_svg]:stroke-[2.75]">
+      <span className="flex h-11 items-center gap-2.5 px-3"><PencilIcon /> Rename</span>
+      <span className="flex h-11 items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] bg-secondary px-3"><CopyIcon /> Duplicate</span>
+      <span className="flex h-11 items-center gap-2.5 px-3 text-destructive-text"><TrashIcon /> Delete</span>
+    </Card>
+  ),
+  toast: (
+    <Card className="w-80 flex-row items-center gap-3 rounded-[calc(var(--radius)*1.2)] p-4 font-bold">
+      <span className="grid size-9 place-items-center rounded-full bg-success text-success-foreground">
+        <CheckIcon className="size-5 stroke-3" />
+      </span>
+      Changes saved
+    </Card>
+  ),
+  tooltip: (
+    <div className="flex flex-col items-center gap-3">
+      <span className="relative rounded-[calc(var(--radius)*0.65)] bg-foreground px-3.5 py-2 text-sm font-bold text-background after:absolute after:-bottom-1 after:left-1/2 after:size-3 after:-translate-x-1/2 after:rotate-45 after:rounded-[3px] after:bg-foreground">
+        Share
+      </span>
+      <Button size="icon" variant="outline" aria-label="Share">
+        <ShareIcon />
+      </Button>
+    </div>
+  ),
+}
+
+/** Examples that read better small than the main one. */
+const SMALLER: Partial<Record<ComponentName, string>> = { field: "field-error" }
+
+/** Taller than the frame. They start at the top and run off the bottom. */
+const TALL = new Set<ComponentName>(["accordion", "card", "empty", "radio-card"])
+
+async function Thumbnail({ name }: { name: ComponentName }) {
+  const still = STILLS[name]
+  if (still) return still
+  const { default: Demo } = await EXAMPLES[SMALLER[name] ?? DOCS[name].examples[0].file].load()
+  return <Demo />
+}
+
+export function Gallery() {
+  return (
+    <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {COMPONENTS.map(({ name, title, summary }) => (
+        <li
+          key={name}
+          className="squish group relative flex flex-col overflow-clip rounded-[calc(var(--radius)*1.35)] border-2 border-border bg-card [--edge:var(--card-edge)] [--squish-x:1] [--squish-y:0.985] has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-[calc(var(--depth)+2px)] has-[a:focus-visible]:outline-ring"
+        >
+          <div
+            inert
+            className={cn(
+              "flex h-44 items-center justify-center overflow-hidden border-b-2 border-border bg-background",
+              TALL.has(name) && "items-start pt-6"
+            )}
+          >
+            <div className="flex w-90 shrink-0 scale-75 justify-center in-[.pt-6]:origin-top">
+              <Thumbnail name={name} />
+            </div>
+          </div>
+          <div className="px-5 py-4">
+            <h3 className="text-lg leading-tight font-extrabold">
+              <Link
+                href={`/docs/components/${name}`}
+                className="outline-none after:absolute after:inset-0 after:z-10"
+              >
+                {title}
+              </Link>
+            </h3>
+            <p className="text-sm text-muted-foreground">{summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

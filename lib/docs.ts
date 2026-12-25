@@ -1,0 +1,403 @@
+import type { ComponentName } from "./components"
+
+export type Example = { file: string; title: string; text?: string }
+export type Prop = {
+  /** The part it belongs to, such as `SliderThumb`. */
+  on: string
+  name: string
+  type: string
+  initial?: string
+  text: string
+}
+export type Doc = {
+  /** What it is for and how it behaves, in one or two sentences. */
+  text: string
+  /** Page on base-ui.com with the props we pass through. */
+  base?: string
+  /** Something to do once per app, before the component works. */
+  setup?: { text: string; code: string }
+  /** The first one is the preview at the top of the page. */
+  examples: Example[]
+  props?: Prop[]
+  notes?: string[]
+}
+
+const variant = (on: string, type: string, initial: string, text: string): Prop => ({
+  on,
+  name: "variant",
+  type,
+  initial,
+  text,
+})
+const size = (on: string, type: string, initial = '"default"'): Prop => ({
+  on,
+  name: "size",
+  type,
+  initial,
+  text: "How big it is.",
+})
+
+export const DOCS: Record<ComponentName, Doc> = {
+  accordion: {
+    text: "Press a title and the whole card drops, then stays half pushed in while it is open. Good for questions and settings people look up one at a time.",
+    base: "accordion",
+    examples: [
+      { file: "accordion-demo", title: "Preview" },
+      { file: "accordion-multiple", title: "Several open at once", text: "Add multiple to keep earlier items open. An item can also be disabled." },
+    ],
+    props: [
+      { on: "Accordion", name: "multiple", type: "boolean", initial: "false", text: "Lets more than one item stay open." },
+      { on: "Accordion", name: "defaultValue", type: "string[]", initial: "[]", text: "The items that start open." },
+    ],
+  },
+  alert: {
+    text: "A message that stays on the page until its cause is gone. It is flat, because you read it rather than press it.",
+    examples: [
+      { file: "alert-demo", title: "Preview" },
+      { file: "alert-variants", title: "Status", text: "Put an icon first and it turns into a chip in the colour of the status." },
+      { file: "alert-action", title: "With an action", text: "AlertAction sits on the right, or below the text on a phone." },
+    ],
+    props: [variant("Alert", '"default" | "success" | "warning" | "destructive"', '"default"', "The colour of the border and icon chip.")],
+    notes: ["For a message that should disappear by itself, use Toast."],
+  },
+  "alert-dialog": {
+    text: "Asks a question that needs an answer before anything else. A click outside does not close it, unlike Dialog.",
+    base: "alert-dialog",
+    examples: [
+      { file: "alert-dialog-demo", title: "Preview" },
+      { file: "alert-dialog-small", title: "Small, with an icon", text: "The small size centres its text and stacks the buttons." },
+    ],
+    props: [
+      { on: "AlertDialogContent", name: "size", type: '"default" | "sm"', initial: '"default"', text: "How wide it is, and how its buttons are laid out." },
+      variant("AlertDialogAction", "Button variants", '"default"', "Use destructive when the action cannot be undone."),
+    ],
+    notes: ["AlertDialogAction closes the dialog after your onClick. To keep it open while you wait for something, use a Button and control open yourself."],
+  },
+  avatar: {
+    text: "Shows initials until the picture loads, and keeps showing them if it never does.",
+    base: "avatar",
+    examples: [
+      { file: "avatar-demo", title: "Preview" },
+      { file: "avatar-sizes", title: "Sizes" },
+      { file: "avatar-status", title: "Status", text: "AvatarBadge is a dot, or a small icon. Say the status in the alt text too." },
+    ],
+    props: [size("Avatar", '"default" | "sm" | "lg"')],
+    notes: ["Avatars in a group and status dots have a ring in the page colour. On a card, add *:ring-card to AvatarGroup or ring-card to AvatarBadge."],
+  },
+  badge: {
+    text: "Flat on purpose. Only things you can press have an edge, so a badge never looks like a button.",
+    examples: [
+      { file: "badge-demo", title: "Preview" },
+      { file: "badge-icon", title: "With an icon" },
+      { file: "badge-link", title: "As a link", text: "Use render to change the element." },
+    ],
+    props: [
+      variant("Badge", '"default" | "pop" | "secondary" | "success" | "warning" | "destructive" | "outline" | "ghost" | "link"', '"default"', "The colour."),
+      { on: "Badge", name: "render", type: "ReactElement", text: "Renders this element instead of a span." },
+    ],
+  },
+  button: {
+    text: "Drops by its full depth, flattens slightly, then springs back. It has the same variants and sizes as the shadcn/ui button, plus pop.",
+    base: "button",
+    examples: [
+      { file: "button-demo", title: "Preview" },
+      { file: "button-variants", title: "Variants", text: "Pop is the contrasting second colour of your theme." },
+      { file: "button-sizes", title: "Sizes" },
+      { file: "button-icon", title: "Icons", text: "A button with only an icon needs an aria-label." },
+      { file: "button-loading", title: "Loading", text: "Disable it and show a Spinner while you wait." },
+      { file: "button-link", title: "Link", text: "Give a link the look of a button with buttonVariants." },
+    ],
+    props: [
+      variant("Button", '"default" | "pop" | "secondary" | "outline" | "destructive" | "ghost" | "link"', '"default"', "The look. Ghost and link are flat."),
+      size("Button", '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"'),
+    ],
+  },
+  card: {
+    text: "A raised surface with the same solid edge as a button. It holds still, since it is not a control.",
+    examples: [
+      { file: "card-demo", title: "Preview" },
+      { file: "card-plain", title: "Only a header" },
+    ],
+  },
+  checkbox: {
+    text: "A small key that stays pushed in when ticked.",
+    base: "checkbox",
+    examples: [
+      { file: "checkbox-demo", title: "Preview" },
+      { file: "checkbox-description", title: "With a description", text: "Use Field to line up longer text." },
+      { file: "checkbox-states", title: "States", text: "Mixed is for a group that is only partly selected." },
+    ],
+    props: [
+      { on: "Checkbox", name: "checked", type: "boolean", text: "Controls it from outside. Use defaultChecked to only set the start." },
+      { on: "Checkbox", name: "onCheckedChange", type: "(checked: boolean) => void", text: "Runs when it changes." },
+      { on: "Checkbox", name: "indeterminate", type: "boolean", initial: "false", text: "Shows the mixed state." },
+    ],
+  },
+  dialog: {
+    text: "Bounces in over the page and leaves quickly. Escape or a click outside closes it.",
+    base: "dialog",
+    examples: [
+      { file: "dialog-demo", title: "Preview" },
+      { file: "dialog-close", title: "Close button in the footer", text: "Hide the cross and show a full button instead." },
+    ],
+    props: [
+      { on: "DialogContent", name: "showCloseButton", type: "boolean", initial: "true", text: "Shows the cross in the corner." },
+      { on: "DialogFooter", name: "showCloseButton", type: "boolean", initial: "false", text: "Adds a Close button after its children." },
+    ],
+    notes: ["When people must choose before they go on, use Alert Dialog."],
+  },
+  "dropdown-menu": {
+    text: "Actions, checkboxes, single choices and submenus. Its button stays pushed in while the menu is open.",
+    base: "menu",
+    examples: [
+      { file: "dropdown-menu-demo", title: "Preview" },
+      { file: "dropdown-menu-options", title: "Options", text: "Checkbox and radio items keep the menu open, so people can change several things." },
+      { file: "dropdown-menu-submenu", title: "Submenu" },
+    ],
+    props: [
+      { on: "DropdownMenuContent", name: "side", type: '"top" | "right" | "bottom" | "left"', initial: '"bottom"', text: "Where it opens. It flips when there is no room." },
+      { on: "DropdownMenuContent", name: "align", type: '"start" | "center" | "end"', initial: '"start"', text: "Which edge of the button it lines up with." },
+      variant("DropdownMenuItem", '"default" | "destructive"', '"default"', "Red, for actions that remove something."),
+      { on: "DropdownMenuItem", name: "inset", type: "boolean", initial: "false", text: "Lines up with items that have an icon." },
+    ],
+    notes: ["DropdownMenuLabel has to sit inside a DropdownMenuGroup or DropdownMenuRadioGroup."],
+  },
+  empty: {
+    text: "Fills the space where content will be. Say what goes here, and offer the first step.",
+    examples: [
+      { file: "empty-demo", title: "Preview" },
+      { file: "empty-search", title: "No results", text: "Leave out the border inside a page that already has one." },
+    ],
+    props: [variant("EmptyMedia", '"default" | "icon"', '"default"', "Icon puts it on a coloured tile.")],
+  },
+  field: {
+    text: "Holds a label, a control, and the help or error that goes with it. It works with every form control in the library.",
+    examples: [
+      { file: "field-demo", title: "Preview" },
+      { file: "field-error", title: "Error", text: "Set data-invalid on the field and aria-invalid on the control." },
+      { file: "field-horizontal", title: "Label beside the control" },
+      { file: "field-set", title: "Group of fields", text: "FieldSet and FieldLegend name a group for screen readers too." },
+      { file: "field-choice-card", title: "Choice card", text: "Wrap a whole Field in FieldLabel and all of it can be pressed." },
+    ],
+    props: [
+      { on: "Field", name: "orientation", type: '"vertical" | "horizontal" | "responsive"', initial: '"vertical"', text: "Responsive goes side by side once its FieldGroup is wide enough." },
+      { on: "Field", name: "data-invalid", type: "boolean", text: "Turns the label red." },
+      variant("FieldLegend", '"legend" | "label"', '"legend"', "Label makes it as small as a field label."),
+      { on: "FieldError", name: "errors", type: "{ message?: string }[]", text: "Messages from a form library. Repeats are shown once." },
+    ],
+    notes: ["Connect the parts yourself: htmlFor on the label, id on the control, and aria-describedby for help and errors."],
+  },
+  input: {
+    text: "Sunk into the page instead of raised above it, so nobody mistakes it for a button.",
+    base: "input",
+    examples: [
+      { file: "input-demo", title: "Preview" },
+      { file: "input-field", title: "With a label and help" },
+      { file: "input-states", title: "States", text: "Invalid, disabled, and a file picker." },
+    ],
+  },
+  label: {
+    text: "Names a control. Pressing the label works like pressing the control, which makes small ones easier to hit.",
+    examples: [
+      { file: "label-demo", title: "Preview" },
+      { file: "label-wrap", title: "Around a control", text: "Wrapped like this, you do not need htmlFor and id." },
+    ],
+  },
+  progress: {
+    text: "A chunky bar whose fill overshoots a little before it settles.",
+    base: "progress",
+    examples: [
+      { file: "progress-demo", title: "Preview" },
+      { file: "progress-label", title: "With a label and value" },
+      { file: "progress-indeterminate", title: "Unknown amount", text: "Pass null while you do not know how much is left." },
+    ],
+    props: [{ on: "Progress", name: "value", type: "number | null", text: "From 0 to 100." }],
+  },
+  "radio-card": {
+    text: "For choices that deserve room. The chosen card stays pushed halfway in, so selection never depends on colour alone.",
+    base: "radio-group",
+    examples: [
+      { file: "radio-card-demo", title: "Preview" },
+      { file: "radio-card-grid", title: "Side by side" },
+    ],
+    notes: ["For short choices in a form, use Radio Group."],
+  },
+  "radio-group": {
+    text: "Small round keys for one choice out of a few. The chosen one stays pushed in.",
+    base: "radio-group",
+    examples: [
+      { file: "radio-group-demo", title: "Preview" },
+      { file: "radio-group-description", title: "With descriptions" },
+    ],
+    props: [
+      { on: "RadioGroup", name: "value", type: "string", text: "Controls it from outside. Use defaultValue to only set the start." },
+      { on: "RadioGroup", name: "onValueChange", type: "(value) => void", text: "Runs when the choice changes." },
+    ],
+    notes: ["Arrow keys move the choice, so the group is one Tab stop."],
+  },
+  select: {
+    text: "The key stays pushed in while its list is open. Type a letter to jump to an option.",
+    base: "select",
+    examples: [
+      { file: "select-demo", title: "Preview" },
+      { file: "select-groups", title: "Groups" },
+      { file: "select-states", title: "Small, invalid and disabled" },
+    ],
+    props: [
+      { on: "Select", name: "items", type: "{ value, label }[]", text: "Needed when a label differs from its value, so the button can show the label." },
+      { on: "SelectTrigger", name: "size", type: '"default" | "sm"', initial: '"default"', text: "How tall the button is." },
+      { on: "SelectContent", name: "alignItemWithTrigger", type: "boolean", initial: "false", text: "Opens with the chosen option on top of the button, as macOS does." },
+    ],
+  },
+  skeleton: {
+    text: "Grey shapes in the layout of what is loading, so the page does not jump when it arrives.",
+    examples: [
+      { file: "skeleton-demo", title: "Preview" },
+      { file: "skeleton-card", title: "Card", text: "Mark the container with aria-busy, so screen readers know to wait." },
+    ],
+  },
+  slider: {
+    text: "The thumb is a small key that stands above the track and drops level with it while you drag.",
+    base: "slider",
+    examples: [
+      { file: "slider-demo", title: "Preview" },
+      { file: "slider-range", title: "Range", text: "Pass two values. Name each thumb with getAriaLabel." },
+      { file: "slider-value", title: "Steps, with the value shown" },
+      { file: "slider-vertical", title: "Vertical" },
+    ],
+    props: [
+      { on: "Slider", name: "value", type: "number | number[]", text: "One number for one thumb, an array for several." },
+      { on: "Slider", name: "min, max, step", type: "number", initial: "0, 100, 1", text: "The limits, and how far one move goes." },
+      { on: "Slider", name: "getAriaLabel", type: "(index) => string", text: "Names each thumb of a range." },
+      { on: "Slider", name: "getAriaValueText", type: "(formatted, value, index) => string", text: "What a screen reader says for a value, such as 15 minutes." },
+    ],
+  },
+  spinner: {
+    text: "Three dots that hop in turn. It takes the size and colour of an icon, so it fits wherever an icon does.",
+    examples: [
+      { file: "spinner-demo", title: "Preview" },
+      { file: "spinner-inline", title: "Inside other components" },
+    ],
+    notes: ["When you know how much is left, use Progress. When you know the layout, use Skeleton."],
+  },
+  switch: {
+    text: "The thumb is a tiny keycap that stretches towards the other side while you hold it. For settings that apply right away.",
+    base: "switch",
+    examples: [
+      { file: "switch-demo", title: "Preview" },
+      { file: "switch-sizes", title: "Sizes and disabled" },
+    ],
+    props: [
+      { on: "Switch", name: "size", type: '"default" | "sm"', initial: '"default"', text: "How big it is." },
+      { on: "Switch", name: "checked", type: "boolean", text: "Controls it from outside. Use defaultChecked to only set the start." },
+      { on: "Switch", name: "onCheckedChange", type: "(checked: boolean) => void", text: "Runs when it changes." },
+    ],
+  },
+  tabs: {
+    text: "One keycap slides under the label you pick.",
+    base: "tabs",
+    examples: [
+      { file: "tabs-demo", title: "Preview" },
+      { file: "tabs-line", title: "Line" },
+      { file: "tabs-vertical", title: "Vertical" },
+    ],
+    props: [
+      variant("TabsList", '"default" | "line"', '"default"', "A sliding keycap, or a line under the label."),
+      { on: "Tabs", name: "orientation", type: '"horizontal" | "vertical"', initial: '"horizontal"', text: "Vertical puts the labels beside the content." },
+    ],
+  },
+  textarea: {
+    text: "Sunk in like Input, and grows with what you type.",
+    examples: [
+      { file: "textarea-demo", title: "Preview" },
+      { file: "textarea-field", title: "With a character limit" },
+    ],
+    notes: ["To stop it growing, add a height such as h-32, or a limit such as max-h-60."],
+  },
+  toast: {
+    text: "Short messages that stack in the corner. Hover to spread them out, swipe to dismiss.",
+    base: "toast",
+    setup: {
+      text: "Wrap your app in Toaster once. After that, call toast from anywhere, even outside React.",
+      code: `import { Toaster } from "@/components/ui/toast"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Toaster>{children}</Toaster>
+      </body>
+    </html>
+  )
+}`,
+    },
+    examples: [
+      { file: "toast-demo", title: "Preview" },
+      { file: "toast-types", title: "Status" },
+      { file: "toast-action", title: "With undo" },
+      { file: "toast-promise", title: "Loading, then done", text: "Pass a promise and the message changes when it settles." },
+    ],
+    props: [
+      { on: "toast.add", name: "title, description", type: "ReactNode", text: "What happened, and what to do about it." },
+      { on: "toast.add", name: "type", type: '"success" | "info" | "warning" | "error" | "loading"', text: "Picks the icon and its colour." },
+      { on: "toast.add", name: "actionProps", type: "button props", text: "Adds a button, for example Undo." },
+      { on: "toast.add", name: "timeout", type: "number", initial: "5000", text: "How long it stays, in milliseconds. Use 0 to keep it." },
+    ],
+  },
+  toggle: {
+    text: "A key that stays down until you press it again. For turning one thing on or off inside a toolbar.",
+    base: "toggle",
+    examples: [
+      { file: "toggle-demo", title: "Preview" },
+      { file: "toggle-outline", title: "Outline, with text" },
+      { file: "toggle-sizes", title: "Sizes" },
+    ],
+    props: [
+      variant("Toggle", '"default" | "outline"', '"default"', "Filled when on, or only outlined."),
+      size("Toggle", '"default" | "sm" | "lg"'),
+      { on: "Toggle", name: "pressed", type: "boolean", text: "Controls it from outside. Use defaultPressed to only set the start." },
+      { on: "Toggle", name: "onPressedChange", type: "(pressed: boolean) => void", text: "Runs when it changes." },
+    ],
+  },
+  "toggle-group": {
+    text: "A row of keys for one choice, or several.",
+    base: "toggle-group",
+    examples: [
+      { file: "toggle-group-demo", title: "Preview" },
+      { file: "toggle-group-multiple", title: "Several choices" },
+      { file: "toggle-group-joined", title: "Joined", text: "Set spacing to 0 and the keys share one shape." },
+    ],
+    props: [
+      { on: "ToggleGroup", name: "multiple", type: "boolean", initial: "false", text: "Lets more than one key stay down." },
+      { on: "ToggleGroup", name: "value", type: "string[]", text: "The keys that are down. Always an array, even for one choice." },
+      { on: "ToggleGroup", name: "spacing", type: "number", initial: "2", text: "The gap, in the spacing units of Tailwind." },
+      { on: "ToggleGroup", name: "variant, size", type: "Toggle variants and sizes", text: "Applies to every key in the group." },
+    ],
+  },
+  tooltip: {
+    text: "Pops up on hover or keyboard focus to name an icon. Touch screens never show it, so keep an aria-label too.",
+    base: "tooltip",
+    setup: {
+      text: "Wrap your app in TooltipProvider once, so all tooltips share one delay.",
+      code: `import { TooltipProvider } from "@/components/ui/tooltip"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
+    </html>
+  )
+}`,
+    },
+    examples: [
+      { file: "tooltip-demo", title: "Preview" },
+      { file: "tooltip-sides", title: "Sides" },
+    ],
+    props: [
+      { on: "TooltipProvider", name: "delay", type: "number", initial: "200", text: "How long to wait before showing, in milliseconds." },
+      { on: "TooltipContent", name: "side", type: '"top" | "right" | "bottom" | "left"', initial: '"top"', text: "Where it shows. It flips when there is no room." },
+    ],
+  },
+}

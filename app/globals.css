@@ -10,6 +10,20 @@
 }
 
 @layer base {
+  :root {
+    /* Two tones are enough: names and keywords stand out, comments step back. */
+    --code-foreground: var(--foreground);
+    --code-token-keyword: var(--primary-text);
+    --code-token-function: var(--foreground);
+    --code-token-constant: var(--foreground);
+    --code-token-string: var(--muted-foreground);
+    --code-token-string-expression: var(--muted-foreground);
+    --code-token-parameter: var(--foreground);
+    --code-token-punctuation: var(--muted-foreground);
+    --code-token-comment: var(--muted-foreground);
+    --code-token-link: var(--primary-text);
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);

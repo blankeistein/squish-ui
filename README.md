@@ -6,7 +6,8 @@ Open source [shadcn/ui](https://ui.shadcn.com) components with real depth: every
 control drops when pressed and springs back. One seed colour recolours
 everything. Built on Base UI and Tailwind CSS v4.
 
-**[Try it live](https://squish-ui-eight.vercel.app/)**
+**[Try it live](https://squish-ui-eight.vercel.app/)** or
+**[read the docs](https://squish-ui-eight.vercel.app/docs)**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/components-dark.png">
@@ -22,13 +23,22 @@ current colour tokens, so commit first:
 npx shadcn@latest add blankeistein/squish-ui/theme
 ```
 
-Then add components: `accordion`, `avatar`, `badge`, `button`, `card`,
-`checkbox`, `dialog`, `dropdown-menu`, `input`, `progress`, `radio-card`,
-`select`, `slider`, `switch`, `tabs`, `toast` or `tooltip`.
+Then add the components you need:
 
 ```bash
 npx shadcn@latest add blankeistein/squish-ui/button
 ```
+
+Each [component](https://squish-ui-eight.vercel.app/docs/components) has its own
+page with examples and props:
+
+| | |
+| --- | --- |
+| Actions | [Button](https://squish-ui-eight.vercel.app/docs/components/button), [Dropdown Menu](https://squish-ui-eight.vercel.app/docs/components/dropdown-menu), [Toggle](https://squish-ui-eight.vercel.app/docs/components/toggle), [Toggle Group](https://squish-ui-eight.vercel.app/docs/components/toggle-group) |
+| Forms | [Checkbox](https://squish-ui-eight.vercel.app/docs/components/checkbox), [Field](https://squish-ui-eight.vercel.app/docs/components/field), [Input](https://squish-ui-eight.vercel.app/docs/components/input), [Label](https://squish-ui-eight.vercel.app/docs/components/label), [Radio Card](https://squish-ui-eight.vercel.app/docs/components/radio-card), [Radio Group](https://squish-ui-eight.vercel.app/docs/components/radio-group), [Select](https://squish-ui-eight.vercel.app/docs/components/select), [Slider](https://squish-ui-eight.vercel.app/docs/components/slider), [Switch](https://squish-ui-eight.vercel.app/docs/components/switch), [Textarea](https://squish-ui-eight.vercel.app/docs/components/textarea) |
+| Display | [Accordion](https://squish-ui-eight.vercel.app/docs/components/accordion), [Avatar](https://squish-ui-eight.vercel.app/docs/components/avatar), [Badge](https://squish-ui-eight.vercel.app/docs/components/badge), [Card](https://squish-ui-eight.vercel.app/docs/components/card), [Tabs](https://squish-ui-eight.vercel.app/docs/components/tabs) |
+| Feedback | [Alert](https://squish-ui-eight.vercel.app/docs/components/alert), [Empty](https://squish-ui-eight.vercel.app/docs/components/empty), [Progress](https://squish-ui-eight.vercel.app/docs/components/progress), [Skeleton](https://squish-ui-eight.vercel.app/docs/components/skeleton), [Spinner](https://squish-ui-eight.vercel.app/docs/components/spinner), [Toast](https://squish-ui-eight.vercel.app/docs/components/toast) |
+| Overlays | [Alert Dialog](https://squish-ui-eight.vercel.app/docs/components/alert-dialog), [Dialog](https://squish-ui-eight.vercel.app/docs/components/dialog), [Tooltip](https://squish-ui-eight.vercel.app/docs/components/tooltip) |
 
 ![A dialog with an open select over an app, and a success toast in the corner](docs/overlays.png)
 
@@ -77,7 +87,12 @@ npm install
 npm run dev              # site on localhost:3000
 npm test                 # contrast checks across 220 seed colours
 npm run registry:build   # regenerate registry.json and app/theme.css
+npm run docs:build       # regenerate the code shown in the docs
 ```
+
+To add a component: write it in `registry/squish/ui`, list it in
+`lib/components.ts`, describe it in `lib/docs.ts`, and put its examples in
+`examples`. The tests tell you if you forget one.
 
 To publish a fork, set your repository in `lib/site.ts`, run
 `npm run registry:build`, and update the install commands above.

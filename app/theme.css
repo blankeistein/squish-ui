@@ -124,6 +124,14 @@
     translate: 300%;
   }
 }
+@keyframes squish-hop {
+  0%, 60%, 100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -90%;
+  }
+}
 @utility squish-edge {
   box-shadow: 0 var(--depth) 0 0 var(--edge);
 }

@@ -4,8 +4,9 @@
  *
  *   npm run registry:build
  */
-import { writeFileSync } from "node:fs"
+import { readFileSync, writeFileSync } from "node:fs"
 
+import { COMPONENTS } from "../lib/components"
 import { DEFAULT_SHAPE, generatePalette, MOTION, toCss } from "../lib/palette"
 import { DEFAULT_SEED, REPO } from "../lib/site"
 
@@ -24,6 +25,10 @@ const css: Css = {
   "@keyframes squish-slide": {
     from: { translate: "-100%" },
     to: { translate: "300%" },
+  },
+  "@keyframes squish-hop": {
+    "0%, 60%, 100%": { translate: "0 0" },
+    "30%": { translate: "0 -90%" },
   },
   "@utility squish-edge": {
     "box-shadow": "0 var(--depth) 0 0 var(--edge)",
@@ -82,25 +87,27 @@ const themeVars = {
 }
 
 const components = [
-  ["pressable", "Pressable", "Instant press handling for any control.", true],
-  ["button", "Button", "A keycap that drops and springs back.", true],
-  ["card", "Card", "A raised surface with a solid edge.", false],
-  ["switch", "Switch", "A sliding keycap that stretches while held.", true],
-  ["radio-card", "Radio Card", "Large choices that stay pushed in.", true],
-  ["input", "Input", "A sunken field, the opposite of a button.", true],
-  ["select", "Select", "A key that stays down while its list is open.", true],
-  ["slider", "Slider", "A small key that drops while you drag it.", true],
-  ["checkbox", "Checkbox", "A small key that stays pushed in when ticked.", true],
-  ["tabs", "Tabs", "One keycap slides under the active label.", true],
-  ["badge", "Badge", "A flat label, so it never looks pressable.", true],
-  ["dialog", "Dialog", "A card that bounces in over the page.", true],
-  ["dropdown-menu", "Dropdown Menu", "Actions and options behind one key.", true],
-  ["avatar", "Avatar", "A face or initials, alone or in a group.", true],
-  ["accordion", "Accordion", "Cards that drop open when you press their title.", true],
-  ["toast", "Toast", "Stacking messages with status, action and swipe.", true],
-  ["tooltip", "Tooltip", "A flat label that pops up next to a control.", true],
-  ["progress", "Progress", "A chunky bar with a springy fill.", true],
-] as const
+  {
+    name: "pressable",
+    title: "Pressable",
+    summary: "Instant press handling for any control.",
+  },
+  ...COMPONENTS,
+]
+
+/** Reads what a component needs from its own imports, so the two never disagree. */
+function dependenciesOf(name: string) {
+  const source = readFileSync(`registry/squish/ui/${name}.tsx`, "utf8")
+  const packages = new Set<string>()
+  const siblings = new Set<string>()
+  for (const [, from] of source.matchAll(/from "([^"]+)"/g)) {
+    const sibling = from.match(/^@\/registry\/squish\/ui\/(.+)$/)
+    if (sibling) siblings.add(sibling[1])
+    else packages.add(from.match(/^(@[^/]+\/)?[^/]+/)![0])
+  }
+  packages.delete("react")
+  return { packages: [...packages], siblings: [...siblings] }
+}
 
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
@@ -124,47 +131,20 @@ const registry = {
       },
       css,
     },
-    ...components.map(([name, title, description, usesBase]) => ({
-      name,
-      type: "registry:ui",
-      title,
-      description,
-      dependencies: [
-        "cn",
-        ...(usesBase ? ["@base-ui/react"] : []),
-        ...(["badge", "button", "tabs"].includes(name)
-          ? ["class-variance-authority"]
-          : []),
-        ...([
-          "accordion",
-          "checkbox",
-          "dialog",
-          "dropdown-menu",
-          "select",
-          "toast",
-        ].includes(name)
-          ? ["lucide-react"]
-          : []),
-      ],
-      registryDependencies: [
-        `${REPO}/theme`,
-        ...([
-          "accordion",
-          "button",
-          "checkbox",
-          "radio-card",
-          "select",
-          "switch",
-          "tabs",
-        ].includes(name)
-          ? [`${REPO}/pressable`]
-          : []),
-        ...(["dialog", "toast"].includes(name) ? [`${REPO}/button`] : []),
-      ],
-      files: [
-        { path: `registry/squish/ui/${name}.tsx`, type: "registry:ui" },
-      ],
-    })),
+    ...components.map(({ name, title, summary }) => {
+      const { packages, siblings } = dependenciesOf(name)
+      return {
+        name,
+        type: "registry:ui",
+        title,
+        description: summary,
+        dependencies: packages,
+        registryDependencies: ["theme", ...siblings].map((n) => `${REPO}/${n}`),
+        files: [
+          { path: `registry/squish/ui/${name}.tsx`, type: "registry:ui" },
+        ],
+      }
+    }),
   ],
 }
 

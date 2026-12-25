@@ -1,0 +1,68 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+
+import { Article, Code, Section, TextLink } from "@/components/docs/article"
+import { Install } from "@/components/docs/install"
+import { Snippet } from "@/components/docs/preview"
+import { buttonVariants } from "@/registry/squish/ui/button"
+
+export const metadata: Metadata = {
+  title: "Installation",
+  description: "Add Squish UI to a project that uses shadcn/ui.",
+  alternates: { canonical: "/docs" },
+}
+
+const SECTIONS = ["Before you start", "Add the theme", "Add a component", "Toasts and tooltips"]
+
+export default function Page() {
+  return (
+    <Article
+      title="Installation"
+      intro="Squish UI is a set of shadcn/ui components. The code is copied into your project, so you own it and can change anything."
+      sections={SECTIONS}
+    >
+      <Section title={SECTIONS[0]}>
+        <p>
+          You need a React project with Tailwind CSS v4 and shadcn/ui. If you do
+          not have one yet, follow the{" "}
+          <TextLink href="https://ui.shadcn.com/docs/installation">
+            shadcn/ui installation guide
+          </TextLink>{" "}
+          first.
+        </p>
+      </Section>
+      <Section title={SECTIONS[1]}>
+        <p>
+          Do this once. It replaces your current colour tokens, so commit your
+          work first.
+        </p>
+        <Install items={["theme"]} />
+      </Section>
+      <Section title={SECTIONS[2]}>
+        <p>Add only what you need. Anything it depends on comes along.</p>
+        <Install items={["button"]} />
+        <p>Then use it like any other component:</p>
+        <Snippet name="use" />
+        <p>
+          The names and props match shadcn/ui, so existing code keeps working.
+          The CLI asks before it overwrites a component you already have.
+        </p>
+      </Section>
+      <Section title={SECTIONS[3]}>
+        <p>
+          These two need a wrapper around your app: <Code>Toaster</Code> and{" "}
+          <Code>TooltipProvider</Code>. Skip this if you do not use them.
+        </p>
+        <Snippet name="providers" />
+      </Section>
+      <div className="flex flex-wrap gap-x-4 gap-y-5">
+        <Link href="/docs/components" className={buttonVariants()}>
+          Browse components
+        </Link>
+        <Link href="/docs/theming" className={buttonVariants({ variant: "outline" })}>
+          Choose your colours
+        </Link>
+      </div>
+    </Article>
+  )
+}
