@@ -70,6 +70,9 @@ function ComboboxInput({
   showTrigger?: boolean
   showClear?: boolean
 }) {
+  // Until the page is interactive, Base UI gives the button the id of the input.
+  const triggerId = React.useId()
+
   return (
     <ComboboxPrimitive.InputGroup
       data-slot="combobox-input-group"
@@ -91,7 +94,7 @@ function ComboboxInput({
         <ComboboxTrigger
           aria-label="Show options"
           disabled={disabled}
-          render={<Button variant="ghost" size="icon-sm" />}
+          render={<Button id={triggerId} variant="ghost" size="icon-sm" />}
           className={innerButton}
         />
       )}
