@@ -3,8 +3,9 @@
 Thanks for helping! Bug reports, ideas and pull requests are all welcome. For
 anything bigger than a fix, open an issue first so we can agree on the idea.
 
-A good bug report says what you did, what you expected and what happened, with
-your browser and device. Many bugs here are about touch, so a phone model helps.
+[Report a bug](https://github.com/blankeistein/squish-ui/issues/new?template=bug.yml)
+with the form. It asks for your browser and phone model, because many bugs here
+are about touch.
 
 ## Set up
 
@@ -65,6 +66,8 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+GitHub runs the same checks on every pull request.
 
 Add a line to the top of [CHANGELOG.md](CHANGELOG.md), under `Unreleased`, if
 people who use the components will notice your change. A screenshot or a short

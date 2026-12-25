@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the docs
+    url: https://squish-ui-eight.vercel.app/docs
+    about: How to install, update and theme the components.

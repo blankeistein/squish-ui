@@ -1,0 +1,63 @@
+name: Report a bug
+description: Something looks wrong or does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping to make Squish UI better! It takes about two minutes.
+  - type: input
+    id: component
+    attributes:
+      label: Component or page
+      placeholder: Slider
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong?
+      description: Also say what you expected. You can drop a screenshot or a recording here.
+      placeholder: The thumb stays down after I let go. I expected it to spring back.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: If it also happens on the docs site, a link to that page is perfect.
+      placeholder: |
+        1. Open the Slider page in the docs
+        2. Drag the thumb to the end
+        3. Let go outside the slider
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Phone
+        - Tablet
+        - Computer
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Phone or tablet model
+      description: Leave this empty if it only happens on a computer.
+      placeholder: Samsung Galaxy A54, Android 15
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 143
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Your code
+      description: Only if it happens in your own project. The smallest piece that shows the problem is best.
+      render: tsx

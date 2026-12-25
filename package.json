@@ -10,7 +10,7 @@
     "registry:build": "tsx scripts/build-registry.ts",
     "docs:build": "tsx scripts/build-docs.mts",
     "test": "tsx --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
