@@ -115,7 +115,10 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
 }
 
 /** Examples that read better small than the main one. */
-const SMALLER: Partial<Record<ComponentName, string>> = { field: "field-error" }
+const SMALLER: Partial<Record<ComponentName, string>> = {
+  field: "field-error",
+  "input-otp": "input-otp-check",
+}
 
 /** Taller than the frame. They start at the top and run off the bottom. */
 const TALL = new Set<ComponentName>(["accordion", "card", "empty", "radio-card", "table"])

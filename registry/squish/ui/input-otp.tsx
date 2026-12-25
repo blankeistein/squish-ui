@@ -54,8 +54,8 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       aria-label={index === 0 ? undefined : `Character ${index + 1} of ${length}`}
       className={cn(
-        // Smaller on phones, so six slots still fit.
-        "h-12 w-10 min-w-0 sm:h-14 sm:w-12 rounded-[calc(var(--radius)*0.8)] border-2 border-input bg-card text-center text-2xl font-extrabold text-card-foreground caret-primary shadow-[inset_0_3px_0_var(--muted)] outline-none",
+        // On phones the width follows the screen, so six slots still fit.
+        "h-14 w-[min(3rem,11vw)] min-w-0 sm:h-16 sm:w-14 rounded-[calc(var(--radius)*0.9)] border-2 border-input bg-card text-center text-2xl font-extrabold sm:text-3xl text-card-foreground caret-primary shadow-[inset_0_3px_0_var(--muted)] outline-none",
         // The slot you are in hops up a little.
         "transition-[scale,border-color] duration-300 ease-(--ease-squish) focus-visible:z-10 focus-visible:scale-107 motion-reduce:scale-100 motion-reduce:transition-none",
         "focus-visible:border-ring focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring/40",
