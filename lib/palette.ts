@@ -260,6 +260,7 @@ export function generatePalette(
     secondaryEdge: Oklch
     border: Oklch
     input: Oklch
+    off: Oklch
     /** Lightness step that moves a colour away from the page. */
     away: number
   }): Tokens {
@@ -302,6 +303,7 @@ export function generatePalette(
       ...fill("warning", warning, label),
       border: toHex(n.border),
       input: ensure(n.input, [background, card], 3, n.away),
+      off: ensure(n.off, [background, card], 3, n.away),
       ring: ensure(seed, [background, card], 3, n.away),
       // A very light seed would vanish against a light card.
       ...series(
@@ -322,7 +324,8 @@ export function generatePalette(
       secondary: tint(0.9, 0.045),
       secondaryEdge: tint(0.77, 0.07),
       border: tint(0.85, 0.045),
-      input: tint(0.68, 0.06),
+      input: tint(0.67, 0.15),
+      off: tint(0.68, 0.06),
       away: -0.01,
     }),
     dark: mode({
@@ -334,7 +337,8 @@ export function generatePalette(
       secondary: tint(0.4, 0.06),
       secondaryEdge: tint(0.3, 0.055),
       border: tint(0.38, 0.055),
-      input: tint(0.55, 0.06),
+      input: tint(0.64, 0.13),
+      off: tint(0.55, 0.06),
       away: 0.01,
     }),
   }

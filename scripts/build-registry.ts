@@ -79,6 +79,7 @@ const themeVars = {
   "color-destructive-edge": "var(--destructive-edge)",
   "color-destructive-text": "var(--destructive-text)",
   "color-card-edge": "var(--card-edge)",
+  "color-off": "var(--off)",
   "color-success": "var(--success)",
   "color-success-foreground": "var(--success-foreground)",
   "color-success-edge": "var(--success-edge)",

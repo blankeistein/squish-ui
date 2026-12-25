@@ -38,7 +38,8 @@
   --warning-foreground: #ffffff;
   --warning-edge: #b05a02;
   --border: #b6d2ea;
-  --input: #6e90af;
+  --input: #2293e0;
+  --off: #6e90af;
   --ring: #bb7f0b;
   --chart-1: #ffb01f;
   --chart-2: #00a2ee;
@@ -80,7 +81,8 @@
   --warning-foreground: #ffffff;
   --warning-edge: #b05a02;
   --border: #28455e;
-  --input: #547693;
+  --input: #3b93d5;
+  --off: #547693;
   --ring: #ffb01f;
   --chart-1: #ffb01f;
   --chart-2: #00a2ee;
@@ -123,6 +125,7 @@
   --color-warning-edge: var(--warning-edge);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-off: var(--off);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);

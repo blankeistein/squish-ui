@@ -276,7 +276,7 @@ function CarouselDots({
           onClick={() => api?.scrollTo(i)}
           className="group/dot grid h-8 min-w-6 cursor-pointer touch-manipulation place-items-center rounded-full px-1 outline-none focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring"
         >
-          <span className="h-3 w-3 rounded-full bg-input transition-[width,background-color] duration-300 ease-(--ease-squish) group-hover/dot:bg-muted-foreground group-aria-current/dot:w-8 group-aria-current/dot:bg-primary motion-reduce:transition-none" />
+          <span className="h-3 w-3 rounded-full bg-off transition-[width,background-color] duration-300 ease-(--ease-squish) group-hover/dot:bg-muted-foreground group-aria-current/dot:w-8 group-aria-current/dot:bg-primary motion-reduce:transition-none" />
         </button>
       ))}
     </div>

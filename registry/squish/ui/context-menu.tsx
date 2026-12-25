@@ -185,7 +185,7 @@ function ContextMenuCheckboxItem({
     >
       <span
         data-slot="context-menu-checkbox-item-indicator"
-        className="pointer-events-none grid size-6 shrink-0 place-items-center rounded-[min(calc(var(--radius)*0.45),0.5rem)] border-2 border-input bg-card group-data-checked/context-menu-item:border-ring group-data-checked/context-menu-item:bg-primary group-data-checked/context-menu-item:text-primary-foreground"
+        className="pointer-events-none grid size-6 shrink-0 place-items-center rounded-[min(calc(var(--radius)*0.45),0.5rem)] border-2 border-input bg-card group-data-checked/context-menu-item:border-primary group-data-checked/context-menu-item:bg-primary group-data-checked/context-menu-item:text-primary-foreground"
       >
         <ContextMenuPrimitive.CheckboxItemIndicator className="transition-[scale] duration-300 ease-(--ease-release) data-ending-style:scale-0 data-ending-style:duration-75 data-starting-style:scale-0 motion-reduce:transition-none">
           <CheckIcon className="size-4 stroke-[3.75]!" />
@@ -222,7 +222,7 @@ function ContextMenuRadioItem({
     >
       <span
         data-slot="context-menu-radio-item-indicator"
-        className="pointer-events-none grid size-6 shrink-0 place-items-center rounded-full border-2 border-input bg-card group-data-checked/context-menu-item:border-ring group-data-checked/context-menu-item:bg-primary"
+        className="pointer-events-none grid size-6 shrink-0 place-items-center rounded-full border-2 border-input bg-card group-data-checked/context-menu-item:border-primary group-data-checked/context-menu-item:bg-primary"
       >
         <ContextMenuPrimitive.RadioItemIndicator className="size-2.5 rounded-full bg-primary-foreground transition-[scale] duration-300 ease-(--ease-release) data-ending-style:scale-0 data-ending-style:duration-75 data-starting-style:scale-0 motion-reduce:transition-none" />
       </span>

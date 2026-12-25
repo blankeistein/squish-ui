@@ -11,7 +11,7 @@ const Combobox = ComboboxPrimitive.Root
 
 // Sunk in like an input, since you type into it.
 const fieldStyles =
-  "flex w-full min-w-0 cursor-text items-center rounded-(--radius) border-2 border-input bg-card text-base font-medium text-card-foreground shadow-[inset_0_3px_0_var(--muted)] transition-[border-color] has-[input:focus-visible]:border-ring has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-ring/40 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus-visible]:outline-destructive/40 has-[input:disabled]:pointer-events-none has-[input:disabled]:opacity-50 data-invalid:border-destructive data-popup-open:border-ring"
+  "flex w-full min-w-0 cursor-text items-center rounded-(--radius) border-2 border-input bg-card text-base font-medium text-card-foreground shadow-[inset_0_3px_0_var(--muted)] transition-[border-color] has-[input:focus-visible]:border-primary has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-ring/40 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]:focus-visible]:outline-destructive/40 has-[input:disabled]:pointer-events-none has-[input:disabled]:opacity-50 data-invalid:border-destructive data-popup-open:border-primary"
 
 // The field around it shows the focus.
 const inputStyles =

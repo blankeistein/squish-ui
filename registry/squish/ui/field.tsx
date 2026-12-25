@@ -103,8 +103,8 @@ function FieldLabel({
       className={cn(
         "group/field-label peer/field-label flex w-fit",
         // Around a whole field it becomes a card you can press anywhere.
-        "has-[>[data-slot=field]]:squish-edge has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-(--radius) has-[>[data-slot=field]]:border-2 has-[>[data-slot=field]]:border-border has-[>[data-slot=field]]:bg-card has-[>[data-slot=field]]:[--edge:var(--card-edge)] *:data-[slot=field]:p-4",
-        "has-[>[data-slot=field]]:has-data-checked:border-ring has-[>[data-slot=field]]:has-data-checked:[--edge:var(--ring)]",
+        "has-[>[data-slot=field]]:squish-edge has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-(--radius) has-[>[data-slot=field]]:border-2 has-[>[data-slot=field]]:border-input has-[>[data-slot=field]]:bg-card has-[>[data-slot=field]]:[--edge:var(--input)] *:data-[slot=field]:p-4",
+        "has-[>[data-slot=field]]:has-data-checked:border-primary has-[>[data-slot=field]]:has-data-checked:[--edge:var(--primary-edge)]",
         className
       )}
       {...props}

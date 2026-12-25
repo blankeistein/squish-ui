@@ -63,7 +63,7 @@ function InputOTPSlot({
         "h-14 w-[min(3rem,11vw)] min-w-0 sm:h-16 sm:w-14 rounded-[calc(var(--radius)*0.9)] border-2 border-input bg-card text-center text-2xl font-extrabold sm:text-3xl text-card-foreground caret-primary shadow-[inset_0_3px_0_var(--muted)] outline-none",
         // The slot you are in hops up a little.
         "transition-[scale,border-color] duration-300 ease-(--ease-squish) focus-visible:z-10 focus-visible:scale-107 motion-reduce:scale-100 motion-reduce:transition-none",
-        "focus-visible:border-ring focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring/40",
+        "focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring/40",
         "aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive/40 data-invalid:border-destructive data-invalid:focus-visible:outline-destructive/40",
         "disabled:cursor-not-allowed",
         className
@@ -78,7 +78,7 @@ function InputOTPSeparator({ className, ...props }: React.ComponentProps<"div">)
     <div
       data-slot="input-otp-separator"
       aria-hidden="true"
-      className={cn("h-1 w-2.5 shrink-0 rounded-full bg-input sm:w-3.5", className)}
+      className={cn("h-1 w-2.5 shrink-0 rounded-full bg-off sm:w-3.5", className)}
       {...props}
     />
   )

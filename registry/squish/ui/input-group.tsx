@@ -16,7 +16,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         "flex min-h-12 w-full min-w-0 items-center rounded-(--radius) border-2 border-input bg-card text-base font-medium text-card-foreground shadow-[inset_0_3px_0_var(--muted)] transition-[border-color]",
         // The field shows the focus and errors of the input inside.
-        "has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:outline-3 has-[[data-slot=input-group-control]:focus-visible]:outline-ring/40",
+        "has-[[data-slot=input-group-control]:focus-visible]:border-primary has-[[data-slot=input-group-control]:focus-visible]:outline-3 has-[[data-slot=input-group-control]:focus-visible]:outline-ring/40",
         "has-[[data-slot=input-group-control]:is([aria-invalid=true],[data-invalid])]:border-destructive has-[[data-slot=input-group-control]:is([aria-invalid=true],[data-invalid]):focus-visible]:outline-destructive/40",
         "has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50",
         // Addons above or below stack everything.

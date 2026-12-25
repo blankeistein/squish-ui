@@ -19,7 +19,7 @@ const toggleVariants = cva(
         default:
           "bg-secondary text-secondary-foreground [--edge:var(--secondary-edge)] hover:brightness-105 data-pressed:bg-primary data-pressed:text-primary-foreground data-pressed:[--edge:var(--primary-edge)]",
         outline:
-          "border-2 border-border bg-card text-card-foreground [--edge:var(--border)] hover:bg-accent data-pressed:border-ring data-pressed:text-primary-text data-pressed:[--edge:var(--ring)]",
+          "border-2 border-border bg-card text-card-foreground [--edge:var(--border)] hover:bg-accent data-pressed:border-primary data-pressed:text-primary-text data-pressed:[--edge:var(--primary-edge)]",
       },
       size: {
         default: "h-12 min-w-[calc(3rem+var(--depth))] px-3.5 text-base",

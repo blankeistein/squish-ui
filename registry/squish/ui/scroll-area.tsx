@@ -44,7 +44,7 @@ function ScrollBar({
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="rounded-full bg-input transition-[width,height,background-color] duration-200 ease-(--ease-release) group-hover/scroll-bar:bg-muted-foreground group-active/scroll-bar:bg-ring data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:min-w-10 data-[orientation=horizontal]:group-hover/scroll-bar:h-3 data-[orientation=horizontal]:group-active/scroll-bar:h-3 data-[orientation=vertical]:min-h-10 data-[orientation=vertical]:w-2 data-[orientation=vertical]:group-hover/scroll-bar:w-3 data-[orientation=vertical]:group-active/scroll-bar:w-3 motion-reduce:transition-none"
+        className="rounded-full bg-off transition-[width,height,background-color] duration-200 ease-(--ease-release) group-hover/scroll-bar:bg-muted-foreground group-active/scroll-bar:bg-ring data-[orientation=horizontal]:h-2 data-[orientation=horizontal]:min-w-10 data-[orientation=horizontal]:group-hover/scroll-bar:h-3 data-[orientation=horizontal]:group-active/scroll-bar:h-3 data-[orientation=vertical]:min-h-10 data-[orientation=vertical]:w-2 data-[orientation=vertical]:group-hover/scroll-bar:w-3 data-[orientation=vertical]:group-active/scroll-bar:w-3 motion-reduce:transition-none"
       />
     </ScrollAreaPrimitive.Scrollbar>
   )

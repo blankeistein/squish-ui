@@ -135,10 +135,10 @@ function QuestionnaireChoice({
         onPointerDown?.(event)
       }}
       className={cn(
-        "group/questionnaire-choice squish flex min-h-14 cursor-pointer items-center gap-3 rounded-(--radius) border-2 border-border bg-card px-4 py-2.5 text-start text-card-foreground select-none data-tile:justify-center data-tile:py-4 data-tile:text-center [--edge:var(--card-edge)] [--squish-x:1] [--squish-y:0.985] hover:bg-accent",
+        "group/questionnaire-choice squish flex min-h-14 cursor-pointer items-center gap-3 rounded-(--radius) border-2 border-input bg-card px-4 py-2.5 text-start text-card-foreground select-none data-tile:justify-center data-tile:py-4 data-tile:text-center [--edge:var(--input)] [--squish-x:1] [--squish-y:0.985] hover:bg-accent",
         "has-[>input:focus-visible]:outline-3 has-[>input:focus-visible]:outline-offset-[calc(var(--depth)+2px)] has-[>input:focus-visible]:outline-ring has-[>input:focus-visible]:outline-solid",
         // A chosen answer stays pushed halfway in, like a latched key.
-        "data-checked:squish-latched data-checked:border-ring data-checked:[--edge:var(--ring)]",
+        "data-checked:squish-latched data-checked:border-primary data-checked:[--edge:var(--primary-edge)]",
         // Red is for the wrong answer, or for all of them when there is none yet.
         "data-checked:data-invalid:border-destructive data-checked:data-invalid:[--edge:var(--destructive)] [fieldset:not(:has(:checked))_&]:data-invalid:border-destructive [fieldset:not(:has(:checked))_&]:data-invalid:[--edge:var(--destructive)]",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
@@ -153,7 +153,7 @@ function QuestionnaireChoice({
       <span
         aria-hidden
         data-slot="questionnaire-choice-indicator"
-        className="grid size-6 shrink-0 group-data-tile/questionnaire-choice:hidden place-items-center rounded-[min(calc(var(--radius)*0.45),0.5rem)] border-2 border-input bg-background text-primary-foreground group-data-checked/questionnaire-choice:border-ring group-data-checked/questionnaire-choice:bg-primary group-data-[type=radio]/questionnaire-choice:rounded-full"
+        className="grid size-6 shrink-0 group-data-tile/questionnaire-choice:hidden place-items-center rounded-[min(calc(var(--radius)*0.45),0.5rem)] border-2 border-input bg-background text-primary-foreground group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-[type=radio]/questionnaire-choice:rounded-full"
       >
         <span className="size-2.5 scale-0 rounded-full bg-current transition-[scale] duration-300 ease-(--ease-release) group-data-checked/questionnaire-choice:scale-100 group-data-[type=checkbox]/questionnaire-choice:hidden motion-reduce:transition-none" />
         <CheckIcon className="size-4 scale-0 stroke-[3.75] transition-[scale] duration-300 ease-(--ease-release) group-data-checked/questionnaire-choice:scale-100 group-data-[type=radio]/questionnaire-choice:hidden motion-reduce:transition-none" />
@@ -196,7 +196,7 @@ function QuestionnaireInput({
       data-slot="questionnaire-input"
       className={cn(
         "h-14 w-full min-w-0 rounded-(--radius) border-2 border-input bg-card px-4 text-base font-medium text-card-foreground shadow-[inset_0_3px_0_var(--muted)] transition-[border-color] outline-none placeholder:text-muted-foreground",
-        "focus-visible:border-ring focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring/40",
+        "focus-visible:border-primary focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring/40",
         "aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive/40",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className

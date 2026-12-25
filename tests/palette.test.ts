@@ -39,6 +39,8 @@ const UI: [string, string][] = [
   ["ring", "card"],
   ["input", "background"],
   ["input", "card"],
+  ["off", "background"],
+  ["off", "card"],
 ]
 
 // Dark mode only: a light seed may be faint on a light page, where the edge

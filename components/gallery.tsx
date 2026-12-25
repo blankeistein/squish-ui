@@ -57,7 +57,7 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
         <Card className="bg-primary">🍋</Card>
         <Card className="bg-success">🥕</Card>
       </div>
-      <div className="flex gap-3 [&>span]:h-3 [&>span]:w-3 [&>span]:rounded-full [&>span]:bg-input">
+      <div className="flex gap-3 [&>span]:h-3 [&>span]:w-3 [&>span]:rounded-full [&>span]:bg-off">
         <span />
         <span className="w-8! bg-primary!" />
         <span />

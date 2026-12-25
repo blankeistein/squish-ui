@@ -17,7 +17,7 @@ function NativeSelect({
         "data-[size=default]:h-12 data-[size=default]:text-base data-[size=sm]:h-9 data-[size=sm]:text-sm",
         "has-focus-visible:outline-3 has-focus-visible:outline-offset-[calc(var(--depth)+2px)] has-focus-visible:outline-ring has-focus-visible:outline-solid",
         // The key stays pushed in for as long as its list is open.
-        "has-[select:open]:squish-latched has-[select:open]:border-ring has-[select:open]:[--edge:var(--ring)]",
+        "has-[select:open]:squish-latched has-[select:open]:border-primary has-[select:open]:[--edge:var(--primary-edge)]",
         "has-[option[value='']:checked]:text-muted-foreground",
         "has-aria-invalid:border-destructive has-aria-invalid:[--edge:var(--destructive)]",
         "has-[select:disabled]:pointer-events-none has-[select:disabled]:opacity-50",

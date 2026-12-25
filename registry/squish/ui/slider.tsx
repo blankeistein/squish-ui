@@ -62,9 +62,9 @@ function Slider<Value extends number | readonly number[]>({
               <span
                 aria-hidden
                 className={cn(
-                  "pointer-events-none absolute inset-0 -translate-y-(--depth) rounded-[inherit] border-2 border-ring bg-white shadow-[0_var(--depth)_0_var(--ring)]",
+                  "pointer-events-none absolute inset-0 -translate-y-(--depth) rounded-[inherit] border-2 border-primary bg-white shadow-[0_var(--depth)_0_var(--primary-edge)]",
                   "transition-[translate,scale,box-shadow] duration-[340ms] ease-(--ease-release) motion-reduce:transition-none",
-                  "group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:translate-y-0 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:scale-x-105 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:scale-y-95 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:shadow-[0_0_0_var(--ring)] group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:transition-none motion-reduce:scale-100!",
+                  "group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:translate-y-0 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:scale-x-105 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:scale-y-95 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:shadow-[0_0_0_var(--primary-edge)] group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:transition-none motion-reduce:scale-100!",
                   "group-has-[:focus-visible]/slider-thumb:outline-3 group-has-[:focus-visible]/slider-thumb:outline-offset-[calc(var(--depth)+2px)] group-has-[:focus-visible]/slider-thumb:outline-ring group-has-[:focus-visible]/slider-thumb:outline-solid"
                 )}
               />

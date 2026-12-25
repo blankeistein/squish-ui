@@ -750,6 +750,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     base: "radio-group",
     examples: [
       { file: "radio-card-demo", title: "Preview" },
+      { file: "radio-card-icons", title: "With icons", text: "Put a RadioCardIcon before the title. It takes your main colour." },
       { file: "radio-card-grid", title: "Side by side" },
     ],
     notes: ["For short choices in a form, use Radio Group."],

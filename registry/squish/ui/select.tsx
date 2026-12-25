@@ -52,7 +52,7 @@ function SelectTrigger({
         "data-[size=default]:h-12 data-[size=default]:px-4 data-[size=default]:text-base data-[size=sm]:h-9 data-[size=sm]:px-3 data-[size=sm]:text-sm",
         "focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring",
         // The key stays pushed in for as long as its list is open.
-        "data-popup-open:squish-latched data-popup-open:border-ring data-popup-open:[--edge:var(--ring)]",
+        "data-popup-open:squish-latched data-popup-open:border-primary data-popup-open:[--edge:var(--primary-edge)]",
         "data-placeholder:text-muted-foreground",
         "aria-invalid:border-destructive aria-invalid:[--edge:var(--destructive)] data-invalid:border-destructive data-invalid:[--edge:var(--destructive)]",
         "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",

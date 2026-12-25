@@ -147,7 +147,7 @@ function DatePicker(props: DatePickerProps) {
       "squish flex h-12 w-full cursor-pointer items-center gap-3 rounded-(--radius) border-2 border-input bg-card px-4 text-start text-base font-bold text-card-foreground outline-none select-none [--edge:var(--input)] [--squish-x:1.01] hover:bg-accent",
       "focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring",
       // Stays pushed in for as long as the calendar is open.
-      "data-popup-open:squish-latched data-popup-open:border-ring data-popup-open:[--edge:var(--ring)]",
+      "data-popup-open:squish-latched data-popup-open:border-primary data-popup-open:[--edge:var(--primary-edge)]",
       "data-placeholder:text-muted-foreground",
       "aria-invalid:border-destructive aria-invalid:[--edge:var(--destructive)]",
       "disabled:pointer-events-none disabled:opacity-50",

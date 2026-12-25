@@ -3,6 +3,14 @@
 Components are copied into your project, so updates do not arrive by themselves.
 [How to update](README.md#update).
 
+## Unreleased
+
+- **Brighter outlines** for fields, selects, checkboxes, radio cards and sliders.
+  What you choose is outlined in your main colour. For this, `--input` is now a
+  bright colour, and the new `--off` is the old one, for a switch that is off.
+  Copy your theme again to get both.
+- New: `RadioCardIcon`, for an icon next to the title of a Radio Card.
+
 ## 1.0.0 (2026-12-25)
 
 The first release.

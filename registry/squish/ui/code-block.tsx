@@ -159,7 +159,7 @@ function CodeBlockContent({
       tabIndex={0}
       style={{ counterReset: `line ${startLine - 1}`, ...style }}
       className={cn(
-        "min-h-0 min-w-0 overflow-auto px-(--code-x) py-4 text-start font-mono leading-relaxed font-normal outline-hidden [scrollbar-color:var(--input)_transparent] [scrollbar-width:thin] group-data-[size=sm]/code-block:py-3 data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
+        "min-h-0 min-w-0 overflow-auto px-(--code-x) py-4 text-start font-mono leading-relaxed font-normal outline-hidden [scrollbar-color:var(--off)_transparent] [scrollbar-width:thin] group-data-[size=sm]/code-block:py-3 data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
         className
       )}
       {...props}
