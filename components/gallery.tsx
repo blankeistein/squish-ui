@@ -223,7 +223,7 @@ const SMALLER: Partial<Record<ComponentName, string>> = {
 
 /** Taller than the frame. They start at the top and run off the bottom. */
 const TALL = new Set<ComponentName>([
-  "accordion", "calendar", "card", "command", "empty", "radio-card", "scroll-area", "table",
+  "accordion", "calendar", "card", "command", "empty", "questionnaire", "radio-card", "scroll-area", "table",
 ])
 
 async function Thumbnail({ name }: { name: ComponentName }) {

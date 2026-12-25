@@ -6,6 +6,7 @@ export const COMPONENTS = [
   { name: "avatar", title: "Avatar", group: "Display", summary: "A face or initials, alone or in a group." },
   { name: "badge", title: "Badge", group: "Display", summary: "A flat label, so it never looks pressable." },
   { name: "breadcrumb", title: "Breadcrumb", group: "Navigation", summary: "The way back to where you came from." },
+  { name: "bubble", title: "Bubble", group: "Chat", summary: "What someone said, with room for reactions." },
   { name: "button", title: "Button", group: "Actions", summary: "A keycap that drops and springs back." },
   { name: "button-group", title: "Button Group", group: "Actions", summary: "Keys that belong together, joined in one row." },
   { name: "calendar", title: "Calendar", group: "Forms", summary: "A month of keys to pick a day or a stay from." },
@@ -30,12 +31,15 @@ export const COMPONENTS = [
   { name: "item", title: "Item", group: "Display", summary: "One row of a list, with an icon, text and a key." },
   { name: "kbd", title: "Kbd", group: "Display", summary: "A tiny keycap for keyboard shortcuts." },
   { name: "label", title: "Label", group: "Forms", summary: "Names a control, and focuses it when pressed." },
+  { name: "marker", title: "Marker", group: "Chat", summary: "A note between messages, such as the date." },
   { name: "menubar", title: "Menubar", group: "Navigation", summary: "File, Edit and Help, like in a desktop app." },
+  { name: "message", title: "Message", group: "Chat", summary: "A bubble with a face, a name and a time." },
   { name: "native-select", title: "Native Select", group: "Forms", summary: "A key that opens the list of the phone itself." },
   { name: "navigation-menu", title: "Navigation Menu", group: "Navigation", summary: "Menus for the top of a website, sharing one card." },
   { name: "pagination", title: "Pagination", group: "Navigation", summary: "One key per page, the current one lit up." },
   { name: "popover", title: "Popover", group: "Overlays", summary: "A small card next to the key that opened it." },
   { name: "progress", title: "Progress", group: "Feedback", summary: "A chunky bar with a springy fill." },
+  { name: "questionnaire", title: "Questionnaire", group: "Forms", summary: "One big question at a time, with a bar on top." },
   { name: "radio-card", title: "Radio Card", group: "Forms", summary: "Large choices that stay pushed in." },
   { name: "radio-group", title: "Radio Group", group: "Forms", summary: "Small round keys, one choice at a time." },
   { name: "scroll-area", title: "Scroll Area", group: "Display", summary: "A part that scrolls, with a chunky scrollbar." },
@@ -57,4 +61,4 @@ export const COMPONENTS = [
 ] as const
 
 export type ComponentName = (typeof COMPONENTS)[number]["name"]
-export const GROUPS = ["Actions", "Forms", "Display", "Navigation", "Feedback", "Overlays"] as const
+export const GROUPS = ["Actions", "Forms", "Display", "Navigation", "Feedback", "Overlays", "Chat"] as const

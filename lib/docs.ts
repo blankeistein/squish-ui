@@ -114,6 +114,22 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "BreadcrumbSeparator", name: "children", type: "ReactNode", initial: "a chevron", text: "What to show between two steps." },
     ],
   },
+  bubble: {
+    text: "The words of a chat. One corner is sharper, on the side of whoever is talking. It is flat, because you read it, until you make it a button.",
+    examples: [
+      { file: "bubble-demo", title: "Preview" },
+      { file: "bubble-variants", title: "Colours" },
+      { file: "bubble-replies", title: "Quick replies", text: "Render a button to let people answer with one press." },
+    ],
+    props: [
+      variant("Bubble", '"default" | "tinted" | "secondary" | "muted" | "outline" | "ghost" | "destructive"', '"default"', "The colour. Ghost has no bubble at all, for long answers."),
+      { on: "Bubble", name: "align", type: '"start" | "end"', initial: '"start"', text: "The side it is on. Inside a Message you set it on the Message instead." },
+      { on: "BubbleContent", name: "render", type: "ReactElement", text: "Pass a button or a link to turn it into a key." },
+      { on: "BubbleReactions", name: "side", type: '"top" | "bottom"', initial: '"bottom"', text: "Which edge it sits on." },
+      { on: "BubbleReactions", name: "align", type: '"start" | "end"', initial: '"end"', text: "Which corner it sits near." },
+    ],
+    notes: ["The default is a soft version of your theme colour with dark text, so long messages stay easy to read."],
+  },
   button: {
     text: "Drops by its full depth, flattens slightly, then springs back. It has the same variants and sizes as the shadcn/ui button, plus pop.",
     base: "button",
@@ -471,6 +487,18 @@ export const DOCS: Record<ComponentName, Doc> = {
       { file: "label-wrap", title: "Around a control", text: "Wrapped like this, you do not need htmlFor and id." },
     ],
   },
+  marker: {
+    text: "Something that happened in a chat but that nobody said: a new day, someone who joined, or a task still going on.",
+    examples: [
+      { file: "marker-demo", title: "Preview" },
+      { file: "marker-link", title: "Buttons and links" },
+    ],
+    props: [
+      variant("Marker", '"default" | "separator" | "border"', '"default"', "A line of text, text between two lines, or text above a line."),
+      { on: "Marker", name: "render", type: "ReactElement", text: "Pass a button or a link to make it pressable." },
+    ],
+    notes: ["Add role=\"status\" when the text changes by itself, so screen readers mention it."],
+  },
   menubar: {
     text: "A row of menus, like at the top of a desktop app. Once one is open, move along to open the next.",
     base: "menubar",
@@ -484,6 +512,18 @@ export const DOCS: Record<ComponentName, Doc> = {
       variant("MenubarItem", '"default" | "destructive"', '"default"', "Red, for actions that remove something."),
     ],
     notes: ["It suits editors and other big tools. For the pages of a website, use Navigation Menu."],
+  },
+  message: {
+    text: "Places a Bubble in a chat, with a face next to it, a name above it and the time or some buttons below.",
+    examples: [
+      { file: "message-demo", title: "Preview" },
+      { file: "message-group", title: "Several in a row", text: "Leave MessageAvatar empty until the last one. Only that one gets the sharp corner." },
+      { file: "message-actions", title: "With buttons", text: "The ghost bubble suits long answers, such as those of an assistant." },
+    ],
+    props: [
+      { on: "Message", name: "align", type: '"start" | "end"', initial: '"start"', text: "Use \"end\" for the person who is reading." },
+    ],
+    notes: ["When the avatar is the only thing that shows who is talking, give it an alt text."],
   },
   "native-select": {
     text: "Looks like Select, but opens the list of the browser. On a phone that is the picker people already know, which is easy to scroll with a thumb.",
@@ -555,6 +595,30 @@ export const DOCS: Record<ComponentName, Doc> = {
       { file: "progress-indeterminate", title: "Unknown amount", text: "Pass null while you do not know how much is left." },
     ],
     props: [{ on: "Progress", name: "value", type: "number | null", text: "From 0 to 100." }],
+  },
+  questionnaire: {
+    text: "Asks one question at a time, with large answers and a bar that fills up. Good for a first visit, a quiz or a short survey.",
+    examples: [
+      { file: "questionnaire-demo", title: "Preview" },
+      { file: "questionnaire-quiz", title: "Quiz", text: "Set invalid on the question to say an answer is wrong. With shortcuts, people can answer with a key." },
+      { file: "questionnaire-skip", title: "Skip, and answers of their own", text: "Leave out required, and QuestionnaireSkip appears." },
+    ],
+    props: [
+      { on: "Questionnaire", name: "items", type: "{ name, required?, disabled?, choices? }[]", text: "The questions in order, so the first one is there before JavaScript loads." },
+      { on: "Questionnaire", name: "item", type: "string", text: "The name of the question to show, when you want to decide that yourself. Goes with onItemChange." },
+      { on: "Questionnaire", name: "defaultItem", type: "string", text: "The question to start at." },
+      { on: "Questionnaire", name: "shortcuts", type: '"letters" | "numbers"', text: "Gives every answer a key." },
+      { on: "QuestionnaireItem", name: "name", type: "string", text: "The name of its answer in the form data." },
+      { on: "QuestionnaireItem", name: "required", type: "boolean", initial: "false", text: "Next only works with an answer." },
+      { on: "QuestionnaireItem", name: "multiple", type: "boolean", initial: "false", text: "Allows more than one answer." },
+      { on: "QuestionnaireChoice", name: "tile", type: "boolean", initial: "false", text: "Centres a picture above its name. Goes with QuestionnaireChoices className=\"grid-cols-2\"." },
+      { on: "QuestionnaireItem", name: "invalid", type: "boolean", initial: "false", text: "Marks the answer as wrong and shows QuestionnaireError." },
+      { on: "QuestionnaireItem", name: "disabled", type: "boolean", initial: "false", text: "Leaves the question out, for example because of an earlier answer." },
+    ],
+    notes: [
+      "It is a real form. Read the answers in onSubmit with new FormData(event.currentTarget).",
+      "The behaviour comes from @shadcn/react, so the parts match those of shadcn/ui.",
+    ],
   },
   "radio-card": {
     text: "For choices that deserve room. The chosen card stays pushed halfway in, so selection never depends on colour alone.",
