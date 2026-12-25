@@ -2,7 +2,7 @@
 
 # Squish UI
 
-Open source [shadcn/ui](https://ui.shadcn.com) components with real depth: every
+68 open source [shadcn/ui](https://ui.shadcn.com) components with real depth: every
 control drops when pressed and springs back. One seed colour recolours
 everything. Built on Base UI and Tailwind CSS v4.
 
@@ -42,6 +42,11 @@ page with examples and props:
 | Overlays | [Alert Dialog](https://squish-ui-eight.vercel.app/docs/components/alert-dialog), [Dialog](https://squish-ui-eight.vercel.app/docs/components/dialog), [Drawer](https://squish-ui-eight.vercel.app/docs/components/drawer), [Hover Card](https://squish-ui-eight.vercel.app/docs/components/hover-card), [Popover](https://squish-ui-eight.vercel.app/docs/components/popover), [Sheet](https://squish-ui-eight.vercel.app/docs/components/sheet), [Tooltip](https://squish-ui-eight.vercel.app/docs/components/tooltip) |
 | Chat | [Attachment](https://squish-ui-eight.vercel.app/docs/components/attachment), [Bubble](https://squish-ui-eight.vercel.app/docs/components/bubble), [Marker](https://squish-ui-eight.vercel.app/docs/components/marker), [Message](https://squish-ui-eight.vercel.app/docs/components/message), [Message Scroller](https://squish-ui-eight.vercel.app/docs/components/message-scroller), [Trace](https://squish-ui-eight.vercel.app/docs/components/trace) |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/more-dark.png">
+  <img src="docs/more-light.png" alt="A calendar with a range of days, a list of people, a menu bar, a bar chart, chat bubbles, a code field, breadcrumbs, a questionnaire and a donut chart in the Squish UI style">
+</picture>
+
 ![A dialog with an open select over an app, and a success toast in the corner](docs/overlays.png)
 
 For toasts, wrap your app in `<Toaster>` once, then call
@@ -51,10 +56,26 @@ they share one delay.
 Adding a component without the theme step works, but keeps your existing
 colours, so edges may not match their fills.
 
+## Update
+
+Components are copied into your project, so you decide when to update. See what
+is new in the [changelog](CHANGELOG.md), then compare a component with yours:
+
+```bash
+npx shadcn@latest add blankeistein/squish-ui/button --diff
+```
+
+Run it without `--diff` to replace your copy. Commit your own changes first.
+
 ## Examples
 
 Whole pages made of the components, on [the examples page](https://squish-ui-eight.vercel.app/examples).
 Each command adds one with every component it needs:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/examples-dark.png">
+  <img src="docs/examples-light.png" alt="The dashboard on a computer, with the quiz and the chat on phones in front of it">
+</picture>
 
 | Example | Command |
 | --- | --- |
@@ -93,19 +114,11 @@ the `Pressable` button instead, or pass its `startPress` to `onPointerDown`.
 The edge is a shadow, so it takes no layout space: leave at least `--depth` of
 room below.
 
-## Develop
+## Contribute
 
-```bash
-npm install
-npm run dev              # site on localhost:3000
-npm test                 # contrast checks across 220 seed colours
-npm run registry:build   # regenerate registry.json and app/theme.css
-npm run docs:build       # regenerate the code shown in the docs
-```
-
-To add a component: write it in `registry/squish/ui`, list it in
-`lib/components.ts`, describe it in `lib/docs.ts`, and put its examples in
-`examples`. The tests tell you if you forget one.
+Bug reports, ideas and pull requests are welcome.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the site and add a
+component.
 
 To publish a fork, set your repository in `lib/site.ts`, run
 `npm run registry:build`, and update the install commands above.

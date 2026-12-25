@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Article, Code, Section, TextLink } from "@/components/docs/article"
 import { Install } from "@/components/docs/install"
 import { Snippet } from "@/components/docs/preview"
+import { REPO } from "@/lib/site"
 import { buttonVariants } from "@/registry/squish/ui/button"
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs" },
 }
 
-const SECTIONS = ["Before you start", "Add the theme", "Add a component", "Toasts and tooltips"]
+const SECTIONS = ["Before you start", "Add the theme", "Add a component", "Toasts and tooltips", "Update"]
 
 export default function Page() {
   return (
@@ -54,6 +55,15 @@ export default function Page() {
           <Code>TooltipProvider</Code>. Skip this if you do not use them.
         </p>
         <Snippet name="providers" />
+      </Section>
+      <Section title={SECTIONS[4]}>
+        <p>
+          The code is yours, so updates do not arrive by themselves. See what is
+          new in the{" "}
+          <TextLink href={`https://github.com/${REPO}/blob/main/CHANGELOG.md`}>changelog</TextLink>
+          , then run the same command again. Add <Code>--diff</Code> to compare
+          it with your copy first.
+        </p>
       </Section>
       <div className="flex flex-wrap gap-x-4 gap-y-5">
         <Link href="/docs/components" className={buttonVariants()}>
