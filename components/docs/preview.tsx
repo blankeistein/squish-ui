@@ -7,7 +7,7 @@ import { buttonVariants } from "@/registry/squish/ui/button"
 
 import { CodePanel } from "./code-panel"
 
-const FRAME = "overflow-clip rounded-(--radius) border-2 border-border"
+export const FRAME = "overflow-clip rounded-(--radius) border-2 border-border"
 
 /** A running example with the code that made it. */
 export async function Preview({ file, title, full }: Example) {
@@ -15,7 +15,7 @@ export async function Preview({ file, title, full }: Example) {
   if (full)
     return (
       <div className={FRAME}>
-        <Screen file={file} title={title} />
+        <Screen src={`/view/${file}`} title={title} />
         <CodePanel code={example.code} html={example.html} className="border-t-2 border-border" />
       </div>
     )
@@ -33,22 +33,22 @@ export async function Preview({ file, title, full }: Example) {
 }
 
 /**
- * An example that needs a whole screen. With enough room it shows a screen of
+ * A page that needs a whole screen. With enough room it shows a screen of
  * 60rem scaled to fit, and on a phone it is simply as wide as the page.
  */
-function Screen({ file, title }: { file: string; title: string }) {
+export function Screen({ src, title }: { src: string; title: string }) {
   return (
     <div className="@container relative">
       <div className="h-140 overflow-hidden @xl:h-auto @xl:aspect-[4/3]">
         <iframe
-          src={`/view/${file}`}
+          src={src}
           title={`${title} example`}
           loading="lazy"
           className="block size-full origin-top-left @xl:h-180 @xl:w-240 @xl:[scale:tan(atan2(100cqw,60rem))]"
         />
       </div>
       <a
-        href={`/view/${file}`}
+        href={src}
         target="_blank"
         rel="noreferrer"
         className={buttonVariants({

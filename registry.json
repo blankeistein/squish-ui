@@ -1613,6 +1613,90 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "dashboard",
+      "type": "registry:block",
+      "title": "Dashboard",
+      "description": "A bakery that keeps up with its orders, its sales and its menu.",
+      "dependencies": [
+        "lucide-react",
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/toast",
+        "blankeistein/squish-ui/badge",
+        "blankeistein/squish-ui/sidebar",
+        "blankeistein/squish-ui/switch",
+        "blankeistein/squish-ui/card",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/dialog",
+        "blankeistein/squish-ui/field",
+        "blankeistein/squish-ui/input",
+        "blankeistein/squish-ui/select",
+        "blankeistein/squish-ui/data-table",
+        "blankeistein/squish-ui/dropdown-menu",
+        "blankeistein/squish-ui/toggle-group",
+        "blankeistein/squish-ui/empty",
+        "blankeistein/squish-ui/item",
+        "blankeistein/squish-ui/progress",
+        "blankeistein/squish-ui/chart",
+        "blankeistein/squish-ui/table"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/blocks/dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/dashboard/page.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/dashboard.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/data.ts",
+          "type": "registry:component",
+          "target": "components/dashboard/data.ts"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/delta.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/delta.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/menu.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/menu.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/new-order.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/new-order.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/orders.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/orders.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/overview.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/overview.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/sales-card.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/sales-card.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/dashboard/components/dashboard/status.ts",
+          "type": "registry:component",
+          "target": "components/dashboard/status.ts"
+        }
+      ]
     }
   ]
 }

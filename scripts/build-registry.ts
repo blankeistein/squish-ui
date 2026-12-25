@@ -4,8 +4,9 @@
  *
  *   npm run registry:build
  */
-import { readFileSync, writeFileSync } from "node:fs"
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 
+import { BLOCKS } from "../lib/blocks"
 import { COMPONENTS } from "../lib/components"
 import { DEFAULT_SHAPE, generatePalette, MOTION, toCss } from "../lib/palette"
 import { DEFAULT_SEED, REPO } from "../lib/site"
@@ -116,17 +117,38 @@ const COMPANIONS: Record<string, string[]> = {
 }
 
 /** Reads what a component needs from its own imports, so the two never disagree. */
-function dependenciesOf(name: string) {
-  const source = readFileSync(`registry/squish/ui/${name}.tsx`, "utf8")
+function dependenciesOf(files: string[], companions: string[] = []) {
   const packages = new Set<string>()
-  const siblings = new Set<string>(COMPANIONS[name])
-  for (const [, from] of source.matchAll(/from "([^"]+)"/g)) {
-    const sibling = from.match(/^@\/registry\/squish\/ui\/(.+)$/)
-    if (sibling) siblings.add(sibling[1])
-    else packages.add(from.match(/^(@[^/]+\/)?[^/]+/)![0])
-  }
+  const siblings = new Set<string>(companions)
+  for (const file of files)
+    for (const [, from] of readFileSync(file, "utf8").matchAll(/from "([^"]+)"/g)) {
+      const sibling = from.match(/^@\/registry\/squish\/ui\/(.+)$/)
+      if (sibling) siblings.add(sibling[1])
+      // The rest of a block comes with it.
+      else if (!/^(@\/|\.)/.test(from)) packages.add(from.match(/^(@[^/]+\/)?[^/]+/)![0])
+    }
   packages.delete("react")
-  return { packages: [...packages], siblings: [...siblings] }
+  packages.delete("next")
+  return {
+    dependencies: [...packages],
+    registryDependencies: ["theme", ...siblings].map((n) => `${REPO}/${n}`),
+  }
+}
+
+/** The page of a block, and its parts in a folder of their own. */
+function blockFiles(name: string) {
+  const folder = `registry/squish/blocks/${name}`
+  const parts = `components/${name}`
+  return [
+    { path: `${folder}/page.tsx`, type: "registry:page", target: `app/${name}/page.tsx` },
+    ...readdirSync(`${folder}/${parts}`)
+      .sort()
+      .map((file) => ({
+        path: `${folder}/${parts}/${file}`,
+        type: "registry:component",
+        target: `${parts}/${file}`,
+      })),
+  ]
 }
 
 const registry = {
@@ -152,17 +174,25 @@ const registry = {
       css,
     },
     ...components.map(({ name, title, summary }) => {
-      const { packages, siblings } = dependenciesOf(name)
+      const path = `registry/squish/ui/${name}.tsx`
       return {
         name,
         type: "registry:ui",
         title,
         description: summary,
-        dependencies: packages,
-        registryDependencies: ["theme", ...siblings].map((n) => `${REPO}/${n}`),
-        files: [
-          { path: `registry/squish/ui/${name}.tsx`, type: "registry:ui" },
-        ],
+        ...dependenciesOf([path], COMPANIONS[name]),
+        files: [{ path, type: "registry:ui" }],
+      }
+    }),
+    ...BLOCKS.map(({ name, title, summary }) => {
+      const files = blockFiles(name)
+      return {
+        name,
+        type: "registry:block",
+        title,
+        description: summary,
+        ...dependenciesOf(files.map(({ path }) => path)),
+        files,
       }
     }),
   ],

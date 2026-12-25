@@ -51,6 +51,16 @@ they share one delay.
 Adding a component without the theme step works, but keeps your existing
 colours, so edges may not match their fills.
 
+## Examples
+
+Whole pages made of the components, on [the examples page](https://squish-ui-eight.vercel.app/examples).
+This adds a [dashboard](https://squish-ui-eight.vercel.app/examples/dashboard) at `/dashboard`, with every
+component it needs:
+
+```bash
+npx shadcn@latest add blankeistein/squish-ui/dashboard
+```
+
 ## Make it yours
 
 Open the [playground](https://squish-ui-eight.vercel.app/), pick a seed colour,

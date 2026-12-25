@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MoonIcon, PaletteIcon, SunIcon } from "lucide-react"
+import { MenuIcon, MoonIcon, PaletteIcon, SunIcon } from "lucide-react"
 import { cn } from "cn"
 
 import { REPO } from "@/lib/site"
@@ -10,6 +10,7 @@ import { Button } from "@/registry/squish/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -21,11 +22,14 @@ import { PRESETS, useColours, useDark } from "./theme"
 const LINKS = [
   { href: "/docs", text: "Docs" },
   { href: "/docs/components", text: "Components" },
+  { href: "/examples", text: "Examples" },
+  { href: `https://github.com/${REPO}`, text: "GitHub" },
 ]
 
 export function SiteHeader() {
   const path = usePathname()
-  const current = path.startsWith("/docs/components") ? "/docs/components" : path.startsWith("/docs") ? "/docs" : "/"
+  // The longest one that fits, as /docs/components also starts with /docs.
+  const current = LINKS.findLast(({ href }) => path.startsWith(href))?.href
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-border bg-card">
@@ -36,9 +40,9 @@ export function SiteHeader() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="" className="size-8" />
-          <span className="max-sm:sr-only">Squish UI</span>
+          Squish UI
         </Link>
-        <nav aria-label="Main" className="flex items-center font-bold">
+        <nav aria-label="Main" className="flex items-center font-bold max-sm:hidden">
           {LINKS.map((link) => (
             <Link
               key={link.href}
@@ -52,23 +56,40 @@ export function SiteHeader() {
               {link.text}
             </Link>
           ))}
-          <a
-            href={`https://github.com/${REPO}`}
-            className="rounded-(--radius) px-3 py-2 text-muted-foreground hover:text-foreground focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-ring max-sm:hidden"
-          >
-            GitHub
-          </a>
         </nav>
         <div className="ml-auto flex items-center gap-2.5 pb-(--depth)">
           <ColourMenu />
           <DarkButton />
+          <PhoneMenu />
         </div>
       </div>
     </header>
   )
 }
 
-function ColourMenu() {
+/** The same links, on a screen without room for them in a row. */
+function PhoneMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button size="icon-sm" variant="outline" aria-label="Menu" className="sm:hidden" />
+        }
+      >
+        <MenuIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-44">
+        {LINKS.map((link) => (
+          <DropdownMenuItem key={link.href} render={<Link href={link.href} />}>
+            {link.text}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+export function ColourMenu() {
   const { seed, change } = useColours()
 
   return (
@@ -97,7 +118,7 @@ function ColourMenu() {
   )
 }
 
-function DarkButton() {
+export function DarkButton() {
   const [dark, setDark] = useDark()
 
   return (

@@ -19,7 +19,12 @@ export default function Page() {
       </section>
       <main className="mx-auto flex max-w-6xl flex-col gap-20 px-4 py-20 sm:px-8">
         <section className="flex flex-col gap-8">
-          <h2 className="text-3xl font-black sm:text-4xl">In a real app</h2>
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+            <h2 className="text-3xl font-black sm:text-4xl">In a real app</h2>
+            <Link href="/examples" className={buttonVariants({ variant: "outline" })}>
+              Whole pages
+            </Link>
+          </div>
           <Examples />
         </section>
         <section className="flex flex-col gap-10">
