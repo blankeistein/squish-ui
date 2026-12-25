@@ -716,7 +716,7 @@ export const DOCS: Record<ComponentName, Doc> = {
     notes: ["Arrow keys move the choice, so the group is one Tab stop."],
   },
   resizable: {
-    text: "Panels side by side or on top of each other, with a line between them that you can drag. The grip drops and lights up while you hold it. The arrow keys work too.",
+    text: "Panels side by side or on top of each other, with a line between them that you can drag. The grip lights up while you hold it. The arrow keys work too.",
     examples: [
       { file: "resizable-demo", title: "Preview" },
       { file: "resizable-collapse", title: "A panel that closes", text: "Drag the list until it is very narrow, or press the button." },
