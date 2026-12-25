@@ -12,10 +12,17 @@ import { ArrowDownIcon } from "lucide-react"
 
 import { Button } from "@/registry/squish/ui/button"
 
-function MessageScrollerProvider(
-  props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>
-) {
-  return <MessageScrollerPrimitive.Provider {...props} />
+function MessageScrollerProvider({
+  // The usual 8px, plus the 12px that each row reaches past its own content.
+  scrollEdgeThreshold = 20,
+  ...props
+}: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>) {
+  return (
+    <MessageScrollerPrimitive.Provider
+      scrollEdgeThreshold={scrollEdgeThreshold}
+      {...props}
+    />
+  )
 }
 
 /** Fills its parent, so give the parent a height. */

@@ -12,4 +12,10 @@ export const BLOCKS = [
     summary: "Five kinds of questions, a streak to keep, and what you miss comes back at the end.",
     parts: ["radio-card", "toggle", "slider", "progress", "badge", "kbd", "alert-dialog"],
   },
+  {
+    name: "chat",
+    title: "Chat",
+    summary: "Friends, a group and a pizza place. Write to them, and they write back.",
+    parts: ["message", "bubble", "message-scroller", "attachment", "marker", "input-group", "context-menu"],
+  },
 ] as const

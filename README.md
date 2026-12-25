@@ -53,14 +53,14 @@ colours, so edges may not match their fills.
 
 ## Examples
 
-Whole pages made of the components, on [the examples page](https://squish-ui-eight.vercel.app/examples):
-a [dashboard](https://squish-ui-eight.vercel.app/examples/dashboard) and a
-[quiz](https://squish-ui-eight.vercel.app/examples/quiz). This adds the quiz at `/quiz`, with every
-component it needs:
+Whole pages made of the components, on [the examples page](https://squish-ui-eight.vercel.app/examples).
+Each command adds one with every component it needs:
 
-```bash
-npx shadcn@latest add blankeistein/squish-ui/quiz
-```
+| Example | Command |
+| --- | --- |
+| [Dashboard](https://squish-ui-eight.vercel.app/examples/dashboard) | `npx shadcn@latest add blankeistein/squish-ui/dashboard` |
+| [Quiz](https://squish-ui-eight.vercel.app/examples/quiz) | `npx shadcn@latest add blankeistein/squish-ui/quiz` |
+| [Chat](https://squish-ui-eight.vercel.app/examples/chat) | `npx shadcn@latest add blankeistein/squish-ui/chat` |
 
 ## Make it yours
 

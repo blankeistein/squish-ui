@@ -1753,6 +1753,77 @@
           "target": "components/quiz/screens.tsx"
         }
       ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:block",
+      "title": "Chat",
+      "description": "Friends, a group and a pizza place. Write to them, and they write back.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/badge",
+        "blankeistein/squish-ui/empty",
+        "blankeistein/squish-ui/input-group",
+        "blankeistein/squish-ui/use-phone",
+        "blankeistein/squish-ui/attachment",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/popover",
+        "blankeistein/squish-ui/avatar",
+        "blankeistein/squish-ui/bubble",
+        "blankeistein/squish-ui/context-menu",
+        "blankeistein/squish-ui/message",
+        "blankeistein/squish-ui/alert-dialog",
+        "blankeistein/squish-ui/dropdown-menu",
+        "blankeistein/squish-ui/marker",
+        "blankeistein/squish-ui/message-scroller",
+        "blankeistein/squish-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/blocks/chat/page.tsx",
+          "type": "registry:page",
+          "target": "app/chat/page.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/chat/components/chat/chat-list.tsx",
+          "type": "registry:component",
+          "target": "components/chat/chat-list.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/chat/components/chat/chat.tsx",
+          "type": "registry:component",
+          "target": "components/chat/chat.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/chat/components/chat/composer.tsx",
+          "type": "registry:component",
+          "target": "components/chat/composer.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/chat/components/chat/data.ts",
+          "type": "registry:component",
+          "target": "components/chat/data.ts"
+        },
+        {
+          "path": "registry/squish/blocks/chat/components/chat/face.tsx",
+          "type": "registry:component",
+          "target": "components/chat/face.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/chat/components/chat/messages.tsx",
+          "type": "registry:component",
+          "target": "components/chat/messages.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/chat/components/chat/thread.tsx",
+          "type": "registry:component",
+          "target": "components/chat/thread.tsx"
+        }
+      ]
     }
   ]
 }
