@@ -462,6 +462,7 @@
       "title": "Calendar",
       "description": "A month of keys to pick a day or a stay from.",
       "dependencies": [
+        "@base-ui/react",
         "cn",
         "lucide-react",
         "react-day-picker"
@@ -502,6 +503,7 @@
       "title": "Carousel",
       "description": "Cards you swipe through, one after another.",
       "dependencies": [
+        "@base-ui/react",
         "cn",
         "embla-carousel-react",
         "lucide-react"
@@ -662,6 +664,31 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "A table you can sort, search and page through.",
+      "dependencies": [
+        "@tanstack/react-table",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/checkbox",
+        "blankeistein/squish-ui/dropdown-menu",
+        "blankeistein/squish-ui/input-group",
+        "blankeistein/squish-ui/table"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
@@ -704,6 +731,24 @@
       "files": [
         {
           "path": "registry/squish/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Turns everything around for Arabic or Hebrew.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/direction.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1332,6 +1377,27 @@
       ]
     },
     {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "The well-known toast package in our style.",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "sonner"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1524,6 +1590,26 @@
       "files": [
         {
           "path": "registry/squish/ui/trace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "Titles, text, lists and quotes that match.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/typography.tsx",
           "type": "registry:ui"
         }
       ]

@@ -58,9 +58,9 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="avatar-badge"
       className={cn(
-        "absolute -right-0.5 -bottom-0.5 z-10 inline-flex size-4 items-center justify-center rounded-full bg-success text-success-foreground ring-3 ring-background select-none [&>svg]:size-3 [&>svg]:stroke-[4]",
+        "absolute -end-0.5 -bottom-0.5 z-10 inline-flex size-4 items-center justify-center rounded-full bg-success text-success-foreground ring-3 ring-background select-none [&>svg]:size-3 [&>svg]:stroke-[4]",
         "group-data-[size=sm]/avatar:size-2.5 group-data-[size=sm]/avatar:ring-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
-        "group-data-[size=lg]/avatar:right-0 group-data-[size=lg]/avatar:bottom-0 group-data-[size=lg]/avatar:size-5 group-data-[size=lg]/avatar:[&>svg]:size-3.5",
+        "group-data-[size=lg]/avatar:end-0 group-data-[size=lg]/avatar:bottom-0 group-data-[size=lg]/avatar:size-5 group-data-[size=lg]/avatar:[&>svg]:size-3.5",
         className
       )}
       {...props}

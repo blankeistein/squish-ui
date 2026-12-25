@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useDirection } from "@base-ui/react/direction-provider"
 import { cn } from "cn"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
@@ -60,8 +61,11 @@ function Carousel({
   onKeyDown,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
+  const direction = useDirection()
+  const rtl = (opts?.direction ?? direction) === "rtl"
   const [carouselRef, api] = useEmblaCarousel(
     {
+      direction,
       ...opts,
       axis: orientation === "horizontal" ? "x" : "y",
       breakpoints: {
@@ -112,7 +116,9 @@ function Carousel({
       return
     const [prev, next] =
       orientation === "horizontal"
-        ? ["ArrowLeft", "ArrowRight"]
+        ? rtl
+          ? ["ArrowRight", "ArrowLeft"]
+          : ["ArrowLeft", "ArrowRight"]
         : ["ArrowUp", "ArrowDown"]
     if (event.key !== prev && event.key !== next) return
     event.preventDefault()
@@ -153,7 +159,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
         className={cn(
           "flex",
           orientation === "horizontal"
-            ? "-ml-4 touch-pan-y touch-pinch-zoom"
+            ? "-ms-4 touch-pan-y touch-pinch-zoom"
             : "-mt-4 touch-pan-x touch-pinch-zoom flex-col",
           className
         )}
@@ -174,7 +180,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="carousel-item"
       className={cn(
         "min-w-0 shrink-0 grow-0 basis-full",
-        orientation === "horizontal" ? "pl-4" : "pt-4",
+        orientation === "horizontal" ? "ps-4" : "pt-4",
         className
       )}
       {...props}
@@ -216,7 +222,7 @@ function CarouselPrevious({
       {...props}
     >
       <ChevronLeftIcon
-        className={orientation === "vertical" ? "rotate-90" : undefined}
+        className={orientation === "vertical" ? "rotate-90" : "rtl:rotate-180"}
       />
     </Button>
   )
@@ -241,7 +247,7 @@ function CarouselNext({
       {...props}
     >
       <ChevronRightIcon
-        className={orientation === "vertical" ? "rotate-90" : undefined}
+        className={orientation === "vertical" ? "rotate-90" : "rtl:rotate-180"}
       />
     </Button>
   )

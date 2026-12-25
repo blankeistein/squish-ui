@@ -94,7 +94,7 @@ function AttachmentContent({
     <div
       data-slot="attachment-content"
       className={cn(
-        "flex max-w-full min-w-0 flex-1 flex-col gap-0.5 leading-tight group-data-[orientation=horizontal]/attachment:last:pr-2.5 group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:px-1 group-data-[orientation=vertical]/attachment:pb-1 group-data-[size=xs]/attachment:gap-0 *:data-[slot=progress]:mt-1.5",
+        "flex max-w-full min-w-0 flex-1 flex-col gap-0.5 leading-tight group-data-[orientation=horizontal]/attachment:last:pe-2.5 group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:px-1 group-data-[orientation=vertical]/attachment:pb-1 group-data-[size=xs]/attachment:gap-0 *:data-[slot=progress]:mt-1.5",
         className
       )}
       {...props}
@@ -139,7 +139,7 @@ function AttachmentActions({
     <div
       data-slot="attachment-actions"
       className={cn(
-        "relative z-20 flex shrink-0 items-center gap-1 group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-4 group-data-[orientation=vertical]/attachment:right-4 group-data-[size=xs]/attachment:group-data-[orientation=vertical]/attachment:top-2.5 group-data-[size=xs]/attachment:group-data-[orientation=vertical]/attachment:right-2.5",
+        "relative z-20 flex shrink-0 items-center gap-1 group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-4 group-data-[orientation=vertical]/attachment:end-4 group-data-[size=xs]/attachment:group-data-[orientation=vertical]/attachment:top-2.5 group-data-[size=xs]/attachment:group-data-[orientation=vertical]/attachment:end-2.5",
         className
       )}
       {...props}

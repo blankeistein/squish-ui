@@ -7,7 +7,7 @@ import { CheckIcon, ChevronRightIcon } from "lucide-react"
 
 // The highlight follows both the pointer and the arrow keys.
 const itemStyles =
-  "relative flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] px-3 py-1.5 text-base font-medium outline-hidden select-none data-highlighted:bg-secondary data-highlighted:text-secondary-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-[2.625rem] [&_.lucide]:stroke-[2.75] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
+  "relative flex min-h-11 cursor-pointer items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] px-3 py-1.5 text-base font-medium outline-hidden select-none data-highlighted:bg-secondary data-highlighted:text-secondary-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:ps-[2.625rem] [&_.lucide]:stroke-[2.75] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
@@ -17,7 +17,7 @@ function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props) {
   return <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...props} />
 }
 
-/** The area to right-click, or to press and hold on a phone. */
+/** The area to end-click, or to press and hold on a phone. */
 function ContextMenuTrigger({
   className,
   ...props
@@ -35,7 +35,7 @@ function ContextMenuTrigger({
 function ContextMenuContent({
   align = "start",
   alignOffset = 4,
-  side = "right",
+  side = "inline-end",
   sideOffset = 0,
   className,
   ...props
@@ -85,7 +85,7 @@ function ContextMenuLabel({
       data-slot="context-menu-label"
       data-inset={inset}
       className={cn(
-        "px-3 pt-2 pb-1 text-sm font-bold text-muted-foreground data-inset:pl-[2.625rem]",
+        "px-3 pt-2 pb-1 text-sm font-bold text-muted-foreground data-inset:ps-[2.625rem]",
         className
       )}
       {...props}
@@ -142,7 +142,7 @@ function ContextMenuSubTrigger({
       {...props}
     >
       {children}
-      <ChevronRightIcon className="-mr-1 ml-auto rtl:rotate-180" />
+      <ChevronRightIcon className="-me-1 ms-auto rtl:rotate-180" />
     </ContextMenuPrimitive.SubmenuTrigger>
   )
 }
@@ -150,7 +150,7 @@ function ContextMenuSubTrigger({
 function ContextMenuSubContent({
   align = "start",
   alignOffset = -8,
-  side = "right",
+  side = "inline-end",
   sideOffset = 12,
   className,
   ...props
@@ -252,7 +252,8 @@ function ContextMenuShortcut({
     <span
       data-slot="context-menu-shortcut"
       className={cn(
-        "ml-auto pl-4 text-sm font-bold text-muted-foreground group-data-highlighted/context-menu-item:text-current",
+        // Keeps the order of the keys in languages that read right to left.
+        "ms-auto ps-4 [unicode-bidi:plaintext] text-sm font-bold text-muted-foreground group-data-highlighted/context-menu-item:text-current",
         className
       )}
       {...props}

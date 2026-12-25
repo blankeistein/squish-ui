@@ -16,7 +16,7 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         "flex w-full min-w-0 flex-col gap-2.5",
         // A TraceLine in a link or a button.
-        "[&_:is(a,button):has(>[data-slot=trace-line])]:w-fit [&_:is(a,button):has(>[data-slot=trace-line])]:max-w-full [&_:is(a,button):has(>[data-slot=trace-line])]:cursor-pointer [&_:is(a,button):has(>[data-slot=trace-line])]:rounded-full [&_:is(a,button):has(>[data-slot=trace-line])]:text-left [&_:is(a,button):has(>[data-slot=trace-line]):focus-visible]:outline-3 [&_:is(a,button):has(>[data-slot=trace-line]):focus-visible]:outline-offset-3 [&_:is(a,button):has(>[data-slot=trace-line]):focus-visible]:outline-ring",
+        "[&_:is(a,button):has(>[data-slot=trace-line])]:w-fit [&_:is(a,button):has(>[data-slot=trace-line])]:max-w-full [&_:is(a,button):has(>[data-slot=trace-line])]:cursor-pointer [&_:is(a,button):has(>[data-slot=trace-line])]:rounded-full [&_:is(a,button):has(>[data-slot=trace-line])]:text-start [&_:is(a,button):has(>[data-slot=trace-line]):focus-visible]:outline-3 [&_:is(a,button):has(>[data-slot=trace-line]):focus-visible]:outline-offset-3 [&_:is(a,button):has(>[data-slot=trace-line]):focus-visible]:outline-ring",
         className
       )}
       {...props}
@@ -109,7 +109,7 @@ function TraceCollapsibleTrigger({
     <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
       className={cn(
-        "flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-full text-left text-muted-foreground outline-hidden hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid",
+        "flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-full text-start text-muted-foreground outline-hidden hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ring focus-visible:outline-solid",
         className
       )}
       {...props}
@@ -117,7 +117,7 @@ function TraceCollapsibleTrigger({
       {children}
       <ChevronRightIcon
         aria-hidden
-        className="size-5 shrink-0 stroke-3 transition-[rotate] duration-300 ease-(--ease-release) group-data-panel-open/collapsible-trigger:rotate-90 motion-reduce:transition-none"
+        className="size-5 shrink-0 stroke-3 transition-[rotate] duration-300 ease-(--ease-release) group-data-panel-open/collapsible-trigger:rotate-90 rtl:not-group-data-panel-open/collapsible-trigger:rotate-180 motion-reduce:transition-none"
       />
     </CollapsibleTrigger>
   )
@@ -132,7 +132,7 @@ function TraceCollapsibleContent({
     <CollapsibleContent
       data-slot="trace-collapsible-content"
       className={cn(
-        "mt-2 ml-[calc(--spacing(3.5)-1px)] border-l-2 border-border py-1 pl-[calc(--spacing(6)-1px)] text-base leading-relaxed wrap-break-word text-muted-foreground",
+        "mt-2 ms-[calc(--spacing(3.5)-1px)] border-s-2 border-border py-1 ps-[calc(--spacing(6)-1px)] text-base leading-relaxed wrap-break-word text-muted-foreground",
         className
       )}
       {...props}

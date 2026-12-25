@@ -51,7 +51,7 @@ function AccordionTrigger({
           onPointerDown?.(event)
         }}
         className={cn(
-          "group/accordion-trigger relative flex min-h-14 flex-1 cursor-pointer touch-manipulation items-center justify-between gap-4 rounded-[calc(var(--radius)-2px)] py-3 pr-3 pl-5 text-left text-base font-bold outline-none select-none hover:bg-accent",
+          "group/accordion-trigger relative flex min-h-14 flex-1 cursor-pointer touch-manipulation items-center justify-between gap-4 rounded-[calc(var(--radius)-2px)] py-3 pe-3 ps-5 text-start text-base font-bold outline-none select-none hover:bg-accent",
           "focus-visible:outline-3 focus-visible:outline-solid focus-visible:-outline-offset-5 focus-visible:outline-ring",
           // The card moves away from a pointer on its top rim. This keeps that
           // strip clickable while it is down.

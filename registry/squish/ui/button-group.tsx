@@ -21,7 +21,7 @@ const buttonGroupVariants = cva(
       orientation: {
         // A hairline between filled keys. Outlined ones share a border.
         horizontal: [
-          "gap-0.5 [&>[data-slot]:has(~[data-slot])]:rounded-r-none [&>[data-slot]~[data-slot]]:rounded-l-none [&>[data-variant=outline]+[data-variant=outline]]:-ml-1",
+          "gap-0.5 [&>[data-slot]:has(~[data-slot])]:rounded-e-none [&>[data-slot]~[data-slot]]:rounded-s-none [&>[data-variant=outline]+[data-variant=outline]]:-ms-1",
           // Flat parts reach down to the edge of the keys beside them.
           "has-[>.squish]:[&>:is(input,[data-slot=input-group],[data-slot=button-group-text])]:-mb-(--depth) has-[>.squish]:[&>:is(input,[data-slot=input-group],[data-slot=button-group-text])]:h-auto has-[>.squish]:[&>:is(input,[data-slot=input-group],[data-slot=button-group-text])]:pb-(--depth)",
         ],

@@ -21,7 +21,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
         "has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50",
         // Addons above or below stack everything.
         "has-[>[data-align^=block]]:flex-col has-[>textarea]:items-stretch",
-        "has-[>[data-align=inline-start]]:*:data-[slot=input-group-control]:pl-2.5 has-[>[data-align=inline-end]]:*:data-[slot=input-group-control]:pr-2.5",
+        "has-[>[data-align=inline-start]]:*:data-[slot=input-group-control]:ps-2.5 has-[>[data-align=inline-end]]:*:data-[slot=input-group-control]:pe-2.5",
         className
       )}
       {...props}
@@ -34,8 +34,8 @@ const inputGroupAddonVariants = cva(
   {
     variants: {
       align: {
-        "inline-start": "order-first pl-4 has-[>button]:pl-1.5",
-        "inline-end": "order-last pr-4 has-[>button]:pr-1.5",
+        "inline-start": "order-first ps-4 has-[>button]:ps-1.5",
+        "inline-end": "order-last pe-4 has-[>button]:pe-1.5",
         "block-start": "order-first w-full px-4 pt-3 has-[>button]:px-2 has-[>button]:pt-2",
         "block-end": "order-last w-full px-4 pb-3 has-[>button]:px-2 has-[>button]:pb-2",
       },

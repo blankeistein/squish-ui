@@ -56,7 +56,7 @@ function NavigationMenuTrigger({
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
       render={<Pressable />}
-      className={cn(navigationMenuTriggerStyle(), "pr-3", className)}
+      className={cn(navigationMenuTriggerStyle(), "pe-3", className)}
       {...props}
     >
       {children}

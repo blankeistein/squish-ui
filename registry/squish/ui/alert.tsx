@@ -5,7 +5,7 @@ import { cn } from "cn"
 // Flat, since you read it rather than press it. An icon placed directly inside
 // becomes a coloured chip.
 const alertVariants = cva(
-  "group/alert grid w-full grid-cols-1 items-center gap-x-4 gap-y-0.5 rounded-(--radius) border-2 bg-card p-4 text-left text-card-foreground has-[>svg]:grid-cols-[auto_1fr] sm:has-data-[slot=alert-action]:grid-cols-[1fr_auto] sm:has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto] [&>svg]:row-span-2 [&>svg]:size-10 [&>svg]:self-start [&>svg]:rounded-full [&>svg]:stroke-[2.75] [&>svg]:p-2",
+  "group/alert grid w-full grid-cols-1 items-center gap-x-4 gap-y-0.5 rounded-(--radius) border-2 bg-card p-4 text-start text-card-foreground has-[>svg]:grid-cols-[auto_1fr] sm:has-data-[slot=alert-action]:grid-cols-[1fr_auto] sm:has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto] [&>svg]:row-span-2 [&>svg]:size-10 [&>svg]:self-start [&>svg]:rounded-full [&>svg]:stroke-[2.75] [&>svg]:p-2",
   {
     variants: {
       variant: {

@@ -33,10 +33,10 @@ function Switch({
         className={cn(
           // The thumb is a small keycap. It stretches towards the middle while held.
           "pointer-events-none block rounded-full bg-white shadow-[0_3px_0_#b9bfc9] transition-[translate,width,box-shadow] duration-300 ease-(--ease-squish) motion-reduce:transition-none",
-          "group-data-[size=default]/switch:h-[21px] group-data-[size=default]/switch:w-6 group-data-[size=default]/switch:data-checked:translate-x-6",
-          "group-data-[size=default]/switch:group-data-[press=down]/switch:w-8 group-data-[size=default]/switch:group-data-[press=down]/switch:data-checked:translate-x-4",
-          "group-data-[size=sm]/switch:h-[13px] group-data-[size=sm]/switch:w-4 group-data-[size=sm]/switch:data-checked:translate-x-4",
-          "group-data-[size=sm]/switch:group-data-[press=down]/switch:w-5 group-data-[size=sm]/switch:group-data-[press=down]/switch:data-checked:translate-x-3",
+          "group-data-[size=default]/switch:h-[21px] group-data-[size=default]/switch:w-6 group-data-[size=default]/switch:data-checked:translate-x-6 rtl:group-data-[size=default]/switch:data-checked:-translate-x-6",
+          "group-data-[size=default]/switch:group-data-[press=down]/switch:w-8 group-data-[size=default]/switch:group-data-[press=down]/switch:data-checked:translate-x-4 rtl:group-data-[size=default]/switch:group-data-[press=down]/switch:data-checked:-translate-x-4",
+          "group-data-[size=sm]/switch:h-[13px] group-data-[size=sm]/switch:w-4 group-data-[size=sm]/switch:data-checked:translate-x-4 rtl:group-data-[size=sm]/switch:data-checked:-translate-x-4",
+          "group-data-[size=sm]/switch:group-data-[press=down]/switch:w-5 group-data-[size=sm]/switch:group-data-[press=down]/switch:data-checked:translate-x-3 rtl:group-data-[size=sm]/switch:group-data-[press=down]/switch:data-checked:-translate-x-3",
           "group-data-disabled/switch:shadow-none"
         )}
       />

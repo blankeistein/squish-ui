@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const markerVariants = cva(
-  "group/marker relative flex min-h-6 w-full items-center gap-2.5 text-left text-sm font-bold text-muted-foreground [&_.lucide]:stroke-[2.75] [&_svg:not([class*='size-'])]:size-5 [a]:cursor-pointer [a]:rounded-md [a]:underline-offset-4 [a]:hover:text-foreground [a]:hover:underline [a]:focus-visible:outline-3 [a]:focus-visible:outline-offset-4 [a]:focus-visible:outline-ring [button]:cursor-pointer [button]:rounded-md [button]:hover:text-foreground [button]:focus-visible:outline-3 [button]:focus-visible:outline-offset-4 [button]:focus-visible:outline-ring",
+  "group/marker relative flex min-h-6 w-full items-center gap-2.5 text-start text-sm font-bold text-muted-foreground [&_.lucide]:stroke-[2.75] [&_svg:not([class*='size-'])]:size-5 [a]:cursor-pointer [a]:rounded-md [a]:underline-offset-4 [a]:hover:text-foreground [a]:hover:underline [a]:focus-visible:outline-3 [a]:focus-visible:outline-offset-4 [a]:focus-visible:outline-ring [button]:cursor-pointer [button]:rounded-md [button]:hover:text-foreground [button]:focus-visible:outline-3 [button]:focus-visible:outline-offset-4 [button]:focus-visible:outline-ring",
   {
     variants: {
       variant: {

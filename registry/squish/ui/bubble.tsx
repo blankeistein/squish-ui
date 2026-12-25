@@ -86,7 +86,7 @@ function BubbleContent({
       {
         onPointerDown: render ? startPress : undefined,
         className: cn(
-          "w-fit max-w-full min-w-0 rounded-(--round) rounded-es-(--start) rounded-ee-(--end) border-2 border-(--bubble-line) bg-(--bubble) px-4 py-2.5 text-left text-base leading-relaxed font-medium wrap-break-word text-(--bubble-text,var(--foreground)) outline-none group-data-[align=end]/bubble:self-end group-data-[align=end]/message:self-end [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4",
+          "w-fit max-w-full min-w-0 rounded-(--round) rounded-es-(--start) rounded-ee-(--end) border-2 border-(--bubble-line) bg-(--bubble) px-4 py-2.5 text-start text-base leading-relaxed font-medium wrap-break-word text-(--bubble-text,var(--foreground)) outline-none group-data-[align=end]/bubble:self-end group-data-[align=end]/message:self-end [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4",
           "group-data-[variant=ghost]/bubble:rounded-none group-data-[variant=ghost]/bubble:border-0 group-data-[variant=ghost]/bubble:p-0",
           // A bubble you can press has an edge, like any other key.
           "[--edge:var(--bubble-edge,color-mix(in_oklab,var(--bubble)_82%,black))] [--squish-x:1.01] [a]:rounded-(--round)! [button]:rounded-(--round)! [a]:cursor-pointer [a]:squish [a]:font-bold [a]:hover:brightness-97 [button]:cursor-pointer [button]:squish [button]:font-bold [button]:hover:brightness-97",
@@ -117,7 +117,7 @@ function BubbleReactions({
       data-align={align}
       data-side={side}
       className={cn(
-        "absolute z-10 flex h-7 w-fit items-center justify-center gap-1 rounded-full border-2 border-border bg-card px-2 text-sm leading-none font-bold text-card-foreground tabular-nums data-[align=end]:right-3 data-[align=start]:left-3 data-[side=bottom]:-bottom-4.5 data-[side=top]:-top-4.5",
+        "absolute z-10 flex h-7 w-fit items-center justify-center gap-1 rounded-full border-2 border-border bg-card px-2 text-sm leading-none font-bold text-card-foreground tabular-nums data-[align=end]:end-3 data-[align=start]:start-3 data-[side=bottom]:-bottom-4.5 data-[side=top]:-top-4.5",
         "[&_button]:-mx-1 [&_button]:h-full [&_button]:cursor-pointer [&_button]:rounded-full [&_button]:px-1.5 [&_button:hover]:bg-accent [&_button:focus-visible]:outline-3 [&_button:focus-visible]:outline-ring",
         className
       )}

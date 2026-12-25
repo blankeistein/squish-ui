@@ -23,7 +23,7 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
-      className={cn("min-w-0 flex-1 truncate text-left", className)}
+      className={cn("min-w-0 flex-1 truncate text-start", className)}
       {...props}
     />
   )
@@ -139,7 +139,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex min-h-11 w-full cursor-pointer scroll-my-1.5 items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] py-1.5 pr-10 pl-3 text-base font-medium select-none",
+        "relative flex min-h-11 w-full cursor-pointer scroll-my-1.5 items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] py-1.5 pe-10 ps-3 text-base font-medium select-none",
         // The highlight follows both the pointer and the arrow keys.
         "outline-hidden data-highlighted:bg-secondary data-highlighted:text-secondary-foreground data-selected:font-bold",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
@@ -153,7 +153,7 @@ function SelectItem({
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={
-          <span className="absolute right-2.5 grid size-6 place-items-center rounded-full bg-primary text-primary-foreground" />
+          <span className="absolute end-2.5 grid size-6 place-items-center rounded-full bg-primary text-primary-foreground" />
         }
       >
         <CheckIcon className="size-4 stroke-[3.5]!" />

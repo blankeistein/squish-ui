@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useDirection } from "@base-ui/react/direction-provider"
 import { cn } from "cn"
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import {
@@ -120,8 +121,12 @@ function Calendar({
     "h-[calc(var(--caption-size)-0.25rem)] w-[calc(var(--caption-size)-0.25rem+var(--depth-sm))] [--depth:var(--depth-sm)] aria-disabled:pointer-events-none aria-disabled:opacity-50"
   )
 
+  const rtl = useDirection() === "rtl"
+
   return (
     <DayPicker
+      // Turns the arrow keys around too.
+      dir={rtl ? "rtl" : undefined}
       showOutsideDays={showOutsideDays}
       // Always six rows, so the height stays the same from month to month.
       fixedWeeks={fixedWeeks}
@@ -150,7 +155,7 @@ function Calendar({
           "size-(--cell-size) text-center text-sm font-bold text-muted-foreground tabular-nums",
         day: cn(
           "p-0 text-center",
-          "data-[range=middle]:bg-secondary data-[range=middle]:text-secondary-foreground data-[range=middle]:first:rounded-l-[calc(var(--radius)*0.75)] data-[range=middle]:last:rounded-r-[calc(var(--radius)*0.75)]",
+          "data-[range=middle]:bg-secondary data-[range=middle]:text-secondary-foreground data-[range=middle]:first:rounded-s-[calc(var(--radius)*0.75)] data-[range=middle]:last:rounded-e-[calc(var(--radius)*0.75)]",
           "data-[range=end]:bg-linear-to-l data-[range=end]:first:bg-none data-[range=start]:bg-linear-to-r data-[range=start]:last:bg-none data-range:from-transparent data-range:from-50% data-range:to-secondary data-range:to-50% rtl:data-[range=end]:bg-linear-to-r rtl:data-[range=start]:bg-linear-to-l"
         ),
         outside: "opacity-45",

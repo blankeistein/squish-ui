@@ -42,7 +42,7 @@ function QuestionnaireProgress({
             max={total || 1}
             className="flex-1"
           />
-          <span className="min-w-[4ch] text-right text-sm font-bold text-muted-foreground tabular-nums">
+          <span className="min-w-[4ch] text-end text-sm font-bold text-muted-foreground tabular-nums">
             {children ?? (total > 0 && `${current} / ${total}`)}
           </span>
         </div>
@@ -135,7 +135,7 @@ function QuestionnaireChoice({
         onPointerDown?.(event)
       }}
       className={cn(
-        "group/questionnaire-choice squish flex min-h-14 cursor-pointer items-center gap-3 rounded-(--radius) border-2 border-border bg-card px-4 py-2.5 text-left text-card-foreground select-none data-tile:justify-center data-tile:py-4 data-tile:text-center [--edge:var(--card-edge)] [--squish-x:1] [--squish-y:0.985] hover:bg-accent",
+        "group/questionnaire-choice squish flex min-h-14 cursor-pointer items-center gap-3 rounded-(--radius) border-2 border-border bg-card px-4 py-2.5 text-start text-card-foreground select-none data-tile:justify-center data-tile:py-4 data-tile:text-center [--edge:var(--card-edge)] [--squish-x:1] [--squish-y:0.985] hover:bg-accent",
         "has-[>input:focus-visible]:outline-3 has-[>input:focus-visible]:outline-offset-[calc(var(--depth)+2px)] has-[>input:focus-visible]:outline-ring has-[>input:focus-visible]:outline-solid",
         // A chosen answer stays pushed halfway in, like a latched key.
         "data-checked:squish-latched data-checked:border-ring data-checked:[--edge:var(--ring)]",
@@ -167,7 +167,7 @@ function QuestionnaireChoice({
       <QuestionnairePrimitive.ChoiceShortcut
         data-slot="questionnaire-choice-shortcut"
         // Phones have no keys to press.
-        className="hidden size-7 shrink-0 group-data-tile/questionnaire-choice:absolute group-data-tile/questionnaire-choice:top-2 group-data-tile/questionnaire-choice:right-2 place-items-center rounded-[calc(var(--radius)*0.4)] border-2 border-border text-sm font-bold text-muted-foreground group-data-[shortcut]/questionnaire-choice:grid pointer-coarse:hidden!"
+        className="hidden size-7 shrink-0 group-data-tile/questionnaire-choice:absolute group-data-tile/questionnaire-choice:top-2 group-data-tile/questionnaire-choice:end-2 place-items-center rounded-[calc(var(--radius)*0.4)] border-2 border-border text-sm font-bold text-muted-foreground group-data-[shortcut]/questionnaire-choice:grid pointer-coarse:hidden!"
       />
     </QuestionnairePrimitive.Choice>
   )
@@ -270,7 +270,7 @@ function QuestionnaireSkip({
     <QuestionnairePrimitive.Skip
       data-slot="questionnaire-skip"
       render={<Button size={size} variant={variant} />}
-      className={cn("ml-auto max-sm:px-3", className)}
+      className={cn("ms-auto max-sm:px-3", className)}
       {...props}
     >
       {children ?? "Skip"}
@@ -280,7 +280,7 @@ function QuestionnaireSkip({
 
 // Next and Submit take turns, and move over when there is no Skip.
 const forwardStyles =
-  "ml-auto [[data-slot=questionnaire-skip]:not([hidden])~&]:ml-0"
+  "ms-auto [[data-slot=questionnaire-skip]:not([hidden])~&]:ms-0"
 
 function QuestionnaireNext({
   children,

@@ -197,7 +197,7 @@ function CommandItem({
       {children}
       <span
         aria-hidden="true"
-        className="ml-auto hidden size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground group-data-[checked=true]/command-item:grid"
+        className="ms-auto hidden size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground group-data-[checked=true]/command-item:grid"
       >
         <CheckIcon className="size-4 stroke-[3.5]!" />
       </span>
@@ -213,7 +213,8 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto pl-4 text-sm font-bold text-muted-foreground group-data-[selected=true]/command-item:text-current",
+        // Keeps the order of the keys in languages that read right to left.
+        "ms-auto ps-4 [unicode-bidi:plaintext] text-sm font-bold text-muted-foreground group-data-[selected=true]/command-item:text-current",
         className
       )}
       {...props}

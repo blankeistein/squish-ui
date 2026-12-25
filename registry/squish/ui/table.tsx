@@ -9,7 +9,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
       className={cn(
         "squish-edge relative w-full overflow-x-auto rounded-[calc(var(--radius)*1.2)] border-2 border-border bg-card text-card-foreground [--edge:var(--card-edge)] focus-visible:outline-3 focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring",
         // Lines up with the padding of the card.
-        "in-data-[slot=card]:[&_tr>:first-child]:pl-6 in-data-[slot=card]:[&_tr>:last-child]:pr-6",
+        "in-data-[slot=card]:[&_tr>:first-child]:ps-6 in-data-[slot=card]:[&_tr>:last-child]:pe-6",
         "in-data-[slot=card]:rounded-none in-data-[slot=card]:border-x-0 in-data-[slot=card]:shadow-none in-data-[slot=card]:focus-visible:-outline-offset-3"
       )}
     >
@@ -77,7 +77,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-11 px-4.5 max-sm:px-3 text-left align-middle text-sm font-bold whitespace-nowrap text-muted-foreground has-[[role=checkbox]]:w-px has-[[role=checkbox]]:pr-0",
+        "h-11 px-4.5 max-sm:px-3 text-start align-middle text-sm font-bold whitespace-nowrap text-muted-foreground has-[[role=checkbox]]:w-px has-[[role=checkbox]]:pe-0",
         className
       )}
       {...props}
@@ -90,7 +90,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "px-4.5 py-3 align-middle max-sm:px-3 whitespace-nowrap has-[[role=checkbox]]:w-px has-[[role=checkbox]]:pr-0",
+        "px-4.5 py-3 align-middle max-sm:px-3 whitespace-nowrap has-[[role=checkbox]]:w-px has-[[role=checkbox]]:pe-0",
         className
       )}
       {...props}
@@ -106,7 +106,7 @@ function TableCaption({
     <caption
       data-slot="table-caption"
       className={cn(
-        "border-t-2 border-border px-4.5 py-3 max-sm:px-3 text-left text-sm text-muted-foreground",
+        "border-t-2 border-border px-4.5 py-3 max-sm:px-3 text-start text-sm text-muted-foreground",
         className
       )}
       {...props}

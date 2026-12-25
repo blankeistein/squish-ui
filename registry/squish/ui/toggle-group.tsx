@@ -67,7 +67,7 @@ function ToggleGroupItem({
       className={cn(
         "focus-visible:z-10",
         "group-data-joined/toggle-group:rounded-none group-data-joined/toggle-group:[--squish-x:1]",
-        "group-data-joined/toggle-group:group-data-[orientation=horizontal]/toggle-group:first:rounded-l-(--radius) group-data-joined/toggle-group:group-data-[orientation=horizontal]/toggle-group:last:rounded-r-(--radius)",
+        "group-data-joined/toggle-group:group-data-[orientation=horizontal]/toggle-group:first:rounded-s-(--radius) group-data-joined/toggle-group:group-data-[orientation=horizontal]/toggle-group:last:rounded-e-(--radius)",
         "group-data-joined/toggle-group:group-data-[orientation=vertical]/toggle-group:first:rounded-t-(--radius) group-data-joined/toggle-group:group-data-[orientation=vertical]/toggle-group:last:rounded-b-(--radius)",
         // Stacked keys need room for the edge of the one above.
         "group-data-[orientation=vertical]/toggle-group:not-last:mb-(--depth)",

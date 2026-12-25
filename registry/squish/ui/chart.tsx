@@ -186,7 +186,7 @@ function ChartTooltipContent({
                   {itemConfig?.label ?? item.name}
                 </span>
                 {item.value != null && (
-                  <span className="ml-auto pl-4 font-bold tabular-nums">
+                  <span className="ms-auto ps-4 font-bold tabular-nums">
                     {typeof item.value === "number"
                       ? item.value.toLocaleString()
                       : String(item.value)}
@@ -213,7 +213,7 @@ function Swatch({
         "shrink-0 border-(--swatch)",
         indicator === "dot" && "size-3 rounded-full bg-(--swatch)",
         indicator === "line" && "h-4 w-1.5 rounded-full bg-(--swatch)",
-        indicator === "dashed" && "h-4 border-l-3 border-dashed"
+        indicator === "dashed" && "h-4 border-s-3 border-dashed"
       )}
       style={{ "--swatch": colour } as React.CSSProperties}
     />

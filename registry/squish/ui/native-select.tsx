@@ -26,13 +26,13 @@ function NativeSelect({
     >
       <select
         data-slot="native-select"
-        className="size-full cursor-pointer appearance-none truncate rounded-[inherit] bg-transparent pr-12 pl-4 outline-hidden group-data-[size=sm]/native-select:pr-9 group-data-[size=sm]/native-select:pl-3"
+        className="size-full cursor-pointer appearance-none truncate rounded-[inherit] bg-transparent pe-12 ps-4 outline-hidden group-data-[size=sm]/native-select:pe-9 group-data-[size=sm]/native-select:ps-3"
         {...props}
       />
       <ChevronDownIcon
         aria-hidden
         data-slot="native-select-icon"
-        className="pointer-events-none absolute inset-y-0 right-4 my-auto size-5 stroke-[2.75] text-muted-foreground transition-[rotate] duration-300 ease-(--ease-squish) group-has-[select:open]/native-select:rotate-180 group-data-[size=sm]/native-select:right-3 motion-reduce:transition-none"
+        className="pointer-events-none absolute inset-y-0 end-4 my-auto size-5 stroke-[2.75] text-muted-foreground transition-[rotate] duration-300 ease-(--ease-squish) group-has-[select:open]/native-select:rotate-180 group-data-[size=sm]/native-select:end-3 motion-reduce:transition-none"
       />
     </div>
   )

@@ -20,6 +20,8 @@ export type Doc = {
   text: string
   /** Page on base-ui.com with the props we pass through. */
   base?: string
+  /** The package that does the work, when that is not Base UI. */
+  uses?: { name: string; href: string }
   /** Something to do once per app, before the component works. */
   setup?: { text: string; code: string }
   /** The first one is the preview at the top of the page. */
@@ -352,6 +354,27 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["Many people never right-click, so offer the same actions somewhere they can see them too."],
   },
+  "data-table": {
+    text: "A Table that does the work: click a header to sort, search in every column, tick rows, hide columns and turn pages.",
+    uses: { name: "TanStack Table", href: "https://tanstack.com/table/latest/docs/overview" },
+    examples: [
+      { file: "data-table-demo", title: "Preview" },
+      { file: "data-table-simple", title: "The smallest one", text: "Only data and columns. Every header sorts by itself." },
+      { file: "data-table-filter", title: "Filter by status", text: "Set the filter of one column from any control. Use empty to show what to do when nothing is left." },
+      { file: "data-table-actions", title: "Actions", text: "A menu on each row, and one key for all rows you ticked." },
+    ],
+    props: [
+      { on: "useDataTable", name: "data, columns", type: "TData[], ColumnDef[]", text: "Your rows, and what to show of them. Keep both the same between renders, or it does its work again each time." },
+      { on: "useDataTable", name: "pageSize", type: "number", initial: "10", text: "How many rows on a page. Pass data.length to show them all." },
+      { on: "useDataTable", name: "getRowId", type: "(row) => string", text: "Keeps the right rows ticked when the data changes." },
+      { on: "Column", name: "meta.align", type: '"start" | "center" | "end"', initial: '"start"', text: "Use end for numbers. Their digits then line up." },
+      { on: "Column", name: "meta.label", type: "string", text: "The name in the columns menu, when the header is not plain text." },
+      { on: "Column", name: "enableSorting, enableHiding", type: "boolean", initial: "true", text: "Set to false to turn it off for one column." },
+      { on: "DataTable", name: "empty", type: "ReactNode", initial: '"Nothing found."', text: "What to show when there are no rows." },
+      { on: "DataTablePagination", name: "labels", type: "{ rows, selected, previous, next }", text: "The words, for other languages." },
+    ],
+    notes: ["When your server does the sorting and the pages, set manualSorting, manualPagination and rowCount, and pass state with its on…Change handlers."],
+  },
   "date-picker": {
     text: "A field that opens a calendar. On a computer it opens next to the field, and on a phone it slides up as a bottom sheet with bigger days.",
     examples: [
@@ -386,6 +409,35 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "DialogFooter", name: "showCloseButton", type: "boolean", initial: "false", text: "Adds a Close button after its children." },
     ],
     notes: ["When people must choose before they go on, use Alert Dialog."],
+  },
+  direction: {
+    text: "For languages you read from right to left, such as Arabic and Hebrew. The components turn around: icons swap sides, sliders fill from the right and arrow keys follow.",
+    setup: {
+      text: "Set dir on the html element for the layout, and wrap your app in DirectionProvider for the keyboard and the menus. You need both.",
+      code: `import { DirectionProvider } from "@/components/ui/direction"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>
+        <DirectionProvider direction="rtl">{children}</DirectionProvider>
+      </body>
+    </html>
+  )
+}`,
+    },
+    examples: [
+      { file: "direction-demo", title: "Preview" },
+      { file: "direction-hook", title: "Reading the direction", text: "useDirection tells your own components which way to go. Without a provider it is left to right." },
+    ],
+    props: [
+      { on: "DirectionProvider", name: "direction", type: '"ltr" | "rtl"', initial: '"ltr"', text: "The reading direction of everything inside." },
+    ],
+    notes: [
+      "In your own classes, write ms-4 instead of ml-4 and text-start instead of text-left. They follow the direction by themselves.",
+      "Turn arrows around with rtl:rotate-180. Leave icons without a direction, such as a tick, as they are.",
+      "Side names stay literal: a Sheet or Sidebar with side left is always on the left. Choose the other side for right to left.",
+    ],
   },
   drawer: {
     text: "A card you can swipe away with your thumb, made for phones. On a computer you can drag it with the mouse. Without the swiping, use Sheet.",
@@ -831,6 +883,41 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "Slider", name: "getAriaValueText", type: "(formatted, value, index) => string", text: "What a screen reader says for a value, such as 15 minutes." },
     ],
   },
+  sonner: {
+    text: "Toasts from the sonner package, dressed like ours. Pick this one when your project already uses sonner, and Toast when you start fresh.",
+    uses: { name: "Sonner", href: "https://sonner.emilkowal.ski/toast" },
+    setup: {
+      text: "Put Toaster in your app once. After that, call toast from the sonner package anywhere.",
+      code: `import { Toaster } from "@/components/ui/sonner"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  )
+}`,
+    },
+    examples: [
+      { file: "sonner-demo", title: "Preview" },
+      { file: "sonner-types", title: "Status" },
+      { file: "sonner-action", title: "With undo" },
+      { file: "sonner-promise", title: "Loading, then done", text: "Pass a promise and the message changes when it settles." },
+      { file: "sonner-position", title: "Somewhere else", text: "Each toast can pick its own place, and have a key to close it." },
+    ],
+    props: [
+      { on: "Toaster", name: "position", type: '"bottom-right" | "top-center" | …', initial: '"bottom-right"', text: "Where toasts show up." },
+      { on: "Toaster", name: "closeButton", type: "boolean", initial: "false", text: "Adds a key to close each toast." },
+      { on: "Toaster", name: "expand", type: "boolean", initial: "false", text: "Shows them all below each other, instead of as a stack." },
+      { on: "toast", name: "description", type: "ReactNode", text: "A second line with more detail." },
+      { on: "toast", name: "action, cancel", type: "{ label, onClick }", text: "Adds a button, for example Undo." },
+      { on: "toast", name: "duration", type: "number", initial: "4000", text: "How long it stays, in milliseconds. Use Infinity to keep it." },
+    ],
+    notes: ["You do not need theme or richColors here. The colours come from your own theme, in light and dark."],
+  },
   spinner: {
     text: "Three dots that hop in turn. It takes the size and colour of an icon, so it fits wherever an icon does.",
     examples: [
@@ -984,6 +1071,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { on: "TraceCollapsible", name: "open", type: "boolean", text: "Opens and closes it from your own code. Goes with onOpenChange." },
     ],
     notes: ["Put role=\"status\" on the step that is running, so screen readers mention it."],
+  },
+  typography: {
+    text: "Titles, text, lists and quotes that look like the rest. Use Typography for one part, or Prose for a whole article at once.",
+    examples: [
+      { file: "typography-demo", title: "Preview" },
+      { file: "typography-variants", title: "Sizes" },
+      { file: "typography-code", title: "Steps with code" },
+      { file: "typography-prose", title: "From Markdown", text: "Prose styles every tag inside, so it also works on text you did not write in React." },
+    ],
+    props: [
+      variant("Typography", '"h1" | "h2" | "h3" | "h4" | "p" | "lead" | "large" | "small" | "muted" | "blockquote" | "ul" | "ol" | "code" | "link"', '"p"', "How it looks. It also picks the tag."),
+      { on: "Typography", name: "render", type: "ReactElement", text: "Another tag for the same look, such as a big title that is an h2." },
+    ],
+    notes: ["Use one h1 on a page and do not skip levels. People with a screen reader jump from title to title."],
   },
 }
 

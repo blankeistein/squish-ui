@@ -69,7 +69,7 @@ function DialogContent({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="absolute top-4 right-4 text-muted-foreground"
+                className="absolute top-4 end-4 text-muted-foreground"
               />
             }
           >
@@ -86,7 +86,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-2 pr-10", className)}
+      className={cn("flex flex-col gap-2 pe-10", className)}
       {...props}
     />
   )

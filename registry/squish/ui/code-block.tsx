@@ -40,7 +40,7 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-header"
       className={cn(
-        "flex min-h-14 min-w-0 shrink-0 items-center gap-3 border-b-2 border-border py-2 pr-2.5 pl-(--code-x) group-data-[size=sm]/code-block:min-h-11 group-data-[size=sm]/code-block:py-1.5 group-data-[size=sm]/code-block:pr-2 group-data-[variant=destructive]/code-block:border-destructive *:has-[>[data-slot=code-block-title]]:min-w-0",
+        "flex min-h-14 min-w-0 shrink-0 items-center gap-3 border-b-2 border-border py-2 pe-2.5 ps-(--code-x) group-data-[size=sm]/code-block:min-h-11 group-data-[size=sm]/code-block:py-1.5 group-data-[size=sm]/code-block:pe-2 group-data-[variant=destructive]/code-block:border-destructive *:has-[>[data-slot=code-block-title]]:min-w-0",
         className
       )}
       {...props}

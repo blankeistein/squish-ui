@@ -75,14 +75,14 @@ function ComboboxInput({
       data-slot="combobox-input-group"
       className={cn(
         fieldStyles,
-        "h-12 shrink-0 pr-1.5 in-data-[slot=combobox-content]:rounded-[calc(var(--radius)*0.8)]",
+        "h-12 shrink-0 pe-1.5 in-data-[slot=combobox-content]:rounded-[calc(var(--radius)*0.8)]",
         className
       )}
     >
       <ComboboxPrimitive.Input
         data-slot="combobox-input"
         disabled={disabled}
-        className={cn(inputStyles, "h-full rounded-[inherit] pr-1 pl-4")}
+        className={cn(inputStyles, "h-full rounded-[inherit] pe-1 ps-4")}
         {...props}
       />
       {children}
@@ -159,7 +159,7 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "relative flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] py-1.5 pr-10 pl-3 text-base font-medium select-none",
+        "relative flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] py-1.5 pe-10 ps-3 text-base font-medium select-none",
         // The highlight follows both the pointer and the arrow keys.
         "outline-hidden data-highlighted:bg-secondary data-highlighted:text-secondary-foreground data-selected:font-bold",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
@@ -171,7 +171,7 @@ function ComboboxItem({
       {children}
       <ComboboxPrimitive.ItemIndicator
         render={
-          <span className="absolute right-2.5 grid size-6 place-items-center rounded-full bg-primary text-primary-foreground" />
+          <span className="absolute end-2.5 grid size-6 place-items-center rounded-full bg-primary text-primary-foreground" />
         }
       >
         <CheckIcon className="size-4 stroke-[3.5]!" />
@@ -266,7 +266,7 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex h-8 max-w-full cursor-default items-center gap-0.5 rounded-[calc(var(--radius)*0.65)] bg-secondary px-3 text-sm font-bold text-secondary-foreground outline-none has-data-[slot=combobox-chip-remove]:pr-0.5",
+        "flex h-8 max-w-full cursor-default items-center gap-0.5 rounded-[calc(var(--radius)*0.65)] bg-secondary px-3 text-sm font-bold text-secondary-foreground outline-none has-data-[slot=combobox-chip-remove]:pe-0.5",
         "focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-ring",
         className
       )}

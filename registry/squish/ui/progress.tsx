@@ -29,7 +29,7 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
     <ProgressPrimitive.Track
       data-slot="progress-track"
       className={cn(
-        "relative h-5 w-full overflow-hidden rounded-full bg-secondary shadow-[inset_0_3px_0_var(--secondary-edge)]",
+        "relative h-5 w-full overflow-hidden rtl:data-indeterminate:-scale-x-100 rounded-full bg-secondary shadow-[inset_0_3px_0_var(--secondary-edge)]",
         className
       )}
       {...props}
@@ -74,7 +74,7 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
     <ProgressPrimitive.Value
       data-slot="progress-value"
       className={cn(
-        "ml-auto text-sm text-muted-foreground tabular-nums",
+        "ms-auto text-sm text-muted-foreground tabular-nums",
         className
       )}
       {...props}

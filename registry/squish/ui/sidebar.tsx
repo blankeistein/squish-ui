@@ -380,7 +380,7 @@ function SidebarGroupAction({
   return useRender({
     defaultTagName: "button",
     props: mergeProps<"button">(
-      { className: cn(smallAction, "top-3 right-4.5", className) },
+      { className: cn(smallAction, "top-3 end-4.5", className) },
       props
     ),
     render,
@@ -425,7 +425,7 @@ const flatRow =
   "cursor-pointer touch-manipulation transition-[scale,padding] duration-[260ms] ease-(--ease-release) hover:bg-accent data-[press=down]:scale-[0.96] data-[press=down]:transition-none data-active:bg-secondary data-active:text-secondary-foreground motion-reduce:transition-none"
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full items-center gap-3 overflow-hidden rounded-[calc(var(--radius)*0.8)] border-2 px-2.5 text-left font-bold whitespace-nowrap outline-none select-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-12 group-has-data-[sidebar=menu-badge]/menu-item:pr-12 [&_.lucide]:stroke-[2.75] [&_svg]:shrink-0 [&>span]:min-w-0 [&>span]:truncate",
+  "peer/menu-button group/menu-button flex w-full items-center gap-3 overflow-hidden rounded-[calc(var(--radius)*0.8)] border-2 px-2.5 text-start font-bold whitespace-nowrap outline-none select-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pe-12 group-has-data-[sidebar=menu-badge]/menu-item:pe-12 [&_.lucide]:stroke-[2.75] [&_svg]:shrink-0 [&>span]:min-w-0 [&>span]:truncate",
   {
     variants: {
       variant: {
@@ -507,7 +507,7 @@ function SidebarMenuAction({
       {
         className: cn(
           smallAction,
-          "top-1.5 right-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-0.5",
+          "top-1.5 end-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-0.5",
           // A finger cannot hover, so there it always shows.
           showOnHover &&
             "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 aria-expanded:opacity-100 pointer-fine:opacity-0",
@@ -528,8 +528,8 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">)
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "pointer-events-none absolute top-3 right-3 grid h-6 min-w-6 place-items-center rounded-full bg-primary px-1.5 text-sm font-bold text-primary-foreground tabular-nums select-none peer-data-[size=lg]/menu-button:top-4 peer-data-[size=sm]/menu-button:top-2",
-        "group-data-[collapsible=icon]:top-1.5 group-data-[collapsible=icon]:right-1.5 group-data-[collapsible=icon]:size-3 group-data-[collapsible=icon]:min-w-0 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:text-[0px]",
+        "pointer-events-none absolute top-3 end-3 grid h-6 min-w-6 place-items-center rounded-full bg-primary px-1.5 text-sm font-bold text-primary-foreground tabular-nums select-none peer-data-[size=lg]/menu-button:top-4 peer-data-[size=sm]/menu-button:top-2",
+        "group-data-[collapsible=icon]:top-1.5 group-data-[collapsible=icon]:end-1.5 group-data-[collapsible=icon]:size-3 group-data-[collapsible=icon]:min-w-0 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:text-[0px]",
         className
       )}
       {...props}
@@ -564,7 +564,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
       data-slot="sidebar-menu-sub"
       data-sidebar="menu-sub"
       className={cn(
-        "my-1 ml-[1.4375rem] flex min-w-0 flex-col gap-1 border-l-2 border-border pl-3 group-data-[collapsible=icon]:hidden",
+        "my-1 ms-[1.4375rem] flex min-w-0 flex-col gap-1 border-s-2 border-border ps-3 group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
@@ -599,7 +599,7 @@ function SidebarMenuSubButton({
       {
         className: cn(
           flatRow,
-          "flex h-10 w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-[calc(var(--radius)*0.65)] px-3 text-left font-medium whitespace-nowrap outline-none select-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:font-bold data-[size=sm]:h-9 data-[size=sm]:text-sm [&_.lucide]:stroke-[2.75] [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 [&>span]:min-w-0 [&>span]:truncate",
+          "flex h-10 w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-[calc(var(--radius)*0.65)] px-3 text-start font-medium whitespace-nowrap outline-none select-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:font-bold data-[size=sm]:h-9 data-[size=sm]:text-sm [&_.lucide]:stroke-[2.75] [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 [&>span]:min-w-0 [&>span]:truncate",
           className
         ),
         "aria-current": isActive ? "page" : undefined,

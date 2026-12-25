@@ -10,6 +10,7 @@ import { COMPONENTS, GROUPS } from "@/lib/components"
 import { DOCS, type Prop } from "@/lib/docs"
 import { REPO } from "@/lib/site"
 import { buttonVariants } from "@/registry/squish/ui/button"
+import { Toaster as SonnerToaster } from "@/registry/squish/ui/sonner"
 
 type Props = PageProps<"/docs/components/[name]">
 
@@ -53,10 +54,12 @@ export default async function Page({ params }: Props) {
         "Installation",
         ...(doc.setup ? ["Setup"] : []),
         ...more.map((example) => example.title),
-        ...(doc.props || doc.base ? ["Props"] : []),
+        ...(doc.props || doc.base || doc.uses ? ["Props"] : []),
       ]}
     >
       <Preview {...main} />
+      {/* The other pages use our own Toast. */}
+      {component.name === "sonner" && <SonnerToaster />}
       <Section title="Installation">
         <Install items={[component.name]} />
         <p>
@@ -87,9 +90,15 @@ export default async function Page({ params }: Props) {
           ))}
         </div>
       )}
-      {(doc.props || doc.base) && (
+      {(doc.props || doc.base || doc.uses) && (
         <Section title="Props">
           {doc.props && <PropList props={doc.props} />}
+          {doc.uses && (
+            <p>
+              Everything else goes straight to {doc.uses.name}. See{" "}
+              <TextLink href={doc.uses.href}>its documentation</TextLink>.
+            </p>
+          )}
           {doc.base && (
             <p>
               Everything else goes straight to Base UI. See{" "}

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { OTPField } from "@base-ui/react/otp-field"
 import { cn } from "cn"
 
@@ -17,15 +18,19 @@ function InputOTP({
 }) {
   return (
     <LengthContext.Provider value={maxLength}>
-      <OTPField.Root
-        data-slot="input-otp"
-        length={maxLength}
-        className={cn(
-          "flex max-w-full items-center gap-2 data-disabled:opacity-50 sm:gap-3",
-          className
-        )}
-        {...props}
-      />
+      {/* A code reads from left to right in every language. */}
+      <DirectionProvider direction="ltr">
+        <OTPField.Root
+          data-slot="input-otp"
+          dir="ltr"
+          length={maxLength}
+          className={cn(
+            "flex max-w-full items-center gap-2 data-disabled:opacity-50 sm:gap-3",
+            className
+          )}
+          {...props}
+        />
+      </DirectionProvider>
     </LengthContext.Provider>
   )
 }

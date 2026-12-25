@@ -22,6 +22,7 @@ function KbdGroup({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
       data-slot="kbd-group"
+      dir="ltr"
       className={cn("inline-flex items-center gap-1 font-sans", className)}
       {...props}
     />

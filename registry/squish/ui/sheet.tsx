@@ -40,8 +40,8 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
 // bounce never uncovers a gap.
 const sides = {
   right:
-    "inset-y-3 right-3 bottom-[calc(0.75rem+var(--depth))] w-[calc(100%-3.5rem)] max-w-sm data-ending-style:translate-x-16 data-starting-style:translate-x-16",
-  left: "inset-y-3 left-3 bottom-[calc(0.75rem+var(--depth))] w-[calc(100%-3.5rem)] max-w-sm data-ending-style:-translate-x-16 data-starting-style:-translate-x-16",
+    "inset-y-3 end-3 bottom-[calc(0.75rem+var(--depth))] w-[calc(100%-3.5rem)] max-w-sm data-ending-style:translate-x-16 data-starting-style:translate-x-16",
+  left: "inset-y-3 start-3 bottom-[calc(0.75rem+var(--depth))] w-[calc(100%-3.5rem)] max-w-sm data-ending-style:-translate-x-16 data-starting-style:-translate-x-16",
   top: "inset-x-3 top-3 max-h-[calc(100dvh-5rem)] data-ending-style:-translate-y-16 data-starting-style:-translate-y-16",
   bottom:
     "inset-x-3 bottom-[calc(0.75rem+var(--depth))] max-h-[calc(100dvh-5rem)] data-ending-style:translate-y-16 data-starting-style:translate-y-16",
@@ -80,7 +80,7 @@ function SheetContent({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="absolute top-4 right-4 text-muted-foreground"
+                className="absolute top-4 end-4 text-muted-foreground"
               />
             }
           >
@@ -97,7 +97,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-2 pr-10", className)}
+      className={cn("flex flex-col gap-2 pe-10", className)}
       {...props}
     />
   )

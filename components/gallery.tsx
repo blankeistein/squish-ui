@@ -7,6 +7,7 @@ import {
   ChevronRightIcon,
   CopyIcon,
   HouseIcon,
+  InfoIcon,
   MousePointer2Icon,
   PencilIcon,
   SettingsIcon,
@@ -195,6 +196,14 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
       </div>
     </div>
   ),
+  sonner: (
+    <Card className="w-80 flex-row items-center gap-3 rounded-[calc(var(--radius)*1.2)] p-4 font-bold">
+      <span className="grid size-9 place-items-center rounded-full bg-pop text-pop-foreground">
+        <InfoIcon className="size-5 stroke-3" />
+      </span>
+      Two people joined
+    </Card>
+  ),
   toast: (
     <Card className="w-80 flex-row items-center gap-3 rounded-[calc(var(--radius)*1.2)] p-4 font-bold">
       <span className="grid size-9 place-items-center rounded-full bg-success text-success-foreground">
@@ -224,8 +233,8 @@ const SMALLER: Partial<Record<ComponentName, string>> = {
 
 /** Taller than the frame. They start at the top and run off the bottom. */
 const TALL = new Set<ComponentName>([
-  "accordion", "attachment", "calendar", "card", "command", "empty", "questionnaire", "radio-card",
-  "scroll-area", "table", "trace",
+  "accordion", "attachment", "calendar", "card", "command", "data-table", "direction", "empty", "questionnaire", "radio-card",
+  "scroll-area", "table", "trace", "typography",
 ])
 
 async function Thumbnail({ name }: { name: ComponentName }) {

@@ -21,8 +21,10 @@ export const COMPONENTS = [
   { name: "combobox", title: "Combobox", group: "Forms", summary: "A list you can search by typing." },
   { name: "command", title: "Command", group: "Actions", summary: "Search for something to do, and do it." },
   { name: "context-menu", title: "Context Menu", group: "Actions", summary: "A menu right where you right-click." },
+  { name: "data-table", title: "Data Table", group: "Display", summary: "A table you can sort, search and page through." },
   { name: "date-picker", title: "Date Picker", group: "Forms", summary: "A calendar behind a key. On phones it is a bottom sheet." },
   { name: "dialog", title: "Dialog", group: "Overlays", summary: "A card that bounces in over the page." },
+  { name: "direction", title: "Direction", group: "Display", summary: "Turns everything around for Arabic or Hebrew." },
   { name: "drawer", title: "Drawer", group: "Overlays", summary: "A card you can swipe away with your thumb." },
   { name: "dropdown-menu", title: "Dropdown Menu", group: "Actions", summary: "Actions and options behind one key." },
   { name: "empty", title: "Empty", group: "Feedback", summary: "What to show when there is nothing yet." },
@@ -54,6 +56,7 @@ export const COMPONENTS = [
   { name: "sidebar", title: "Sidebar", group: "Navigation", summary: "The main menu, down the side of the screen." },
   { name: "skeleton", title: "Skeleton", group: "Feedback", summary: "Placeholder shapes while content loads." },
   { name: "slider", title: "Slider", group: "Forms", summary: "A small key that drops while you drag it." },
+  { name: "sonner", title: "Sonner", group: "Feedback", summary: "The well-known toast package in our style." },
   { name: "spinner", title: "Spinner", group: "Feedback", summary: "Three dots that hop while you wait." },
   { name: "switch", title: "Switch", group: "Forms", summary: "A sliding keycap that stretches while held." },
   { name: "table", title: "Table", group: "Display", summary: "Rows and columns on a raised card." },
@@ -64,6 +67,7 @@ export const COMPONENTS = [
   { name: "toggle-group", title: "Toggle Group", group: "Actions", summary: "A row of keys for one or several choices." },
   { name: "tooltip", title: "Tooltip", group: "Overlays", summary: "A flat label that pops up next to a control." },
   { name: "trace", title: "Trace", group: "Chat", summary: "The steps of a task, checked off one by one." },
+  { name: "typography", title: "Typography", group: "Display", summary: "Titles, text, lists and quotes that match." },
 ] as const
 
 export type ComponentName = (typeof COMPONENTS)[number]["name"]
