@@ -1,8 +1,15 @@
+![Squish UI, spelled out in six colourful keycaps](docs/banner.png)
+
 # Squish UI
 
 Open source [shadcn/ui](https://ui.shadcn.com) components with real depth: every
 control drops when pressed and springs back. One seed colour recolours
 everything. Built on Base UI and Tailwind CSS v4.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/components-dark.png">
+  <img src="docs/components-light.png" alt="Buttons, radio cards, a card with a progress bar and switches, an input, tabs, checkboxes and badges in the Squish UI style">
+</picture>
 
 ## Install
 
@@ -19,6 +26,8 @@ Then add components: `badge`, `button`, `card`, `checkbox`, `dialog`, `input`,
 ```bash
 npx shadcn@latest add blankeistein/squish-ui/button
 ```
+
+![A dialog with a form open over an app, and a success toast in the corner](docs/overlays.png)
 
 For toasts, wrap your app in `<Toaster>` once, then call
 `toast.add({ title: "Saved", type: "success" })` from anywhere.
