@@ -139,10 +139,9 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
   },
   calendar: {
-    text: "A month where every day is a key. Choose one day, a few, or a stretch from one day to another. For a date picker, put it in a Popover.",
+    text: "A month where every day is a key. Choose one day, a few, or a stretch from one day to another. To open one from a form field, use Date Picker.",
     examples: [
       { file: "calendar-demo", title: "Preview" },
-      { file: "calendar-picker", title: "Date picker" },
       { file: "calendar-range", title: "From one day to another" },
       { file: "calendar-dropdown", title: "Birthday", text: "Lets people jump to a year straight away." },
       { file: "calendar-disabled", title: "Days you cannot pick" },
@@ -226,6 +225,28 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "CommandItem", name: "data-checked", type: "boolean", text: "Marks the current choice." },
     ],
     notes: ["The searching is done by cmdk, which installs along with it. To pick a value in a form, use Combobox."],
+  },
+  "date-picker": {
+    text: "A field that opens a calendar. On a computer it opens next to the field, and on a phone it slides up as a bottom sheet with bigger days.",
+    examples: [
+      { file: "date-picker-demo", title: "Preview" },
+      { file: "date-picker-range", title: "From one day to another", text: "The first press starts the stay and the second one ends it." },
+      { file: "date-picker-birthday", title: "Birthday", text: "Lets people jump to a year straight away." },
+      { file: "date-picker-disabled", title: "Days you cannot pick" },
+      { file: "date-picker-locale", title: "Another language", text: "The locale changes the date, the calendar and the first day of the week." },
+    ],
+    props: [
+      { on: "DatePicker", name: "mode", type: '"single" | "range"', initial: '"single"', text: "One day, or everything from one day to another." },
+      { on: "DatePicker", name: "value", type: "Date | DateRange", text: "What is chosen. Use defaultValue to let it keep track by itself." },
+      { on: "DatePicker", name: "onValueChange", type: "(value) => void", text: "Runs on every choice." },
+      { on: "DatePicker", name: "placeholder", type: "string", initial: '"Pick a day"', text: "Shown until there is a date." },
+      { on: "DatePicker", name: "title", type: "string", text: "The heading of the sheet. Uses the placeholder if you leave it out." },
+      { on: "DatePicker", name: "doneLabel", type: "string", initial: '"Done"', text: "The button that closes the sheet." },
+      { on: "DatePicker", name: "locale", type: "Locale", initial: "en-US", text: "Import one from react-day-picker/locale." },
+      { on: "DatePicker", name: "name", type: "string", text: "Sends the date along with a form, such as 2027-06-12. A range sends two." },
+      { on: "DatePicker", name: "calendarProps", type: "object", text: "Anything else for the Calendar inside, such as disabled or captionLayout." },
+    ],
+    notes: ["On a computer it closes once you have chosen. On a phone it waits for Done, or a swipe down, so you can see what you picked."],
   },
   dialog: {
     text: "Bounces in over the page and leaves quickly. Escape or a click outside closes it.",

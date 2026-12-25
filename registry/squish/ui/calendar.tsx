@@ -103,7 +103,7 @@ const calendarComponents = {
   DayButton: CalendarDayButton,
 }
 
-/** Set `mode` to `single`, `multiple` or `range`. Put it in a Card or a Popover. */
+/** Set `mode` to `single`, `multiple` or `range`. Put it in a Card, or use DatePicker. */
 function Calendar({
   className,
   classNames,
@@ -117,7 +117,7 @@ function Calendar({
 }) {
   const navButton = cn(
     buttonVariants({ variant: buttonVariant, size: "icon-sm" }),
-    "[--depth:var(--depth-sm)] aria-disabled:pointer-events-none aria-disabled:opacity-50"
+    "h-[calc(var(--caption-size)-0.25rem)] w-[calc(var(--caption-size)-0.25rem+var(--depth-sm))] [--depth:var(--depth-sm)] aria-disabled:pointer-events-none aria-disabled:opacity-50"
   )
 
   return (
@@ -127,16 +127,16 @@ function Calendar({
       fixedWeeks={fixedWeeks}
       className={cn(
         // On phones the days follow the width of the screen.
-        "w-fit [--cell-size:min(2.75rem,10.5vw)]",
+        "w-fit [--caption-size:2.5rem] [--cell-size:min(2.75rem,10.5vw)]",
         className
       )}
       classNames={{
         months: "relative flex flex-col gap-6 md:flex-row",
         month: "flex flex-col gap-2",
-        nav: "pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between *:pointer-events-auto",
+        nav: "pointer-events-none absolute inset-x-0 top-0 z-10 flex h-(--caption-size) items-center justify-between *:pointer-events-auto",
         button_previous: navButton,
         button_next: navButton,
-        month_caption: "flex h-10 items-center justify-center px-12",
+        month_caption: "flex h-(--caption-size) items-center justify-center px-12",
         caption_label:
           "flex items-center gap-1 text-lg font-extrabold select-none [&_svg]:size-4 [&_svg]:stroke-3 [&_svg]:text-muted-foreground",
         dropdowns: "flex items-center justify-center gap-1.5",

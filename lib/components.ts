@@ -14,6 +14,7 @@ export const COMPONENTS = [
   { name: "collapsible", title: "Collapsible", group: "Display", summary: "A key that folds one part open and shut." },
   { name: "combobox", title: "Combobox", group: "Forms", summary: "A list you can search by typing." },
   { name: "command", title: "Command", group: "Actions", summary: "Search for something to do, and do it." },
+  { name: "date-picker", title: "Date Picker", group: "Forms", summary: "A calendar behind a key. On phones it is a bottom sheet." },
   { name: "dialog", title: "Dialog", group: "Overlays", summary: "A card that bounces in over the page." },
   { name: "drawer", title: "Drawer", group: "Overlays", summary: "A card you can swipe away with your thumb." },
   { name: "dropdown-menu", title: "Dropdown Menu", group: "Actions", summary: "Actions and options behind one key." },
