@@ -56,7 +56,7 @@ export default async function Page({ params }: Props) {
         ...(doc.props || doc.base ? ["Props"] : []),
       ]}
     >
-      <Preview file={main.file} />
+      <Preview {...main} />
       <Section title="Installation">
         <Install items={[component.name]} />
         <p>
@@ -77,7 +77,7 @@ export default async function Page({ params }: Props) {
       {more.map((example) => (
         <Section key={example.file} title={example.title}>
           {example.text && <p>{example.text}</p>}
-          <Preview file={example.file} />
+          <Preview {...example} />
         </Section>
       ))}
       {doc.notes && (

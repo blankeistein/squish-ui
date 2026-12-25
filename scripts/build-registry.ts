@@ -92,6 +92,11 @@ const components = [
     title: "Pressable",
     summary: "Instant press handling for any control.",
   },
+  {
+    name: "use-phone",
+    title: "Use Phone",
+    summary: "Tells whether the screen is as narrow as a phone.",
+  },
   ...COMPONENTS,
 ]
 

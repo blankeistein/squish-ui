@@ -1,6 +1,12 @@
-import type { ComponentName } from "./components"
+import { COMPONENTS, type ComponentName } from "./components"
 
-export type Example = { file: string; title: string; text?: string }
+export type Example = {
+  file: string
+  title: string
+  text?: string
+  /** Needs a screen of its own, so it is shown in a frame. */
+  full?: boolean
+}
 export type Prop = {
   /** The part it belongs to, such as `SliderThumb`. */
   on: string
@@ -478,6 +484,29 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["For a short question or form, use Dialog."],
   },
+  sidebar: {
+    text: "The main menu of an app, down the side of the screen. It can shrink to a row of icons or slide away, and on a phone it is a drawer you can swipe shut.",
+    examples: [
+      { file: "sidebar-demo", title: "Preview", full: true },
+      { file: "sidebar-floating", title: "Floating", text: "A raised card of its own. This one slides off the screen when you close it.", full: true },
+      { file: "sidebar-inset", title: "Inset, with folders", text: "Here the page is the raised card. Folders are made with Collapsible.", full: true },
+    ],
+    props: [
+      { on: "Sidebar", name: "collapsible", type: '"offcanvas" | "icon" | "none"', initial: '"offcanvas"', text: "What closing does: slide it away, or leave the icons." },
+      { on: "Sidebar", name: "variant", type: '"sidebar" | "floating" | "inset"', initial: '"sidebar"', text: "Flat against the side, a raised card, or flat next to a raised page." },
+      { on: "Sidebar", name: "side", type: '"left" | "right"', initial: '"left"', text: "For the right, put it after SidebarInset." },
+      { on: "SidebarProvider", name: "defaultOpen", type: "boolean", initial: "true", text: "Whether it starts open. The last choice is kept in a cookie called sidebar_state." },
+      { on: "SidebarMenuButton", name: "isActive", type: "boolean", initial: "false", text: "Marks the page people are on." },
+      { on: "SidebarMenuButton", name: "tooltip", type: "string", text: "Names the icon once the sidebar has shrunk." },
+      { on: "SidebarMenuButton", name: "size", type: '"default" | "sm" | "lg"', initial: '"default"', text: "How big it is. The large one has room for a picture." },
+      { on: "SidebarMenuButton", name: "render", type: "ReactElement", text: "Use it for links, such as render={<Link href=\"/\" />}." },
+      { on: "SidebarMenuAction", name: "showOnHover", type: "boolean", initial: "false", text: "Hides it until the mouse is on the row." },
+    ],
+    notes: [
+      "Ctrl B, or ⌘ B on a Mac, opens and closes it. useSidebar gives you the same from your own code.",
+      "To remember the choice, read the cookie in your layout and pass it on as defaultOpen.",
+    ],
+  },
   skeleton: {
     text: "Grey shapes in the layout of what is loading, so the page does not jump when it arrives.",
     examples: [
@@ -642,3 +671,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ],
   },
 }
+
+/** The examples that have a page of their own, at /view. */
+export const FULL_SCREEN = COMPONENTS.flatMap(({ name, title: component }) =>
+  DOCS[name].examples
+    .filter((example) => example.full)
+    .map(({ file, title }) => ({ file, title, component }))
+)

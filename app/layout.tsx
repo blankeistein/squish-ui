@@ -4,7 +4,6 @@ import "@fontsource/m-plus-rounded-1c/latin-700.css"
 import "@fontsource/m-plus-rounded-1c/latin-800.css"
 import "@fontsource/m-plus-rounded-1c/latin-900.css"
 import "./globals.css"
-import { SiteHeader } from "@/components/site-header"
 import { ThemeScript } from "@/components/theme"
 import { SITE_URL } from "@/lib/site"
 import { Toaster } from "@/registry/squish/ui/toast"
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <TooltipProvider>
           <Toaster>
-            <SiteHeader />
             {children}
           </Toaster>
         </TooltipProvider>

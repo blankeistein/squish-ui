@@ -33,6 +33,7 @@ export const COMPONENTS = [
   { name: "select", title: "Select", group: "Forms", summary: "A key that stays down while its list is open." },
   { name: "separator", title: "Separator", group: "Display", summary: "A soft line between two things." },
   { name: "sheet", title: "Sheet", group: "Overlays", summary: "A tall card that slides in from the side." },
+  { name: "sidebar", title: "Sidebar", group: "Navigation", summary: "The main menu, down the side of the screen." },
   { name: "skeleton", title: "Skeleton", group: "Feedback", summary: "Placeholder shapes while content loads." },
   { name: "slider", title: "Slider", group: "Forms", summary: "A small key that drops while you drag it." },
   { name: "spinner", title: "Spinner", group: "Feedback", summary: "Three dots that hop while you wait." },

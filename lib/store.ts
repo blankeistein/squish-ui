@@ -32,9 +32,25 @@ export function createStore<T>(key: string, initial: T, onChange?: (value: T) =>
     listeners.forEach((listener) => listener())
   }
 
+  /** Another tab, or an example in a frame, changed the value. */
+  function follow(event: StorageEvent) {
+    if (event.key !== key) return
+    try {
+      current = event.newValue ? (JSON.parse(event.newValue) as T) : initial
+    } catch {
+      return
+    }
+    onChange?.(current)
+    listeners.forEach((listener) => listener())
+  }
+
   function subscribe(listener: () => void) {
+    if (!listeners.size) window.addEventListener("storage", follow)
     listeners.add(listener)
-    return () => void listeners.delete(listener)
+    return () => {
+      listeners.delete(listener)
+      if (!listeners.size) window.removeEventListener("storage", follow)
+    }
   }
 
   function useStore() {

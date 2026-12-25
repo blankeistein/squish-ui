@@ -4,9 +4,9 @@ import { Field, FieldLabel } from "@/registry/squish/ui/field"
 export default function Example() {
   return (
     <Field className="w-64">
-      <FieldLabel htmlFor="birthday">Birthday</FieldLabel>
+      <FieldLabel htmlFor="born">Birthday</FieldLabel>
       <DatePicker
-        id="birthday"
+        id="born"
         title="When were you born?"
         placeholder="Pick your birthday"
         calendarProps={{

@@ -17,22 +17,7 @@ import {
 } from "@/registry/squish/ui/drawer"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/squish/ui/popover"
 import { startPress } from "@/registry/squish/ui/pressable"
-
-const PHONE = "(width < 48rem)"
-
-function subscribeToPhone(onChange: () => void) {
-  const query = window.matchMedia(PHONE)
-  query.addEventListener("change", onChange)
-  return () => query.removeEventListener("change", onChange)
-}
-
-function useIsPhone() {
-  return React.useSyncExternalStore(
-    subscribeToPhone,
-    () => window.matchMedia(PHONE).matches,
-    () => false
-  )
-}
+import { useIsPhone } from "@/registry/squish/ui/use-phone"
 
 /** The date as year-month-day, the way a native date input sends it. */
 function toFormValue(date: Date) {

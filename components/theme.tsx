@@ -66,6 +66,13 @@ export function useColours() {
 
 export const useDark = darkStore.useStore
 
+/** Follows the colours chosen elsewhere, on a page without the menus for it. */
+export function ThemeSync() {
+  useColours()
+  useDark()
+  return null
+}
+
 /** Runs before the first paint, so a saved theme never flashes. */
 export function ThemeScript() {
   const run = `try{var c=localStorage.getItem("${CSS_KEY}");if(c){var s=document.createElement("style");s.id="${STYLE_ID}";s.textContent=c;document.head.append(s)}if(localStorage.getItem("${DARK_KEY}")==="true")document.documentElement.classList.add("dark")}catch(e){}`

@@ -174,6 +174,22 @@
       ]
     },
     {
+      "name": "use-phone",
+      "type": "registry:ui",
+      "title": "Use Phone",
+      "description": "Tells whether the screen is as narrow as a phone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/use-phone.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -473,7 +489,8 @@
         "blankeistein/squish-ui/calendar",
         "blankeistein/squish-ui/drawer",
         "blankeistein/squish-ui/popover",
-        "blankeistein/squish-ui/pressable"
+        "blankeistein/squish-ui/pressable",
+        "blankeistein/squish-ui/use-phone"
       ],
       "files": [
         {
@@ -834,6 +851,35 @@
       "files": [
         {
           "path": "registry/squish/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The main menu, down the side of the screen.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/drawer",
+        "blankeistein/squish-ui/input",
+        "blankeistein/squish-ui/pressable",
+        "blankeistein/squish-ui/separator",
+        "blankeistein/squish-ui/skeleton",
+        "blankeistein/squish-ui/tooltip",
+        "blankeistein/squish-ui/use-phone"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/sidebar.tsx",
           "type": "registry:ui"
         }
       ]

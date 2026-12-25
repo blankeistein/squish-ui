@@ -1,11 +1,15 @@
 import Link from "next/link"
 import {
+  CalendarIcon,
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   CopyIcon,
+  HouseIcon,
   PencilIcon,
+  SettingsIcon,
   ShareIcon,
+  SoupIcon,
   TrashIcon,
   XIcon,
 } from "lucide-react"
@@ -101,6 +105,23 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
         <span className="h-3 w-16 rounded-full bg-secondary" />
         <Button size="sm" className="mt-auto mb-1">Pay</Button>
       </Card>
+    </div>
+  ),
+  sidebar: (
+    <div className="flex h-54 w-84 overflow-clip rounded-(--radius) border-2 border-border bg-background font-bold [&_svg]:size-5 [&_svg]:stroke-[2.75]">
+      <div className="grid w-42 content-start gap-1 border-r-2 border-border bg-card p-2.5 text-card-foreground [&>span]:flex [&>span]:h-11 [&>span]:items-center [&>span]:gap-2.5 [&>span]:rounded-[calc(var(--radius)*0.7)] [&>span]:border-2 [&>span]:border-transparent [&>span]:px-2.5">
+        <span className="border-secondary-edge! bg-secondary text-secondary-foreground">
+          <HouseIcon /> Home
+        </span>
+        <span><SoupIcon /> Recipes</span>
+        <span><CalendarIcon /> Meal plan</span>
+        <span><SettingsIcon /> Settings</span>
+      </div>
+      <div className="grid flex-1 content-start gap-3 p-4">
+        <span className="h-4 w-20 rounded-full bg-secondary" />
+        <span className="h-18 rounded-(--radius) bg-muted" />
+        <span className="h-18 rounded-(--radius) bg-muted" />
+      </div>
     </div>
   ),
   toast: (
