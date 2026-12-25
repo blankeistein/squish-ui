@@ -314,6 +314,27 @@
       ]
     },
     {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Keys that belong together, joined in one row.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -348,6 +369,25 @@
       "files": [
         {
           "path": "registry/squish/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A key that folds one part open and shut.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/collapsible.tsx",
           "type": "registry:ui"
         }
       ]
@@ -468,6 +508,64 @@
       "files": [
         {
           "path": "registry/squish/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "An input with icons, text or keys inside.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "One slot per digit, for codes and PINs.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A tiny keycap for keyboard shortcuts.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/kbd.tsx",
           "type": "registry:ui"
         }
       ]
@@ -608,6 +706,25 @@
       "files": [
         {
           "path": "registry/squish/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A soft line between two things.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/separator.tsx",
           "type": "registry:ui"
         }
       ]

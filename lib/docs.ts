@@ -124,6 +124,20 @@ export const DOCS: Record<ComponentName, Doc> = {
       size("Button", '"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"'),
     ],
   },
+  "button-group": {
+    text: "Keys that belong together, joined in one row. Each one still drops by itself. To choose between options, use Toggle Group.",
+    examples: [
+      { file: "button-group-demo", title: "Preview" },
+      { file: "button-group-split", title: "Split button", text: "One main action, with the others in a menu." },
+      { file: "button-group-nested", title: "Groups in a group", text: "Put groups inside a group to set them apart." },
+      { file: "button-group-input", title: "With an input" },
+      { file: "button-group-vertical", title: "Vertical" },
+    ],
+    props: [
+      { on: "ButtonGroup", name: "orientation", type: '"horizontal" | "vertical"', initial: '"horizontal"', text: "Which way the keys line up." },
+      { on: "ButtonGroup", name: "aria-label", type: "string", text: "Says what the buttons have in common." },
+    ],
+  },
   card: {
     text: "A raised surface with the same solid edge as a button. It holds still, since it is not a control.",
     examples: [
@@ -143,6 +157,19 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "Checkbox", name: "checked", type: "boolean", text: "Controls it from outside. Use defaultChecked to only set the start." },
       { on: "Checkbox", name: "onCheckedChange", type: "(checked: boolean) => void", text: "Runs when it changes." },
       { on: "Checkbox", name: "indeterminate", type: "boolean", initial: "false", text: "Shows the mixed state." },
+    ],
+  },
+  collapsible: {
+    text: "A key that folds one part of the page open and shut. The key stays pushed in while it is open. For a list of questions, use Accordion.",
+    base: "collapsible",
+    examples: [
+      { file: "collapsible-demo", title: "Preview" },
+      { file: "collapsible-form", title: "More options in a form" },
+    ],
+    props: [
+      { on: "Collapsible", name: "defaultOpen", type: "boolean", initial: "false", text: "Starts open." },
+      { on: "Collapsible", name: "open", type: "boolean", text: "Controls it yourself, together with onOpenChange." },
+      { on: "CollapsibleContent", name: "keepMounted", type: "boolean", initial: "false", text: "Keeps the content in the page while it is closed, so a form does not lose what was typed." },
     ],
   },
   combobox: {
@@ -228,6 +255,49 @@ export const DOCS: Record<ComponentName, Doc> = {
       { file: "input-states", title: "States", text: "Invalid, disabled, and a file picker." },
     ],
   },
+  "input-group": {
+    text: "One sunken field around an input and whatever belongs to it, such as an icon, a unit or a button. Clicking an icon or text puts the cursor in the input.",
+    base: "input",
+    examples: [
+      { file: "input-group-demo", title: "Preview" },
+      { file: "input-group-text", title: "Text" },
+      { file: "input-group-button", title: "Buttons" },
+      { file: "input-group-textarea", title: "Textarea", text: "Use a block align to put a row above or below." },
+      { file: "input-group-states", title: "Invalid and disabled" },
+    ],
+    props: [
+      { on: "InputGroupAddon", name: "align", type: '"inline-start" | "inline-end" | "block-start" | "block-end"', initial: '"inline-start"', text: "Which side of the input it sits on." },
+      { on: "InputGroupButton", name: "size", type: '"xs" | "sm" | "icon-xs" | "icon-sm"', initial: '"sm"', text: "How big it is." },
+      { on: "InputGroupButton", name: "variant", type: "Button variants", initial: '"ghost"', text: "The same looks as Button." },
+    ],
+    notes: ["Use InputGroupInput and InputGroupTextarea inside it. A plain Input would bring its own frame."],
+  },
+  "input-otp": {
+    text: "One slot per digit, for a code from an email or a PIN. Typing moves on by itself, Backspace goes back, and pasting fills every slot.",
+    base: "otp-field",
+    examples: [
+      { file: "input-otp-demo", title: "Preview" },
+      { file: "input-otp-check", title: "Checking the code", text: "Set aria-invalid on the slots when the code is wrong." },
+      { file: "input-otp-letters", title: "Letters and digits" },
+    ],
+    props: [
+      { on: "InputOTP", name: "maxLength", type: "number", text: "How many characters the code has. Add one InputOTPSlot for each." },
+      { on: "InputOTP", name: "onValueComplete", type: "(value: string) => void", text: "Runs when the last slot is filled." },
+      { on: "InputOTP", name: "autoSubmit", type: "boolean", initial: "false", text: "Submits the form when the last slot is filled." },
+      { on: "InputOTP", name: "validationType", type: '"numeric" | "alpha" | "alphanumeric" | "none"', initial: '"numeric"', text: "Which characters it accepts." },
+      { on: "InputOTP", name: "mask", type: "boolean", initial: "false", text: "Hides what you type, like a password." },
+      { on: "InputOTPSlot", name: "index", type: "number", text: "Its place in the row, starting at 0. Screen readers hear it." },
+    ],
+    notes: ["Unlike shadcn/ui it does not need the input-otp package. Use onValueChange where you would use onChange."],
+  },
+  kbd: {
+    text: "A tiny keycap that names a keyboard shortcut. On a filled button or in a tooltip it turns into a flat tint, so it does not look like a second button.",
+    examples: [
+      { file: "kbd-demo", title: "Preview" },
+      { file: "kbd-inside", title: "In a button and a tooltip", text: "Point at the second button to see the tooltip." },
+    ],
+    notes: ["It only shows the shortcut. Listening for the keys is up to your app."],
+  },
   label: {
     text: "Names a control. Pressing the label works like pressing the control, which makes small ones easier to hit.",
     examples: [
@@ -309,6 +379,17 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "Select", name: "items", type: "{ value, label }[]", text: "Needed when a label differs from its value, so the button can show the label." },
       { on: "SelectTrigger", name: "size", type: '"default" | "sm"', initial: '"default"', text: "How tall the button is." },
       { on: "SelectContent", name: "alignItemWithTrigger", type: "boolean", initial: "false", text: "Opens with the chosen option on top of the button, as macOS does." },
+    ],
+  },
+  separator: {
+    text: "A soft line between two things that sit close together. Often a little space does the same, so try that first.",
+    base: "separator",
+    examples: [
+      { file: "separator-demo", title: "Preview" },
+      { file: "separator-text", title: "With a word in the middle" },
+    ],
+    props: [
+      { on: "Separator", name: "orientation", type: '"horizontal" | "vertical"', initial: '"horizontal"', text: "Which way the line runs. A vertical one needs a flex row around it." },
     ],
   },
   sheet: {

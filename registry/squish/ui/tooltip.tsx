@@ -54,6 +54,7 @@ function TooltipContent({
             "transition-[scale,opacity] duration-[260ms,100ms] ease-(--ease-release) data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-100 data-ending-style:ease-in data-starting-style:scale-75 data-starting-style:opacity-0 motion-reduce:transition-none",
             // Moving along a row of buttons should not bounce every time.
             "data-instant:transition-none",
+            "has-data-[slot=kbd]:flex has-data-[slot=kbd]:items-center has-data-[slot=kbd]:gap-2",
             className
           )}
           {...props}
