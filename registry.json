@@ -1697,6 +1697,62 @@
           "target": "components/dashboard/status.ts"
         }
       ]
+    },
+    {
+      "name": "quiz",
+      "type": "registry:block",
+      "title": "Quiz",
+      "description": "Five kinds of questions, a streak to keep, and what you miss comes back at the end.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/kbd",
+        "blankeistein/squish-ui/radio-card",
+        "blankeistein/squish-ui/slider",
+        "blankeistein/squish-ui/toggle",
+        "blankeistein/squish-ui/alert-dialog",
+        "blankeistein/squish-ui/badge",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/progress",
+        "blankeistein/squish-ui/card",
+        "blankeistein/squish-ui/item",
+        "blankeistein/squish-ui/pressable"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/blocks/quiz/page.tsx",
+          "type": "registry:page",
+          "target": "app/quiz/page.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/quiz/components/quiz/answers.tsx",
+          "type": "registry:component",
+          "target": "components/quiz/answers.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/quiz/components/quiz/confetti.tsx",
+          "type": "registry:component",
+          "target": "components/quiz/confetti.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/quiz/components/quiz/data.ts",
+          "type": "registry:component",
+          "target": "components/quiz/data.ts"
+        },
+        {
+          "path": "registry/squish/blocks/quiz/components/quiz/quiz.tsx",
+          "type": "registry:component",
+          "target": "components/quiz/quiz.tsx"
+        },
+        {
+          "path": "registry/squish/blocks/quiz/components/quiz/screens.tsx",
+          "type": "registry:component",
+          "target": "components/quiz/screens.tsx"
+        }
+      ]
     }
   ]
 }

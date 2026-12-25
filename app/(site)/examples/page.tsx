@@ -40,7 +40,7 @@ export default function Page() {
                 </TextLink>
               </span>
             ))}
-            . The data is made up and sits in one file.{" "}
+            . The content is made up and sits in <Code>data.ts</Code>, ready to swap for yours.{" "}
             <TextLink
               href={`https://github.com/${REPO}/tree/main/registry/squish/blocks/${name}`}
             >

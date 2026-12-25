@@ -6,4 +6,10 @@ export const BLOCKS = [
     summary: "A bakery that keeps up with its orders, its sales and its menu.",
     parts: ["sidebar", "data-table", "chart", "item", "progress", "dialog", "toast"],
   },
+  {
+    name: "quiz",
+    title: "Quiz",
+    summary: "Five kinds of questions, a streak to keep, and what you miss comes back at the end.",
+    parts: ["radio-card", "toggle", "slider", "progress", "badge", "kbd", "alert-dialog"],
+  },
 ] as const

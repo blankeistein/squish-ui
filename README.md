@@ -53,12 +53,13 @@ colours, so edges may not match their fills.
 
 ## Examples
 
-Whole pages made of the components, on [the examples page](https://squish-ui-eight.vercel.app/examples).
-This adds a [dashboard](https://squish-ui-eight.vercel.app/examples/dashboard) at `/dashboard`, with every
+Whole pages made of the components, on [the examples page](https://squish-ui-eight.vercel.app/examples):
+a [dashboard](https://squish-ui-eight.vercel.app/examples/dashboard) and a
+[quiz](https://squish-ui-eight.vercel.app/examples/quiz). This adds the quiz at `/quiz`, with every
 component it needs:
 
 ```bash
-npx shadcn@latest add blankeistein/squish-ui/dashboard
+npx shadcn@latest add blankeistein/squish-ui/quiz
 ```
 
 ## Make it yours
