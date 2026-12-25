@@ -49,6 +49,32 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
       </CardContent>
     </Card>
   ),
+  carousel: (
+    <div className="grid justify-items-center gap-5">
+      <div className="flex gap-4 [&>*]:h-36 [&>*]:w-48 [&>*]:justify-center [&>*]:text-center [&>*]:text-6xl">
+        <Card className="bg-pop">🫐</Card>
+        <Card className="bg-primary">🍋</Card>
+        <Card className="bg-success">🥕</Card>
+      </div>
+      <div className="flex gap-3 [&>span]:h-3 [&>span]:w-3 [&>span]:rounded-full [&>span]:bg-input">
+        <span />
+        <span className="w-8! bg-primary!" />
+        <span />
+        <span />
+      </div>
+    </div>
+  ),
+  chart: (
+    <div className="flex h-44 w-72 items-end gap-3 border-b-2 border-border">
+      {[45, 60, 52, 74, 100, 82].map((height, i) => (
+        <span
+          key={i}
+          className="flex-1 rounded-t-[calc(var(--radius)*0.6)] bg-(--chart-1) nth-[5]:bg-(--chart-2)"
+          style={{ height: `${height}%` }}
+        />
+      ))}
+    </div>
+  ),
   "context-menu": (
     <div className="relative h-54 w-84">
       <div className="absolute inset-x-0 top-2 h-34 rounded-(--radius) border-2 border-dashed border-input" />
@@ -196,7 +222,9 @@ const SMALLER: Partial<Record<ComponentName, string>> = {
 }
 
 /** Taller than the frame. They start at the top and run off the bottom. */
-const TALL = new Set<ComponentName>(["accordion", "calendar", "card", "command", "empty", "radio-card", "table"])
+const TALL = new Set<ComponentName>([
+  "accordion", "calendar", "card", "command", "empty", "radio-card", "scroll-area", "table",
+])
 
 async function Thumbnail({ name }: { name: ComponentName }) {
   const still = STILLS[name]

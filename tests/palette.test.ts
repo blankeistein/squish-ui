@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { contrast, generatePalette, normalizeHex } from "../lib/palette"
+import { contrast, difference, generatePalette, normalizeHex } from "../lib/palette"
 
 // Every 0x33 step per channel, plus extremes and mid greys: 216+ seeds.
 const steps = ["00", "33", "66", "99", "cc", "ff"]
@@ -83,6 +83,21 @@ test("rings and control outlines reach 3:1 for any seed", () => check(UI, 3))
 test("white labels keep the chosen colour exactly", () => {
   for (const seed of ["#ffb01f", "#ffee00", "#2f6bff", "#e0245e", "#1fbf8f", "#ffffff"])
     assert.equal(generatePalette(seed).light.primary, seed)
+})
+
+test("neighbouring chart colours are easy to tell apart for any seed", () => {
+  for (const seed of seeds) {
+    const palette = generatePalette(seed)
+    for (const mode of ["light", "dark"] as const) {
+      const colours = [1, 2, 3, 4, 5].map((n) => palette[mode][`chart-${n}`])
+      colours.slice(1).forEach((colour, i) => {
+        const { full, blind } = difference(colours[i], colour)
+        const pair = `${seed} ${mode}: chart-${i + 1} and chart-${i + 2}`
+        assert.ok(full >= 15, `${pair} are ${full.toFixed(1)} apart, need 15`)
+        assert.ok(blind >= 8, `${pair} are ${blind.toFixed(1)} apart when colour blind, need 8`)
+      })
+    }
+  }
 })
 
 test("edges are always darker than their fill", () => {

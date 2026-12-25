@@ -8,6 +8,7 @@
  *   `label: "white"`, always uses white and never darkens the chosen colour,
  *   so contrast is up to whoever picks the seed
  * - focus rings and control outlines have at least 3:1 against the page
+ * - neighbouring chart colours are easy to tell apart, also when colour blind
  */
 
 type Oklch = { l: number; c: number; h: number }
@@ -38,17 +39,21 @@ function hexToLinear(hex: string) {
   return [1, 3, 5].map((i) => toLinear(parseInt(hex.slice(i, i + 2), 16) / 255))
 }
 
-function hexToOklch(hex: string): Oklch {
-  const [r, g, b] = hexToLinear(hex)
+function toLab([r, g, b]: number[]) {
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
   const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
   const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s
   const bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, a, bb]
+}
+
+function hexToOklch(hex: string): Oklch {
+  const [l, a, b] = toLab(hexToLinear(hex))
   return {
-    l: 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-    c: Math.hypot(a, bb),
-    h: ((Math.atan2(bb, a) * 180) / Math.PI + 360) % 360,
+    l,
+    c: Math.hypot(a, b),
+    h: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360,
   }
 }
 
@@ -136,6 +141,90 @@ function fill(name: string, input: Oklch, label: Label): Tokens {
   }
 }
 
+// How red-green colour blind people see a colour (Machado et al., 2009).
+const COLOUR_BLIND = [
+  [
+    [0.152286, 1.052583, -0.204868],
+    [0.114503, 0.786281, 0.099216],
+    [-0.003882, -0.048116, 1.051998],
+  ],
+  [
+    [0.367322, 0.860646, -0.227968],
+    [0.280085, 0.672501, 0.047413],
+    [-0.01182, 0.04294, 0.968881],
+  ],
+]
+
+/** A colour as seen with full colour vision, then with each kind of colour blindness. */
+function views(hex: string) {
+  const [r, g, b] = hexToLinear(hex)
+  const seen = COLOUR_BLIND.map((matrix) =>
+    matrix.map((row) => clamp(row[0] * r + row[1] * g + row[2] * b, 0, 1))
+  )
+  return [[r, g, b], ...seen].map(toLab)
+}
+
+type Views = ReturnType<typeof views>
+
+/** How far apart two colours look, for full colour vision and at worst. */
+function apart(a: Views, b: Views) {
+  const [full, ...blind] = a.map((v, i) =>
+    Math.hypot(...v.map((n, k) => (n - b[i][k]) * 100))
+  )
+  return { full, blind: Math.min(...blind) }
+}
+
+/** The same for two hex colours. */
+export const difference = (a: string, b: string) => apart(views(a), views(b))
+
+type Candidate = Oklch & { hex: string; views: Views }
+
+const candidates = (levels: number[]): Candidate[] =>
+  levels.flatMap((l) =>
+    Array.from({ length: 24 }, (_, i) => i * 15)
+      // Dark yellow is brown, which looks out of place here.
+      .filter((h) => l >= 0.74 || h < 48 || h > 135)
+      .map((h) => {
+        const hex = toHex({ l, c: 0.2, h })
+        return { ...hexToOklch(hex), h, hex, views: views(hex) }
+      })
+  )
+const SERIES = {
+  light: candidates([0.52, 0.58, 0.63, 0.68, 0.74]),
+  dark: candidates([0.56, 0.62, 0.68, 0.74]),
+}
+
+/**
+ * Colours for up to five series in a chart. The first is your own colour. Every
+ * next one is a bright candidate that is easy to tell from those before it, above
+ * all from its neighbour, also for colour blind people.
+ */
+function series(first: string, popHue: number, options: Candidate[]): Tokens {
+  const picked = [{ hex: first, views: views(first) }]
+  while (picked.length < 5) {
+    let best = options[0]
+    let top = -Infinity
+    for (const option of options) {
+      let distance = Infinity
+      picked.forEach((other, i) => {
+        const { full, blind } = apart(option.views, other.views)
+        const neighbour = i === picked.length - 1
+        distance = Math.min(distance, full / 17, blind / (neighbour ? 9 : 6))
+      })
+      const offPop = Math.abs(((option.h - popHue + 540) % 360) - 180)
+      const score =
+        // Past this distance, further apart is no longer better.
+        Math.min(distance, 1) * 20 +
+        option.c * 10 -
+        Math.abs(option.l - 0.68) * 10 -
+        (picked.length === 1 ? offPop / 30 : 0)
+      if (score > top) [best, top] = [option, score]
+    }
+    picked.push(best)
+  }
+  return Object.fromEntries(picked.map(({ hex }, i) => [`chart-${i + 1}`, hex]))
+}
+
 export function generatePalette(
   seedInput: string,
   label: Label = "white"
@@ -214,6 +303,12 @@ export function generatePalette(
       border: toHex(n.border),
       input: ensure(n.input, [background, card], 3, n.away),
       ring: ensure(seed, [background, card], 3, n.away),
+      // A very light seed would vanish against a light card.
+      ...series(
+        n.away > 0 ? toHex(primary) : toHex({ ...primary, l: Math.min(primary.l, 0.82) }),
+        popHue,
+        n.away > 0 ? SERIES.dark : SERIES.light
+      ),
     }
   }
 

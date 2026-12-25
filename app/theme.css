@@ -40,6 +40,11 @@
   --border: #b6d2ea;
   --input: #6e90af;
   --ring: #bb7f0b;
+  --chart-1: #ffb01f;
+  --chart-2: #00a2ee;
+  --chart-3: #e95ab4;
+  --chart-4: #10b656;
+  --chart-5: #d73626;
 }
 
 .dark {
@@ -77,6 +82,11 @@
   --border: #28455e;
   --input: #547693;
   --ring: #ffb01f;
+  --chart-1: #ffb01f;
+  --chart-2: #00a2ee;
+  --chart-3: #e95ab4;
+  --chart-4: #10b656;
+  --chart-5: #894ed6;
 }
 
 @theme inline {
@@ -114,6 +124,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 }
 
 @keyframes squish-slide {

@@ -66,7 +66,12 @@
           "warning-edge": "#b05a02",
           "border": "#b6d2ea",
           "input": "#6e90af",
-          "ring": "#bb7f0b"
+          "ring": "#bb7f0b",
+          "chart-1": "#ffb01f",
+          "chart-2": "#00a2ee",
+          "chart-3": "#e95ab4",
+          "chart-4": "#10b656",
+          "chart-5": "#d73626"
         },
         "dark": {
           "background": "#091a27",
@@ -102,7 +107,12 @@
           "warning-edge": "#b05a02",
           "border": "#28455e",
           "input": "#547693",
-          "ring": "#ffb01f"
+          "ring": "#ffb01f",
+          "chart-1": "#ffb01f",
+          "chart-2": "#00a2ee",
+          "chart-3": "#e95ab4",
+          "chart-4": "#10b656",
+          "chart-5": "#894ed6"
         }
       },
       "css": {
@@ -386,6 +396,46 @@
       "files": [
         {
           "path": "registry/squish/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Cards you swipe through, one after another.",
+      "dependencies": [
+        "cn",
+        "embla-carousel-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Bars, lines and donuts in your own colours.",
+      "dependencies": [
+        "cn",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -697,6 +747,28 @@
       ]
     },
     {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "One row of a list, with an icon, text and a key.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/pressable",
+        "blankeistein/squish-ui/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -728,6 +800,45 @@
       "files": [
         {
           "path": "registry/squish/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "File, Edit and Help, like in a desktop app.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "A key that opens the list of the phone itself.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/native-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -851,6 +962,25 @@
       "files": [
         {
           "path": "registry/squish/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A part that scrolls, with a chunky scrollbar.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/scroll-area.tsx",
           "type": "registry:ui"
         }
       ]

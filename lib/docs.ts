@@ -169,6 +169,47 @@ export const DOCS: Record<ComponentName, Doc> = {
       { file: "card-plain", title: "Only a header" },
     ],
   },
+  carousel: {
+    text: "Cards in a row that you swipe, drag or step through with the keys below. They always stop neatly on a card.",
+    examples: [
+      { file: "carousel-demo", title: "Preview" },
+      { file: "carousel-sizes", title: "Several at once", text: "Give each CarouselItem a basis. With slidesToScroll set to auto, one press moves a whole screen." },
+      { file: "carousel-vertical", title: "Up and down", text: "CarouselContent needs a height." },
+    ],
+    props: [
+      { on: "Carousel", name: "orientation", type: '"horizontal" | "vertical"', initial: '"horizontal"', text: "The direction of the slides." },
+      { on: "Carousel", name: "opts", type: "EmblaOptionsType", text: "Options for Embla, which does the moving, such as loop: true or align: \"start\"." },
+      { on: "Carousel", name: "plugins", type: "EmblaPluginType[]", text: "Embla plugins, such as autoplay." },
+      { on: "Carousel", name: "setApi", type: "(api) => void", text: "Gives you the Embla API, to move it from outside." },
+      { on: "CarouselDots", name: "label", type: "(slide: number) => string", text: "What a screen reader says for each dot. Use it to translate." },
+    ],
+    notes: [
+      "Give the carousel an aria-label that says what is in it.",
+      "People often miss what is on later slides, so put the most important one first.",
+    ],
+  },
+  chart: {
+    text: "Charts made with Recharts, in the colours of your theme. Point at a bar or line, or use the arrow keys, to see its numbers.",
+    examples: [
+      { file: "chart-demo", title: "Preview" },
+      { file: "chart-line", title: "Lines", text: "For something that changes over time. Add a legend as soon as there are two." },
+      { file: "chart-stacked", title: "Stacked bars", text: "For parts of a total, compared between a few things." },
+      { file: "chart-donut", title: "Donut", text: "For the parts of one whole. Keep it to five at most." },
+      { file: "chart-area", title: "Area" },
+    ],
+    props: [
+      { on: "ChartContainer", name: "config", type: "ChartConfig", text: "The label and colour of every series. A colour becomes var(--color-<key>) inside the chart." },
+      { on: "ChartTooltipContent", name: "indicator", type: '"dot" | "line" | "dashed"', initial: '"dot"', text: "The mark in front of each name." },
+      { on: "ChartTooltipContent", name: "hideLabel", type: "boolean", initial: "false", text: "Leaves out the title." },
+      { on: "ChartTooltipContent", name: "nameKey", type: "string", text: "The field that holds the name of a row. You need it for a donut. ChartLegendContent has it too." },
+      { on: "ChartTooltipContent", name: "formatter", type: "(value, name, item) => ReactNode", text: "Draws a row yourself, for example with a unit." },
+    ],
+    notes: [
+      "--chart-1 to --chart-5 come from your seed colour. The theme generator picks them so that neighbours stay easy to tell apart, also for colour blind people. Use them in that order.",
+      "To give a text in the chart another colour, use a class such as fill-white! on it.",
+      "Some of these colours are light. Show the numbers as well, with labels, an axis or a table.",
+    ],
+  },
   checkbox: {
     text: "A small key that stays pushed in when ticked.",
     base: "checkbox",
@@ -396,6 +437,25 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["Unlike shadcn/ui it does not need the input-otp package. Use onValueChange where you would use onChange."],
   },
+  item: {
+    text: "A row with a picture, a title, a line of text and something to press. Use it for settings, messages, files and search results.",
+    examples: [
+      { file: "item-demo", title: "Preview" },
+      { file: "item-list", title: "A list", text: "Rows without an outline fit inside a Card." },
+      { file: "item-sizes", title: "Sizes" },
+      { file: "item-footer", title: "With a footer", text: "ItemHeader and ItemFooter take a full row above and below." },
+    ],
+    props: [
+      variant("Item", '"default" | "outline" | "muted"', '"default"', "No surface, a raised one or a flat one."),
+      size("Item", '"default" | "sm" | "xs"'),
+      { on: "Item", name: "render", type: "ReactElement", text: "Pass a link or a button to make the whole row pressable. A raised row then drops like a key." },
+      variant("ItemMedia", '"default" | "icon" | "image"', '"default"', "Puts an icon on a tile, or crops a picture."),
+    ],
+    notes: [
+      "Do not put a button inside a row that is a link itself.",
+      "For a label with a control, such as a switch, use Field.",
+    ],
+  },
   kbd: {
     text: "A tiny keycap that names a keyboard shortcut. On a filled button or in a tooltip it turns into a flat tint, so it does not look like a second button.",
     examples: [
@@ -409,6 +469,36 @@ export const DOCS: Record<ComponentName, Doc> = {
     examples: [
       { file: "label-demo", title: "Preview" },
       { file: "label-wrap", title: "Around a control", text: "Wrapped like this, you do not need htmlFor and id." },
+    ],
+  },
+  menubar: {
+    text: "A row of menus, like at the top of a desktop app. Once one is open, move along to open the next.",
+    base: "menubar",
+    examples: [
+      { file: "menubar-demo", title: "Preview" },
+      { file: "menubar-options", title: "Options and submenus", text: "It has the same parts as Dropdown Menu." },
+    ],
+    props: [
+      { on: "Menubar", name: "loopFocus", type: "boolean", initial: "true", text: "Goes back to the first name after the last." },
+      { on: "Menubar", name: "disabled", type: "boolean", initial: "false", text: "Turns the whole bar off." },
+      variant("MenubarItem", '"default" | "destructive"', '"default"', "Red, for actions that remove something."),
+    ],
+    notes: ["It suits editors and other big tools. For the pages of a website, use Navigation Menu."],
+  },
+  "native-select": {
+    text: "Looks like Select, but opens the list of the browser. On a phone that is the picker people already know, which is easy to scroll with a thumb.",
+    examples: [
+      { file: "native-select-demo", title: "Preview" },
+      { file: "native-select-groups", title: "Groups" },
+      { file: "native-select-states", title: "Small, invalid and disabled" },
+    ],
+    props: [
+      size("NativeSelect", '"default" | "sm"'),
+      { on: "NativeSelect", name: "className", type: "string", text: "Goes to the key around it, so w-full makes it wide. All other props go to the <select>." },
+    ],
+    notes: [
+      "Good for long lists, such as countries. For icons or text of your own in the list, use Select.",
+      "The key stays down while the list is open in browsers that support :open.",
     ],
   },
   "navigation-menu": {
@@ -487,6 +577,18 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "RadioGroup", name: "onValueChange", type: "(value) => void", text: "Runs when the choice changes." },
     ],
     notes: ["Arrow keys move the choice, so the group is one Tab stop."],
+  },
+  "scroll-area": {
+    text: "Scrolls like any other part of a page, with a rounded scrollbar that looks the same everywhere and gets thicker when you grab it.",
+    base: "scroll-area",
+    examples: [
+      { file: "scroll-area-demo", title: "Preview" },
+      { file: "scroll-area-horizontal", title: "Sideways", text: "Add a horizontal ScrollBar." },
+    ],
+    props: [
+      { on: "ScrollBar", name: "orientation", type: '"vertical" | "horizontal"', initial: '"vertical"', text: "The direction it scrolls in. The vertical one is already there." },
+    ],
+    notes: ["Give it a height, or a max height on the viewport, or there is nothing to scroll."],
   },
   select: {
     text: "The key stays pushed in while its list is open. Type a letter to jump to an option.",

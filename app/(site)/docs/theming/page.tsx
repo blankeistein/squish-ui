@@ -19,6 +19,7 @@ const TOKENS = [
   ["--pop", "The contrasting second colour."],
   ["--success, --warning", "Fills for status, next to the usual --destructive."],
   ["--primary-text, --destructive-text", "Those colours, adjusted to be readable as text."],
+  ["--chart-1 to --chart-5", "Series in a chart. The first is your seed colour, and neighbours are easy to tell apart."],
   ["--*-edge", "The darker side below each fill, such as --primary-edge."],
 ]
 
