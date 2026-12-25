@@ -217,6 +217,7 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
 
 /** Examples that read better small than the main one. */
 const SMALLER: Partial<Record<ComponentName, string>> = {
+  "code-block": "code-block-server",
   field: "field-error",
   "input-otp": "input-otp-check",
 }

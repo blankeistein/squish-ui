@@ -79,6 +79,16 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["AlertDialogAction closes the dialog after your onClick. To keep it open while you wait for something, use a Button and control open yourself."],
   },
+  "aspect-ratio": {
+    text: "A box that keeps its shape at any width. An image, video or iframe inside fills it, so the page does not jump while it loads.",
+    examples: [
+      { file: "aspect-ratio-demo", title: "Preview" },
+      { file: "aspect-ratio-shapes", title: "Shapes" },
+    ],
+    props: [
+      { on: "AspectRatio", name: "ratio", type: "number", text: "The width divided by the height, such as 16 / 9." },
+    ],
+  },
   attachment: {
     text: "A file that someone sends or receives. It shows the upload and what went wrong. Add AttachmentTrigger and the whole card becomes a key.",
     examples: [
@@ -254,6 +264,30 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "Checkbox", name: "checked", type: "boolean", text: "Controls it from outside. Use defaultChecked to only set the start." },
       { on: "Checkbox", name: "onCheckedChange", type: "(checked: boolean) => void", text: "Runs when it changes." },
       { on: "Checkbox", name: "indeterminate", type: "boolean", initial: "false", text: "Shows the mixed state." },
+    ],
+  },
+  "code-block": {
+    text: "Shows code, output or an error. The colours come from your theme, so they change along with it.",
+    examples: [
+      { file: "code-block-demo", title: "Preview" },
+      { file: "code-block-lines", title: "Changed lines" },
+      { file: "code-block-more", title: "Show more" },
+      { file: "code-block-error", title: "Errors and small output", text: "Plain text needs no highlighter. With wrap, long lines continue on the next one." },
+      { file: "code-block-server", title: "On the server", text: "In a server component, use highlightCode. The browser then downloads no highlighter. Without a header, the copy button sits in the corner." },
+    ],
+    props: [
+      variant("CodeBlock", '"default" | "destructive"', '"default"', "Use destructive for errors."),
+      size("CodeBlock", '"default" | "sm"', '"default"'),
+      { on: "CodeBlockContent", name: "lineNumbers", type: "boolean", initial: "false", text: "Numbers the lines. The numbers are not copied along." },
+      { on: "CodeBlockContent", name: "startLine", type: "number", initial: "1", text: "The number of the first line." },
+      { on: "CodeBlockContent", name: "wrap", type: "boolean", initial: "false", text: "Continues long lines on the next line, so nobody has to scroll sideways." },
+      variant("CodeBlockLine", '"default" | "highlighted" | "added" | "removed"', '"default"', "The colour behind the line."),
+      { on: "CodeBlockCopyButton", name: "value", type: "string", text: "The text to copy." },
+    ],
+    notes: [
+      "useHighlightedCode(code, language) colours code in the browser, also while an assistant is still writing it. Until the language has loaded, the code is plain.",
+      "The list of languages is in highlighter.tsx. Add the ones you need.",
+      "To change a colour, set a variable such as --syntax-token-string on the CodeBlock.",
     ],
   },
   collapsible: {
@@ -680,6 +714,25 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "RadioGroup", name: "onValueChange", type: "(value) => void", text: "Runs when the choice changes." },
     ],
     notes: ["Arrow keys move the choice, so the group is one Tab stop."],
+  },
+  resizable: {
+    text: "Panels side by side or on top of each other, with a line between them that you can drag. The grip drops and lights up while you hold it. The arrow keys work too.",
+    examples: [
+      { file: "resizable-demo", title: "Preview" },
+      { file: "resizable-collapse", title: "A panel that closes", text: "Drag the list until it is very narrow, or press the button." },
+    ],
+    props: [
+      { on: "ResizablePanelGroup", name: "orientation", type: '"horizontal" | "vertical"', initial: '"horizontal"', text: "Side by side, or on top of each other." },
+      { on: "ResizablePanel", name: "defaultSize", type: "string | number", text: "The size at first. \"40\" is 40 percent, and the number 240 is pixels." },
+      { on: "ResizablePanel", name: "minSize", type: "string | number", text: "How small it can get. There is also a maxSize." },
+      { on: "ResizablePanel", name: "collapsible", type: "boolean", initial: "false", text: "Closes the panel when it gets much smaller than minSize." },
+      { on: "ResizableHandle", name: "withHandle", type: "boolean", initial: "false", text: "Shows a grip on the line." },
+    ],
+    notes: [
+      "It fills its parent, so the parent needs a height.",
+      "Give each ResizableHandle an aria-label that says what it resizes.",
+      "It is built on react-resizable-panels. Its documentation has all the props, and shows how to remember the sizes.",
+    ],
   },
   "scroll-area": {
     text: "Scrolls like any other part of a page, with a rounded scrollbar that looks the same everywhere and gets thicker when you grab it.",

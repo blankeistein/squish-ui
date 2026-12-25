@@ -200,6 +200,41 @@
       ]
     },
     {
+      "name": "highlighter",
+      "type": "registry:ui",
+      "title": "Highlighter",
+      "description": "Colours code in the browser or on the server.",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/highlighter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-highlighted-code",
+      "type": "registry:ui",
+      "title": "Use Highlighted Code",
+      "description": "Coloured lines for a Code Block, also while the code grows.",
+      "dependencies": [],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/highlighter"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/use-highlighted-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -255,6 +290,24 @@
       "files": [
         {
           "path": "registry/squish/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Keeps a picture or video in shape.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/aspect-ratio.tsx",
           "type": "registry:ui"
         }
       ]
@@ -500,6 +553,28 @@
       "files": [
         {
           "path": "registry/squish/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Code in the colours of your theme, with a copy button.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/highlighter",
+        "blankeistein/squish-ui/use-highlighted-code",
+        "blankeistein/squish-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/code-block.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1087,6 +1162,25 @@
       "files": [
         {
           "path": "registry/squish/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels with a grip that you can drag.",
+      "dependencies": [
+        "cn",
+        "react-resizable-panels"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/resizable.tsx",
           "type": "registry:ui"
         }
       ]

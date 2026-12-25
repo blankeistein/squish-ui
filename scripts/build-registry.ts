@@ -97,14 +97,29 @@ const components = [
     title: "Use Phone",
     summary: "Tells whether the screen is as narrow as a phone.",
   },
+  {
+    name: "highlighter",
+    title: "Highlighter",
+    summary: "Colours code in the browser or on the server.",
+  },
+  {
+    name: "use-highlighted-code",
+    title: "Use Highlighted Code",
+    summary: "Coloured lines for a Code Block, also while the code grows.",
+  },
   ...COMPONENTS,
 ]
+
+/** Installed along, because the component is not much use without it. */
+const COMPANIONS: Record<string, string[]> = {
+  "code-block": ["highlighter", "use-highlighted-code"],
+}
 
 /** Reads what a component needs from its own imports, so the two never disagree. */
 function dependenciesOf(name: string) {
   const source = readFileSync(`registry/squish/ui/${name}.tsx`, "utf8")
   const packages = new Set<string>()
-  const siblings = new Set<string>()
+  const siblings = new Set<string>(COMPANIONS[name])
   for (const [, from] of source.matchAll(/from "([^"]+)"/g)) {
     const sibling = from.match(/^@\/registry\/squish\/ui\/(.+)$/)
     if (sibling) siblings.add(sibling[1])
