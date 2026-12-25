@@ -13,6 +13,8 @@ const LABELS: [string, string][] = [
   ["primary-foreground", "primary"],
   ["pop-foreground", "pop"],
   ["destructive-foreground", "destructive"],
+  ["success-foreground", "success"],
+  ["warning-foreground", "warning"],
 ]
 
 const TEXT: [string, string][] = [
@@ -84,7 +86,7 @@ test("edges are always darker than their fill", () => {
   for (const seed of seeds) {
     const { light, dark } = generatePalette(seed)
     for (const t of [light, dark])
-      for (const n of ["primary", "pop", "destructive", "secondary"])
+      for (const n of ["primary", "pop", "destructive", "success", "warning", "secondary"])
         assert.ok(contrast(t[`${n}-edge`], "#ffffff") > contrast(t[n], "#ffffff"), `${seed} ${n}`)
   }
 })

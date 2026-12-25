@@ -3,15 +3,27 @@
 import * as React from "react"
 import { CoffeeIcon, MinusIcon, PlusIcon } from "lucide-react"
 
+import { Badge } from "@/registry/squish/ui/badge"
 import { Button } from "@/registry/squish/ui/button"
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/registry/squish/ui/card"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/squish/ui/dialog"
+import { Input } from "@/registry/squish/ui/input"
 import {
   Progress,
   ProgressLabel,
@@ -24,6 +36,7 @@ import {
   RadioCardTitle,
 } from "@/registry/squish/ui/radio-card"
 import { Switch } from "@/registry/squish/ui/switch"
+import { toast } from "@/registry/squish/ui/toast"
 
 const SIZES = [
   { id: "small", name: "Small", detail: "240 ml", price: 3.2 },
@@ -40,7 +53,10 @@ function CoffeeOrder() {
     <Card>
       <CardHeader>
         <CardTitle>Oat latte</CardTitle>
-        <CardDescription>Ready for pickup in 6 minutes</CardDescription>
+        <CardDescription>Ready in 6 minutes</CardDescription>
+        <CardAction>
+          <Badge variant="pop">Popular</Badge>
+        </CardAction>
       </CardHeader>
       <CardContent>
         <RadioCardGroup
@@ -79,7 +95,16 @@ function CoffeeOrder() {
         >
           <PlusIcon />
         </Button>
-        <Button className="flex-1 px-3">
+        <Button
+          className="flex-1 px-3"
+          onClick={() =>
+            toast.add({
+              title: `${count} oat latte${count > 1 ? "s" : ""} ordered`,
+              description: "Ready in 6 minutes",
+              type: "success",
+            })
+          }
+        >
           <CoffeeIcon /> ${(price * count).toFixed(2)}
         </Button>
       </CardFooter>
@@ -140,6 +165,22 @@ const PLANTS = [
 ]
 
 function PlantReminders() {
+  const [plants, setPlants] = React.useState(PLANTS)
+  const [open, setOpen] = React.useState(false)
+  const [name, setName] = React.useState("")
+
+  function add(event: React.FormEvent) {
+    event.preventDefault()
+    const plant = name.trim()
+    if (!plant) return
+    const id = `new-${Date.now()}`
+    // The card has room for four, so the oldest makes way.
+    setPlants([...plants.slice(-3), { id, name: `Water the ${plant}`, detail: "Every week", on: true }])
+    setOpen(false)
+    setName("")
+    toast.add({ title: `Reminder set for the ${plant}`, type: "success" })
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -147,7 +188,7 @@ function PlantReminders() {
         <CardDescription>We nudge you, you keep them alive</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-between gap-5">
-        {PLANTS.map((p) => (
+        {plants.map((p) => (
           <label key={p.id} className="flex cursor-pointer items-center gap-4">
             <span className="flex-1">
               <span className="block leading-tight font-bold">{p.name}</span>
@@ -158,9 +199,35 @@ function PlantReminders() {
         ))}
       </CardContent>
       <CardFooter className="mt-auto pb-1">
-        <Button variant="pop" className="flex-1">
-          Add a plant
-        </Button>
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogTrigger render={<Button variant="pop" className="flex-1" />}>
+            Add a plant
+          </DialogTrigger>
+          <DialogContent>
+            <form onSubmit={add} className="grid gap-6">
+              <DialogHeader>
+                <DialogTitle>Add a plant</DialogTitle>
+                <DialogDescription>
+                  You get a watering reminder every week.
+                </DialogDescription>
+              </DialogHeader>
+              <label className="grid gap-1.5 font-bold">
+                Plant
+                <Input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="peace lily"
+                  autoComplete="off"
+                />
+              </label>
+              <DialogFooter>
+                <Button type="submit" disabled={!name.trim()}>
+                  Set reminder
+                </Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
       </CardFooter>
     </Card>
   )

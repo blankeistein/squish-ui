@@ -13,6 +13,7 @@ import { DEFAULT_SEED, REPO } from "@/lib/site"
 import { Button } from "@/registry/squish/ui/button"
 import { Input } from "@/registry/squish/ui/input"
 import { Switch } from "@/registry/squish/ui/switch"
+import { Toaster } from "@/registry/squish/ui/toast"
 
 import { CopyButton } from "./copy-button"
 import { Examples } from "./examples"
@@ -81,7 +82,7 @@ export function Playground() {
   const invalid = normalizeHex(hexDraft) === null
 
   return (
-    <>
+    <Toaster>
       <style>{css}</style>
 
       <header className="bg-pop text-pop-foreground">
@@ -211,6 +212,6 @@ export function Playground() {
           <span>MIT licensed, built on shadcn/ui and Base UI</span>
         </div>
       </footer>
-    </>
+    </Toaster>
   )
 }

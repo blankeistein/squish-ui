@@ -72,6 +72,12 @@ const themeVars = {
   "color-destructive-foreground": "var(--destructive-foreground)",
   "color-destructive-edge": "var(--destructive-edge)",
   "color-card-edge": "var(--card-edge)",
+  "color-success": "var(--success)",
+  "color-success-foreground": "var(--success-foreground)",
+  "color-success-edge": "var(--success-edge)",
+  "color-warning": "var(--warning)",
+  "color-warning-foreground": "var(--warning-foreground)",
+  "color-warning-edge": "var(--warning-edge)",
 }
 
 const components = [
@@ -83,6 +89,9 @@ const components = [
   ["input", "Input", "A sunken field, the opposite of a button.", true],
   ["checkbox", "Checkbox", "A small key that stays pushed in when ticked.", true],
   ["tabs", "Tabs", "One keycap slides under the active label.", true],
+  ["badge", "Badge", "A flat label, so it never looks pressable.", true],
+  ["dialog", "Dialog", "A card that bounces in over the page.", true],
+  ["toast", "Toast", "Stacking messages with status, action and swipe.", true],
   ["progress", "Progress", "A chunky bar with a springy fill.", true],
 ] as const
 
@@ -116,16 +125,19 @@ const registry = {
       dependencies: [
         "cn",
         ...(usesBase ? ["@base-ui/react"] : []),
-        ...(["button", "tabs"].includes(name)
+        ...(["badge", "button", "tabs"].includes(name)
           ? ["class-variance-authority"]
           : []),
-        ...(name === "checkbox" ? ["lucide-react"] : []),
+        ...(["checkbox", "dialog", "toast"].includes(name)
+          ? ["lucide-react"]
+          : []),
       ],
       registryDependencies: [
         `${REPO}/theme`,
         ...(["button", "checkbox", "radio-card", "switch", "tabs"].includes(name)
           ? [`${REPO}/pressable`]
           : []),
+        ...(["dialog", "toast"].includes(name) ? [`${REPO}/button`] : []),
       ],
       files: [
         { path: `registry/squish/ui/${name}.tsx`, type: "registry:ui" },

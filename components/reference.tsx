@@ -3,14 +3,26 @@
 import { HeartIcon, TrashIcon } from "lucide-react"
 
 import { REPO } from "@/lib/site"
+import { Badge } from "@/registry/squish/ui/badge"
 import { Button } from "@/registry/squish/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/squish/ui/card"
 import { Checkbox } from "@/registry/squish/ui/checkbox"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/squish/ui/dialog"
 import { Input } from "@/registry/squish/ui/input"
 import { Progress } from "@/registry/squish/ui/progress"
 import { RadioCard, RadioCardGroup, RadioCardTitle } from "@/registry/squish/ui/radio-card"
 import { Switch } from "@/registry/squish/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/squish/ui/tabs"
+import { toast } from "@/registry/squish/ui/toast"
 
 import { CopyButton } from "./copy-button"
 
@@ -168,6 +180,125 @@ const ITEMS = [
         <Switch size="sm" defaultChecked aria-label="Small, on" />
         <Switch size="sm" aria-label="Small, off" />
         <Switch disabled defaultChecked aria-label="Disabled" />
+      </div>
+    ),
+  },
+  {
+    name: "badge",
+    title: "Badge",
+    text: "Flat on purpose. Only things you can press have an edge, so a badge never looks like a button.",
+    demo: (
+      <div className="flex flex-wrap gap-2.5">
+        <Badge>New</Badge>
+        <Badge variant="pop">Beta</Badge>
+        <Badge variant="success">Paid</Badge>
+        <Badge variant="warning">Low stock</Badge>
+        <Badge variant="destructive">Overdue</Badge>
+        <Badge variant="secondary">Draft</Badge>
+        <Badge variant="outline">
+          <HeartIcon /> 24
+        </Badge>
+      </div>
+    ),
+  },
+  {
+    name: "dialog",
+    title: "Dialog",
+    text: "Bounces in over the page and leaves quickly. Escape or a click outside closes it.",
+    demo: (
+      <Dialog>
+        <DialogTrigger render={<Button variant="destructive" />}>
+          <TrashIcon /> Delete album
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete “Summer 2024”?</DialogTitle>
+            <DialogDescription>
+              All 48 photos go with it. You cannot undo this.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline" />}>Keep it</DialogClose>
+            <DialogClose
+              render={<Button variant="destructive" />}
+              onClick={() => toast.add({ title: "Album deleted", type: "success" })}
+            >
+              Delete album
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    ),
+  },
+  {
+    name: "toast",
+    title: "Toast",
+    text: "Short messages that stack in the corner. Hover to spread them out, swipe to dismiss.",
+    demo: (
+      <div className="flex flex-wrap gap-x-3 gap-y-5">
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.add({
+              title: "Changes saved",
+              description: "Everyone can see them now",
+              type: "success",
+            })
+          }
+        >
+          Success
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.add({
+              title: "Message archived",
+              type: "info",
+              actionProps: {
+                children: "Undo",
+                onClick: () => toast.add({ title: "Message restored", type: "success" }),
+              },
+            })
+          }
+        >
+          With undo
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.add({
+              title: "Storage almost full",
+              description: "120 MB left",
+              type: "warning",
+            })
+          }
+        >
+          Warning
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.add({
+              title: "Could not send",
+              description: "Check your connection and try again",
+              type: "error",
+            })
+          }
+        >
+          Error
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.promise(new Promise((done) => setTimeout(done, 1800)), {
+              loading: "Uploading photo",
+              success: "Photo uploaded",
+              error: "Upload failed",
+            })
+          }
+        >
+          Loading
+        </Button>
       </div>
     ),
   },

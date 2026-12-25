@@ -30,6 +30,12 @@
   --destructive: #d72630;
   --destructive-foreground: #ffffff;
   --destructive-edge: #990116;
+  --success: #17a750;
+  --success-foreground: #ffffff;
+  --success-edge: #007835;
+  --warning: #ec7c0e;
+  --warning-foreground: #ffffff;
+  --warning-edge: #b05a02;
   --border: #b6d2ea;
   --input: #6e90af;
   --ring: #bb7f0b;
@@ -60,6 +66,12 @@
   --destructive: #d72630;
   --destructive-foreground: #ffffff;
   --destructive-edge: #990116;
+  --success: #17a750;
+  --success-foreground: #ffffff;
+  --success-edge: #007835;
+  --warning: #ec7c0e;
+  --warning-foreground: #ffffff;
+  --warning-edge: #b05a02;
   --border: #28455e;
   --input: #547693;
   --ring: #ffb01f;
@@ -90,6 +102,12 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-edge: var(--destructive-edge);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-edge: var(--success-edge);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-edge: var(--warning-edge);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

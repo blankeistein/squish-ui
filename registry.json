@@ -18,7 +18,13 @@
           "color-secondary-edge": "var(--secondary-edge)",
           "color-destructive-foreground": "var(--destructive-foreground)",
           "color-destructive-edge": "var(--destructive-edge)",
-          "color-card-edge": "var(--card-edge)"
+          "color-card-edge": "var(--card-edge)",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-success-edge": "var(--success-edge)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-warning-edge": "var(--warning-edge)"
         },
         "light": {
           "radius": "18px",
@@ -50,6 +56,12 @@
           "destructive": "#d72630",
           "destructive-foreground": "#ffffff",
           "destructive-edge": "#990116",
+          "success": "#17a750",
+          "success-foreground": "#ffffff",
+          "success-edge": "#007835",
+          "warning": "#ec7c0e",
+          "warning-foreground": "#ffffff",
+          "warning-edge": "#b05a02",
           "border": "#b6d2ea",
           "input": "#6e90af",
           "ring": "#bb7f0b"
@@ -79,6 +91,12 @@
           "destructive": "#d72630",
           "destructive-foreground": "#ffffff",
           "destructive-edge": "#990116",
+          "success": "#17a750",
+          "success-foreground": "#ffffff",
+          "success-edge": "#007835",
+          "warning": "#ec7c0e",
+          "warning-foreground": "#ffffff",
+          "warning-edge": "#b05a02",
           "border": "#28455e",
           "input": "#547693",
           "ring": "#ffb01f"
@@ -281,6 +299,68 @@
       "files": [
         {
           "path": "registry/squish/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A flat label, so it never looks pressable.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A card that bounces in over the page.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Stacking messages with status, action and swipe.",
+      "dependencies": [
+        "cn",
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/toast.tsx",
           "type": "registry:ui"
         }
       ]

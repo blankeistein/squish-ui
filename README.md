@@ -13,12 +13,15 @@ current colour tokens, so commit first:
 npx shadcn@latest add blankeistein/squish-ui/theme
 ```
 
-Then add components: `button`, `card`, `checkbox`, `input`, `progress`,
-`radio-card`, `switch` or `tabs`.
+Then add components: `badge`, `button`, `card`, `checkbox`, `dialog`, `input`,
+`progress`, `radio-card`, `switch`, `tabs` or `toast`.
 
 ```bash
 npx shadcn@latest add blankeistein/squish-ui/button
 ```
+
+For toasts, wrap your app in `<Toaster>` once, then call
+`toast.add({ title: "Saved", type: "success" })` from anywhere.
 
 Adding a component without the theme step works, but keeps your existing
 colours, so edges may not match their fills.

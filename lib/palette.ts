@@ -158,6 +158,8 @@ export function generatePalette(
   })
   const pop: Oklch = { l: 0.68, c: 0.16, h: popHue }
   const danger: Oklch = { l: 0.57, c: 0.21, h: 25 }
+  const success: Oklch = { l: 0.64, c: 0.17, h: 150 }
+  const warning: Oklch = { l: 0.7, c: 0.17, h: 55 }
 
   function mode(n: {
     background: Oklch
@@ -206,6 +208,8 @@ export function generatePalette(
       accent: muted,
       "accent-foreground": foreground,
       ...fill("destructive", danger, label),
+      ...fill("success", success, label),
+      ...fill("warning", warning, label),
       border: toHex(n.border),
       input: ensure(n.input, [background, card], 3, n.away),
       ring: ensure(seed, [background, card], 3, n.away),
