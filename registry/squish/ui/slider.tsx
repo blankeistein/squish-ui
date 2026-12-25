@@ -53,20 +53,19 @@ function Slider<Value extends number | readonly number[]>({
               aria-label={count === 1 ? ariaLabel : undefined}
               getAriaLabel={getAriaLabel}
               getAriaValueText={getAriaValueText}
-              className={cn(
-                "group/slider-thumb h-7 w-8 rounded-[min(calc(var(--radius)*0.6),0.875rem)] has-[:focus-visible]:z-10 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-[calc(var(--depth-sm)+2px)] has-[:focus-visible]:outline-ring has-[:focus-visible]:outline-solid",
-                // Bigger target than the key itself.
-                "after:absolute after:-inset-2"
-              )}
+              // The ::after makes the target bigger than the key itself.
+              className="group/slider-thumb h-7 w-8 rounded-[min(calc(var(--radius)*0.6),0.875rem)] after:absolute after:-inset-2 has-[:focus-visible]:z-10"
             >
-              {/* Base UI positions the thumb with translate, so the key that
-                  drops while you drag is a separate layer. */}
+              {/* The key stands above the track at rest, and sits level with it
+                  while you drag. It is a separate layer because Base UI already
+                  uses translate to position the thumb. */}
               <span
                 aria-hidden
                 className={cn(
-                  "pointer-events-none absolute inset-0 rounded-[inherit] border-2 border-ring bg-white shadow-[0_var(--depth-sm)_0_var(--ring)]",
+                  "pointer-events-none absolute inset-0 -translate-y-(--depth) rounded-[inherit] border-2 border-ring bg-white shadow-[0_var(--depth)_0_var(--ring)]",
                   "transition-[translate,scale,box-shadow] duration-[340ms] ease-(--ease-release) motion-reduce:transition-none",
-                  "group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:translate-y-(--depth-sm) group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:scale-x-105 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:scale-y-95 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:shadow-[0_0_0_var(--ring)] group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:transition-none motion-reduce:scale-100!"
+                  "group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:translate-y-0 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:scale-x-105 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:scale-y-95 group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:shadow-[0_0_0_var(--ring)] group-data-dragging/slider-thumb:group-has-[:focus]/slider-thumb:transition-none motion-reduce:scale-100!",
+                  "group-has-[:focus-visible]/slider-thumb:outline-3 group-has-[:focus-visible]/slider-thumb:outline-offset-[calc(var(--depth)+2px)] group-has-[:focus-visible]/slider-thumb:outline-ring group-has-[:focus-visible]/slider-thumb:outline-solid"
                 )}
               />
             </SliderPrimitive.Thumb>
