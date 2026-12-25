@@ -29,13 +29,14 @@ export default function Example() {
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
+            size="icon-lg"
             render={<button type="button" />}
             disabled={page === 1}
             onClick={() => setPage(page - 1)}
           />
         </PaginationItem>
         {/* Phones have no room for the numbers. */}
-        <PaginationItem className="px-3 font-bold tabular-nums sm:hidden">
+        <PaginationItem className="px-3 text-lg font-bold tabular-nums sm:hidden">
           {page} of {last}
         </PaginationItem>
         {pages.map((number, index) => (
@@ -59,6 +60,7 @@ export default function Example() {
         ))}
         <PaginationItem>
           <PaginationNext
+            size="icon-lg"
             render={<button type="button" />}
             disabled={page === last}
             onClick={() => setPage(page + 1)}

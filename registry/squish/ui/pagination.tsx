@@ -29,7 +29,7 @@ function PaginationContent({
     <ul
       data-slot="pagination-content"
       className={cn(
-        "flex flex-wrap items-center justify-center gap-x-1.5 gap-y-3.5 sm:gap-x-2",
+        "flex flex-wrap items-center justify-center gap-x-1.25 gap-y-3.5 sm:gap-x-2",
         className
       )}
       {...props}
@@ -53,7 +53,7 @@ function PaginationLink({
   className,
   isActive = false,
   disabled = false,
-  size = "icon",
+  size = "icon-lg",
   href,
   onClick,
   render,
@@ -73,11 +73,10 @@ function PaginationLink({
         onPointerDown: startPress,
         className: cn(
           buttonVariants({ variant: isActive ? "default" : "outline", size }),
-          "text-base",
           // A little smaller on phones, and wide enough for three digits.
-          size === "icon" &&
-            "w-auto min-w-[calc(3rem+var(--depth))] px-2 tabular-nums max-sm:h-10 max-sm:min-w-[calc(2.5rem+var(--depth-sm))]",
-          size === "default" && "px-5 max-sm:h-10 max-sm:px-2.5",
+          size === "icon-lg" &&
+            "w-auto min-w-[calc(3.5rem+var(--depth))] px-2 text-lg tabular-nums max-sm:h-12 max-sm:min-w-[calc(3rem+var(--depth))]",
+          size === "lg" && "gap-2 px-6 max-sm:h-12 max-sm:px-3",
           className
         ),
       },
@@ -90,23 +89,25 @@ function PaginationLink({
 
 function PaginationPrevious({
   text = "Previous",
+  size = "lg",
   ...props
 }: PaginationLinkProps & { text?: string }) {
   return (
-    <PaginationLink aria-label="Go to previous page" size="default" {...props}>
+    <PaginationLink aria-label="Go to previous page" size={size} {...props}>
       <ChevronLeftIcon className="rtl:rotate-180" />
-      <span className="max-sm:hidden">{text}</span>
+      {!size?.startsWith("icon") && <span className="max-sm:hidden">{text}</span>}
     </PaginationLink>
   )
 }
 
 function PaginationNext({
   text = "Next",
+  size = "lg",
   ...props
 }: PaginationLinkProps & { text?: string }) {
   return (
-    <PaginationLink aria-label="Go to next page" size="default" {...props}>
-      <span className="max-sm:hidden">{text}</span>
+    <PaginationLink aria-label="Go to next page" size={size} {...props}>
+      {!size?.startsWith("icon") && <span className="max-sm:hidden">{text}</span>}
       <ChevronRightIcon className="rtl:rotate-180" />
     </PaginationLink>
   )
@@ -122,7 +123,7 @@ function PaginationEllipsis({
       data-slot="pagination-ellipsis"
       aria-hidden="true"
       className={cn(
-        "flex h-10 w-7 items-center justify-center text-muted-foreground [&>svg]:size-5 [&>svg]:stroke-3",
+        "flex h-12 w-8 items-center justify-center text-muted-foreground [&>svg]:size-6 [&>svg]:stroke-3",
         className
       )}
       {...props}

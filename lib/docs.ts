@@ -239,13 +239,13 @@ export const DOCS: Record<ComponentName, Doc> = {
     text: "A row of keys, one per page. The current page takes your theme colour. On phones the keys get smaller and Previous and Next lose their text.",
     examples: [
       { file: "pagination-demo", title: "Preview" },
-      { file: "pagination-state", title: "Without links", text: "Render buttons when the page lives in state instead of the address." },
+      { file: "pagination-state", title: "Without links", text: "Render buttons when the page lives in state instead of the address. Here Previous and Next are icons only." },
       { file: "pagination-simple", title: "Only previous and next" },
     ],
     props: [
       { on: "PaginationLink", name: "isActive", type: "boolean", initial: "false", text: "Marks the current page." },
       { on: "PaginationLink", name: "disabled", type: "boolean", initial: "false", text: "Greys it out and takes away its link. Also for PaginationPrevious and PaginationNext." },
-      { on: "PaginationLink", name: "size", type: "Button sizes", initial: '"icon"', text: "How big it is." },
+      { on: "PaginationLink", name: "size", type: "Button sizes", initial: '"icon-lg"', text: "How big it is. PaginationPrevious and PaginationNext start at \"lg\", and lose their text at an icon size." },
       { on: "PaginationLink", name: "render", type: "ReactElement", text: "Uses the link of your router, or a button." },
       { on: "PaginationPrevious", name: "text", type: "string", initial: '"Previous"', text: "The label. PaginationNext has one too." },
     ],

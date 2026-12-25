@@ -56,10 +56,10 @@ export default function Example() {
         <Pagination aria-label="Reading list pages">
           <PaginationContent className="w-full justify-between">
             <PaginationItem>
-              <PaginationPrevious href="#books-1" size="sm" disabled />
+              <PaginationPrevious href="#books-1" size="default" disabled />
             </PaginationItem>
             <PaginationItem>
-              <PaginationNext href="#books-2" size="sm" />
+              <PaginationNext href="#books-2" size="default" />
             </PaginationItem>
           </PaginationContent>
         </Pagination>
