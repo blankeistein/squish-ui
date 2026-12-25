@@ -55,7 +55,7 @@ function TabsList({
           // Default: one keycap that slides under the active label.
           "group-data-[variant=default]/tabs-list:h-[calc(var(--active-tab-height)-var(--depth-sm))] group-data-[variant=default]/tabs-list:w-(--active-tab-width) group-data-[variant=default]/tabs-list:translate-x-(--active-tab-left) group-data-[variant=default]/tabs-list:translate-y-(--active-tab-top) group-data-[variant=default]/tabs-list:rounded-[calc(var(--radius)*0.8)] group-data-[variant=default]/tabs-list:bg-primary group-data-[variant=default]/tabs-list:shadow-[0_var(--depth-sm)_0_var(--primary-edge)]",
           // Line: a chunky bar along the active label.
-          "group-data-[variant=line]/tabs-list:rounded-full group-data-[variant=line]/tabs-list:bg-ring",
+          "group-data-[variant=line]/tabs-list:rounded-full group-data-[variant=line]/tabs-list:bg-primary",
           "group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:h-1.5 group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:w-(--active-tab-width) group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:translate-x-(--active-tab-left) group-data-[variant=line]/tabs-list:data-[orientation=horizontal]:translate-y-[calc(var(--active-tab-top)+var(--active-tab-height)-100%)]",
           "group-data-[variant=line]/tabs-list:data-[orientation=vertical]:h-(--active-tab-height) group-data-[variant=line]/tabs-list:data-[orientation=vertical]:w-1.5 group-data-[variant=line]/tabs-list:data-[orientation=vertical]:translate-y-(--active-tab-top)"
         )}
