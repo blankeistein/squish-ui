@@ -11,7 +11,7 @@ everything. Built on Base UI and Tailwind CSS v4.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/components-dark.png">
-  <img src="docs/components-light.png" alt="Buttons, radio cards, a card with a progress bar, slider and switches, an input, a select, tabs, checkboxes, badges and avatars in the Squish UI style">
+  <img src="docs/components-light.png" alt="Buttons, radio cards, a card with a progress bar, slider and switches, inputs, a select, tabs, checkboxes, alerts, a text area, toggles, radio buttons, a loading placeholder, badges and avatars in the Squish UI style">
 </picture>
 
 ## Install
