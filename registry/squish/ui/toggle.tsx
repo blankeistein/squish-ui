@@ -9,8 +9,7 @@ import { startPress } from "@/registry/squish/ui/pressable"
 const toggleVariants = cva(
   [
     "squish inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-(--radius) font-bold whitespace-nowrap outline-none select-none",
-    // Switched on, it stays pushed halfway in.
-    "data-pressed:squish-latched",
+    // Switched on, only the colour changes: a lower key looks smaller in a row.
     "focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[calc(var(--depth)+2px)] focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
     "[&_.lucide]:stroke-[2.75] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   ],

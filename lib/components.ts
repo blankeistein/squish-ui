@@ -25,7 +25,7 @@ export const COMPONENTS = [
   { name: "tabs", title: "Tabs", group: "Display", summary: "One keycap slides under the active label." },
   { name: "textarea", title: "Textarea", group: "Forms", summary: "A sunken field that grows as you type." },
   { name: "toast", title: "Toast", group: "Feedback", summary: "Stacking messages with status, action and swipe." },
-  { name: "toggle", title: "Toggle", group: "Actions", summary: "A key that stays down until you press it again." },
+  { name: "toggle", title: "Toggle", group: "Actions", summary: "A key that switches one thing on or off." },
   { name: "toggle-group", title: "Toggle Group", group: "Actions", summary: "A row of keys for one or several choices." },
   { name: "tooltip", title: "Tooltip", group: "Overlays", summary: "A flat label that pops up next to a control." },
 ] as const

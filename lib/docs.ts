@@ -345,7 +345,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ],
   },
   toggle: {
-    text: "A key that stays down until you press it again. For turning one thing on or off inside a toolbar.",
+    text: "A key that keeps its colour until you press it again. For turning one thing on or off inside a toolbar.",
     base: "toggle",
     examples: [
       { file: "toggle-demo", title: "Preview" },
@@ -368,8 +368,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { file: "toggle-group-joined", title: "Joined", text: "Set spacing to 0 and the keys share one shape." },
     ],
     props: [
-      { on: "ToggleGroup", name: "multiple", type: "boolean", initial: "false", text: "Lets more than one key stay down." },
-      { on: "ToggleGroup", name: "value", type: "string[]", text: "The keys that are down. Always an array, even for one choice." },
+      { on: "ToggleGroup", name: "multiple", type: "boolean", initial: "false", text: "Lets more than one key be on." },
+      { on: "ToggleGroup", name: "value", type: "string[]", text: "The keys that are on. Always an array, even for one choice." },
       { on: "ToggleGroup", name: "spacing", type: "number", initial: "2", text: "The gap, in the spacing units of Tailwind." },
       { on: "ToggleGroup", name: "variant, size", type: "Toggle variants and sizes", text: "Applies to every key in the group." },
     ],

@@ -668,7 +668,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "A key that stays down until you press it again.",
+      "description": "A key that switches one thing on or off.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
