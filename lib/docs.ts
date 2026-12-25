@@ -232,6 +232,19 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["The searching is done by cmdk, which installs along with it. To pick a value in a form, use Combobox."],
   },
+  "context-menu": {
+    text: "Actions for one thing, right where you click it. Opens with a right-click, or by pressing and holding on a phone.",
+    base: "context-menu",
+    examples: [
+      { file: "context-menu-demo", title: "Preview" },
+      { file: "context-menu-options", title: "Options and submenus", text: "It has the same parts as Dropdown Menu." },
+    ],
+    props: [
+      variant("ContextMenuItem", '"default" | "destructive"', '"default"', "Red, for actions that remove something."),
+      { on: "ContextMenuItem", name: "inset", type: "boolean", initial: "false", text: "Lines up with items that have an icon." },
+    ],
+    notes: ["Many people never right-click, so offer the same actions somewhere they can see them too."],
+  },
   "date-picker": {
     text: "A field that opens a calendar. On a computer it opens next to the field, and on a phone it slides up as a bottom sheet with bigger days.",
     examples: [
@@ -324,6 +337,21 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["Connect the parts yourself: htmlFor on the label, id on the control, and aria-describedby for help and errors."],
   },
+  "hover-card": {
+    text: "Shows a bit of what is behind a link, so people can decide whether to follow it. Opens when the mouse rests on the link.",
+    base: "preview-card",
+    examples: [
+      { file: "hover-card-demo", title: "Preview" },
+      { file: "hover-card-link", title: "With a picture" },
+    ],
+    props: [
+      { on: "HoverCardTrigger", name: "delay", type: "number", initial: "400", text: "How long the mouse has to rest on it, in milliseconds." },
+      { on: "HoverCardTrigger", name: "closeDelay", type: "number", initial: "300", text: "How long it stays after the mouse has left." },
+      { on: "HoverCardContent", name: "side", type: '"top" | "right" | "bottom" | "left"', initial: '"bottom"', text: "Where it opens. It flips when there is no room." },
+      { on: "HoverCardContent", name: "align", type: '"start" | "center" | "end"', initial: '"center"', text: "Which edge of the link it lines up with." },
+    ],
+    notes: ["It does not open on a phone, where a tap follows the link. Only show what is on the linked page too. For anything else, use Popover."],
+  },
   input: {
     text: "Sunk into the page instead of raised above it, so nobody mistakes it for a button.",
     base: "input",
@@ -382,6 +410,21 @@ export const DOCS: Record<ComponentName, Doc> = {
       { file: "label-demo", title: "Preview" },
       { file: "label-wrap", title: "Around a control", text: "Wrapped like this, you do not need htmlFor and id." },
     ],
+  },
+  "navigation-menu": {
+    text: "The menu at the top of a website. All items share one card, which slides and stretches from one to the next as you move along.",
+    base: "navigation-menu",
+    examples: [
+      { file: "navigation-menu-demo", title: "Preview" },
+      { file: "navigation-menu-links", title: "Only links", text: "Give a link navigationMenuTriggerStyle() to make it look like the other items in the bar." },
+    ],
+    props: [
+      { on: "NavigationMenu", name: "align", type: '"start" | "center" | "end"', initial: '"start"', text: "Which edge of the item the card lines up with." },
+      { on: "NavigationMenu", name: "delay", type: "number", initial: "50", text: "How long the mouse has to rest on an item, in milliseconds." },
+      { on: "NavigationMenuLink", name: "active", type: "boolean", initial: "false", text: "Marks the page people are on." },
+      { on: "NavigationMenuLink", name: "render", type: "ReactElement", text: "Use it for the links of your framework, such as render={<Link href=\"/\" />}." },
+    ],
+    notes: ["For the menu of an app, use Sidebar. It also becomes a drawer on phones."],
   },
   pagination: {
     text: "A row of keys, one per page. The current page takes your theme colour. On phones the keys get smaller and Previous and Next lose their text.",

@@ -474,6 +474,26 @@
       ]
     },
     {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu right where you right-click.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date Picker",
@@ -599,6 +619,25 @@
       ]
     },
     {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A look at what is behind a link.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -689,6 +728,28 @@
       "files": [
         {
           "path": "registry/squish/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "Menus for the top of a website, sharing one card.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/pressable"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/navigation-menu.tsx",
           "type": "registry:ui"
         }
       ]

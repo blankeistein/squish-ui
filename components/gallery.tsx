@@ -2,10 +2,12 @@ import Link from "next/link"
 import {
   CalendarIcon,
   CheckIcon,
+  ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   CopyIcon,
   HouseIcon,
+  MousePointer2Icon,
   PencilIcon,
   SettingsIcon,
   ShareIcon,
@@ -47,6 +49,19 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
       </CardContent>
     </Card>
   ),
+  "context-menu": (
+    <div className="relative h-54 w-84">
+      <div className="absolute inset-x-0 top-2 h-34 rounded-(--radius) border-2 border-dashed border-input" />
+      <MousePointer2Icon className="absolute top-10 left-20 size-7 fill-foreground" />
+      <Card className="absolute top-16 left-27 w-48 gap-0 rounded-[calc(var(--radius)*0.8+6px)] p-1.5 [&_svg]:size-5 [&_svg]:stroke-[2.75]">
+        <span className="flex h-11 items-center gap-2.5 rounded-[calc(var(--radius)*0.8)] bg-secondary px-3 text-secondary-foreground">
+          <PencilIcon /> Rename
+        </span>
+        <span className="flex h-11 items-center gap-2.5 px-3"><CopyIcon /> Duplicate</span>
+        <span className="flex h-11 items-center gap-2.5 px-3 text-destructive-text"><TrashIcon /> Delete</span>
+      </Card>
+    </div>
+  ),
   dialog: (
     <Card className="relative w-80">
       <XIcon className="absolute top-6 right-6 size-5 stroke-[2.75] text-muted-foreground" />
@@ -72,6 +87,36 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
         <span className="mx-auto h-1.5 w-12 rounded-full bg-border" />
         <span className="text-lg leading-tight font-extrabold">Water goal</span>
         <Button size="sm" className="mb-1">Save</Button>
+      </Card>
+    </div>
+  ),
+  "hover-card": (
+    <div className="grid justify-items-center gap-2.5">
+      <span className="font-bold text-primary-text underline decoration-2 underline-offset-4">Cleo Marsh</span>
+      <Card className="w-64 flex-row items-center gap-3 rounded-[calc(var(--radius)*1.2)] p-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/faces/cat.svg" alt="" loading="lazy" className="size-12 rounded-full" />
+        <span className="leading-tight font-extrabold">
+          Cleo Marsh
+          <span className="block text-sm font-medium text-muted-foreground">212 photos</span>
+        </span>
+      </Card>
+    </div>
+  ),
+  "navigation-menu": (
+    <div className="grid w-80 gap-2.5 font-bold">
+      <div className="flex gap-1 [&>span]:flex [&>span]:h-11 [&>span]:items-center [&>span]:gap-1.5 [&>span]:rounded-(--radius) [&>span]:px-4">
+        <span className="bg-secondary text-secondary-foreground">
+          Trips <ChevronDownIcon className="size-5 rotate-180 stroke-[2.75]" />
+        </span>
+        <span>Help <ChevronDownIcon className="size-5 stroke-[2.75] text-muted-foreground" /></span>
+        <span>Prices</span>
+      </div>
+      <Card className="grid grid-cols-2 gap-0 rounded-[calc(var(--radius)*1.2)] p-2 [&>span]:rounded-[calc(var(--radius)*0.8)] [&>span]:px-3 [&>span]:py-2.5">
+        <span className="bg-accent">Mountains</span>
+        <span>Cycling</span>
+        <span>Camping</span>
+        <span>City walks</span>
       </Card>
     </div>
   ),
