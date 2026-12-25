@@ -133,6 +133,26 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "Checkbox", name: "indeterminate", type: "boolean", initial: "false", text: "Shows the mixed state." },
     ],
   },
+  combobox: {
+    text: "A list you can search by typing. Use it instead of Select when there are more options than fit on the screen.",
+    base: "combobox",
+    examples: [
+      { file: "combobox-demo", title: "Preview" },
+      { file: "combobox-multiple", title: "Several choices", text: "Each choice becomes a chip. Backspace removes the last one." },
+      { file: "combobox-button", title: "Search inside the list", text: "Render the trigger as a Button and move the input into the content. It then looks like a Select." },
+      { file: "combobox-groups", title: "Groups, with a clear button" },
+      { file: "combobox-states", title: "Invalid and disabled" },
+    ],
+    props: [
+      { on: "Combobox", name: "items", type: "string[] | { value, label }[] | { items }[]", text: "What to search through. Give groups an items list of their own." },
+      { on: "Combobox", name: "multiple", type: "boolean", initial: "false", text: "Lets people choose several. Use it with ComboboxChips." },
+      { on: "Combobox", name: "autoHighlight", type: "boolean", initial: "false", text: "Highlights the first match while typing, so Enter picks it." },
+      { on: "ComboboxInput", name: "showTrigger", type: "boolean", initial: "true", text: "Shows the arrow that opens the list." },
+      { on: "ComboboxInput", name: "showClear", type: "boolean", initial: "false", text: "Shows a cross once something is chosen." },
+      { on: "ComboboxChip", name: "showRemove", type: "boolean", initial: "true", text: "Shows a cross on the chip." },
+    ],
+    notes: ["ComboboxLabel has to sit inside a ComboboxGroup."],
+  },
   dialog: {
     text: "Bounces in over the page and leaves quickly. Escape or a click outside closes it.",
     base: "dialog",
@@ -203,6 +223,20 @@ export const DOCS: Record<ComponentName, Doc> = {
       { file: "label-wrap", title: "Around a control", text: "Wrapped like this, you do not need htmlFor and id." },
     ],
   },
+  popover: {
+    text: "A small card next to the key that opened it, for a few settings or a short explanation. The key stays pushed in while it is open.",
+    base: "popover",
+    examples: [
+      { file: "popover-demo", title: "Preview" },
+      { file: "popover-close", title: "With a close button" },
+      { file: "popover-sides", title: "Sides" },
+    ],
+    props: [
+      { on: "PopoverContent", name: "side", type: '"top" | "right" | "bottom" | "left"', initial: '"bottom"', text: "Where it opens. It moves when there is no room." },
+      { on: "PopoverContent", name: "align", type: '"start" | "center" | "end"', initial: '"center"', text: "Which edge of the button it lines up with." },
+    ],
+    notes: ["To name an icon, use Tooltip. For a list of actions, use Dropdown Menu."],
+  },
   progress: {
     text: "A chunky bar whose fill overshoots a little before it settles.",
     base: "progress",
@@ -248,6 +282,20 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "SelectTrigger", name: "size", type: '"default" | "sm"', initial: '"default"', text: "How tall the button is." },
       { on: "SelectContent", name: "alignItemWithTrigger", type: "boolean", initial: "false", text: "Opens with the chosen option on top of the button, as macOS does." },
     ],
+  },
+  sheet: {
+    text: "A card that slides in from a side of the screen, for longer forms, filters or a basket. It floats a little off the sides, so you keep seeing its edge.",
+    base: "dialog",
+    examples: [
+      { file: "sheet-demo", title: "Preview" },
+      { file: "sheet-sides", title: "Sides" },
+      { file: "sheet-scroll", title: "Long content", text: "Let only the middle scroll, so the title and button stay in view." },
+    ],
+    props: [
+      { on: "SheetContent", name: "side", type: '"top" | "right" | "bottom" | "left"', initial: '"right"', text: "Where it slides in from." },
+      { on: "SheetContent", name: "showCloseButton", type: "boolean", initial: "true", text: "Shows the cross in the corner." },
+    ],
+    notes: ["For a short question or form, use Dialog."],
   },
   skeleton: {
     text: "Grey shapes in the layout of what is loading, so the page does not jump when it arrives.",

@@ -47,6 +47,25 @@ const STILLS: Partial<Record<ComponentName, React.ReactNode>> = {
       <span className="flex h-11 items-center gap-2.5 px-3 text-destructive-text"><TrashIcon /> Delete</span>
     </Card>
   ),
+  popover: (
+    <div className="flex flex-col items-center gap-3">
+      <Card className="w-64 gap-0.5 rounded-[calc(var(--radius)*1.2)] p-4.5">
+        <span className="text-lg leading-snug font-extrabold">Days in a row</span>
+        <span className="text-sm text-muted-foreground">Miss one and it starts again.</span>
+      </Card>
+      <Button size="sm">What is a streak?</Button>
+    </div>
+  ),
+  sheet: (
+    <div className="flex h-54 w-84 justify-end rounded-(--radius) bg-muted p-2.5 pb-4">
+      <Card className="w-44 gap-4 p-4">
+        <span className="text-lg leading-tight font-extrabold">Your basket</span>
+        <span className="h-3 w-24 rounded-full bg-secondary" />
+        <span className="h-3 w-16 rounded-full bg-secondary" />
+        <Button size="sm" className="mt-auto mb-1">Pay</Button>
+      </Card>
+    </div>
+  ),
   toast: (
     <Card className="w-80 flex-row items-center gap-3 rounded-[calc(var(--radius)*1.2)] p-4 font-bold">
       <span className="grid size-9 place-items-center rounded-full bg-success text-success-foreground">
