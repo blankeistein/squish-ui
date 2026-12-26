@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { cn } from "cn"
 
 import { generatePalette, normalizeHex, type Label } from "@/lib/palette"
 import { Button, buttonVariants } from "@/registry/squish/ui/button"
@@ -78,40 +79,103 @@ function Field({
   )
 }
 
-export function ThemePanel() {
-  const { seed, label, shape, css, change } = useColours()
-  const [dark, setDark] = useDark()
-  /** What is being typed. Null shows the current seed. */
+/** A colour to pick or to type. */
+function ColourField({
+  id,
+  label,
+  value,
+  fill,
+  onChange,
+  children,
+}: {
+  id: string
+  label: string
+  value: string
+  /** The colour of the key, and of its edge. */
+  fill: string
+  onChange: (hex: string) => void
+  /** Below the text of the label, at the end. */
+  children?: React.ReactNode
+}) {
+  /** What is being typed. Null shows the current colour. */
   const [draft, setDraft] = React.useState<string | null>(null)
 
   return (
-    <div className="squish-edge grid items-end gap-x-8 gap-y-5 rounded-[calc(var(--radius)*1.35)] border-2 border-border bg-card p-5 [--edge:var(--card-edge)] sm:grid-cols-2 sm:p-6 lg:grid-cols-[1.2fr_1fr_1fr_auto_auto]">
-      <div className="flex items-end gap-3">
-        <label className="squish relative block size-12 shrink-0 cursor-pointer rounded-(--radius) bg-primary [--edge:var(--primary-edge)] focus-within:outline-3 focus-within:outline-offset-8 focus-within:outline-ring">
-          <span className="sr-only">Pick a seed colour</span>
-          <input
-            type="color"
-            value={seed}
-            onChange={(e) => change({ seed: e.target.value })}
-            className="absolute inset-0 size-full cursor-pointer opacity-0"
-          />
-        </label>
-        <Field label="Seed colour">
-          <Input
-            id="seed-hex"
-            value={draft ?? seed}
-            spellCheck={false}
-            aria-invalid={draft !== null && normalizeHex(draft) === null}
-            onChange={(e) => {
-              setDraft(e.target.value)
-              const hex = normalizeHex(e.target.value)
-              if (hex) change({ seed: hex })
-            }}
-            onBlur={() => setDraft(null)}
-            className="font-bold uppercase"
-          />
-        </Field>
+    <div className="flex items-end gap-3">
+      <label
+        className="squish relative block size-12 shrink-0 cursor-pointer rounded-(--radius) focus-within:outline-3 focus-within:outline-offset-8 focus-within:outline-ring"
+        style={{ background: `var(--${fill})`, "--edge": `var(--${fill}-edge)` } as React.CSSProperties}
+      >
+        <span className="sr-only">Pick a {label.toLowerCase()}</span>
+        <input
+          type="color"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="absolute inset-0 size-full cursor-pointer opacity-0"
+        />
+      </label>
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <div className="flex justify-between gap-2 text-sm font-bold">
+          <label htmlFor={id}>{label}</label>
+          {children}
+        </div>
+        <Input
+          id={id}
+          value={draft ?? value}
+          spellCheck={false}
+          aria-invalid={draft !== null && normalizeHex(draft) === null}
+          onChange={(e) => {
+            setDraft(e.target.value)
+            const hex = normalizeHex(e.target.value)
+            if (hex) onChange(hex)
+          }}
+          onBlur={() => setDraft(null)}
+          className="font-bold uppercase"
+        />
       </div>
+    </div>
+  )
+}
+
+/** `narrow` keeps two columns, next to a menu. */
+export function ThemePanel({ narrow = false }: { narrow?: boolean }) {
+  const { seed, secondary, label, shape, css, change } = useColours()
+  const [dark, setDark] = useDark()
+
+  return (
+    <div
+      className={cn(
+        "squish-edge grid items-end gap-x-8 gap-y-6 rounded-[calc(var(--radius)*1.35)] border-2 border-border bg-card p-5 [--edge:var(--card-edge)] sm:grid-cols-2 sm:p-6",
+        !narrow && "lg:grid-cols-[1fr_1fr_auto]"
+      )}
+    >
+      <ColourField
+        id="seed-hex"
+        label="Main colour"
+        value={seed}
+        fill="primary"
+        onChange={(next) => change({ seed: next })}
+      />
+      <ColourField
+        id="secondary-hex"
+        label="Secondary colour"
+        value={secondary ?? generatePalette(seed, label).light.pop}
+        fill="pop"
+        onChange={(next) => change({ secondary: next })}
+      >
+        {secondary ? (
+          <button
+            type="button"
+            onClick={() => change({ secondary: null })}
+            className="cursor-pointer rounded-sm text-primary-text underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            Reset
+            <span className="sr-only"> the secondary colour</span>
+          </button>
+        ) : (
+          <span className="text-muted-foreground">Automatic</span>
+        )}
+      </ColourField>
       <Field label="Depth" value={`${shape.depth}px`}>
         <Slider
           aria-label="Depth"
@@ -130,7 +194,12 @@ export function ThemePanel() {
           onValueChange={(radius) => change({ shape: { ...shape, radius } })}
         />
       </Field>
-      <div className="flex flex-col gap-2 text-sm font-bold">
+      <div
+        className={cn(
+          "flex flex-col gap-2 text-sm font-bold",
+          !narrow && "lg:col-start-3 lg:row-start-1"
+        )}
+      >
         <label className="flex cursor-pointer items-center gap-3">
           <Switch size="sm" checked={dark} onCheckedChange={setDark} />
           Dark

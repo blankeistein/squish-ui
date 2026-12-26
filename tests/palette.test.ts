@@ -87,9 +87,46 @@ test("white labels keep the chosen colour exactly", () => {
     assert.equal(generatePalette(seed).light.primary, seed)
 })
 
+// Fewer seeds, as every one meets every other.
+const few = ["#000000", "#ffffff", "#777777", "#ffb01f", "#ffee00", "#e0245e", "#ff0000", "#2f6bff", "#00ff00", "#1fbf8f", "#8b4dff", "#003366"]
+const pairs = few.flatMap((seed) => few.map((second) => [seed, second] as const))
+
+test("a second colour is used for pop exactly, and only tints the rest", () => {
+  for (const [seed, second] of [["#ffb01f", "#e0245e"], ["#2f6bff", "#ffb01f"], ["#8b4dff", "#1fbf8f"]]) {
+    const auto = generatePalette(seed)
+    const { light } = generatePalette(seed, "white", second)
+    assert.equal(light.pop, second)
+    assert.equal(light.primary, seed)
+    assert.notEqual(light.secondary, auto.light.secondary)
+    assert.equal(light.destructive, auto.light.destructive)
+  }
+  assert.deepEqual(generatePalette("#ffb01f", "white", null), generatePalette("#ffb01f"))
+  assert.throws(() => generatePalette("#ffb01f", "white", "tomato"))
+})
+
+test("every pair of colours stays readable", () => {
+  for (const [seed, second] of pairs)
+    for (const label of ["white", "auto"] as const) {
+      const palette = generatePalette(seed, label, second)
+      for (const mode of ["light", "dark"] as const) {
+        const tokens = palette[mode]
+        const reach = (list: [string, string][], ratio: number) => {
+          for (const [a, b] of list) {
+            const got = contrast(tokens[a], tokens[b])
+            assert.ok(got >= ratio, `${seed} ${second} ${mode}: ${a} on ${b} is ${got.toFixed(2)}`)
+          }
+        }
+        reach(TEXT, 4.5)
+        reach(UI, 3)
+        if (label === "auto") reach(LABELS, 4.5)
+        if (mode === "dark") reach([["pop", "background"], ["pop", "card"]], 2.95)
+      }
+    }
+})
+
 test("neighbouring chart colours are easy to tell apart for any seed", () => {
-  for (const seed of seeds) {
-    const palette = generatePalette(seed)
+  for (const [seed, second] of [...seeds.map((seed) => [seed, undefined] as const), ...pairs]) {
+    const palette = generatePalette(seed, "white", second)
     for (const mode of ["light", "dark"] as const) {
       const colours = [1, 2, 3, 4, 5].map((n) => palette[mode][`chart-${n}`])
       colours.slice(1).forEach((colour, i) => {

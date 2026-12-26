@@ -16,11 +16,17 @@ export const PRESETS = [
   { letter: "h", name: "Tangerine", seed: "#ff6b2c" },
 ]
 
-const COLOURS = { seed: DEFAULT_SEED, label: "white" as Label, shape: DEFAULT_SHAPE }
+const COLOURS = {
+  seed: DEFAULT_SEED,
+  /** Null for one that contrasts with the seed. */
+  secondary: null as string | null,
+  label: "white" as Label,
+  shape: DEFAULT_SHAPE,
+}
 type Colours = typeof COLOURS
 
-const themeCss = ({ seed, label, shape }: Colours) =>
-  toCss(generatePalette(seed, label), shape)
+const themeCss = ({ seed, secondary, label, shape }: Colours) =>
+  toCss(generatePalette(seed, label, secondary), shape)
 
 /** Doubled selectors win from the stylesheet, whichever of the two loads last. */
 const siteCss = (colours: Colours) =>

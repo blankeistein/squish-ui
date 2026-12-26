@@ -171,7 +171,7 @@ export const SEARCH_KINDS = ["Pages", "Examples", "Components"] as const
 
 export const SEARCH: SearchEntry[] = [
   { kind: "Pages", title: "Installation", href: "/docs", summary: "Add Squish UI to your project.", also: ["install setup start get started introduction docs cli shadcn update", "pasang instalasi mulai cara memasang dokumentasi perbarui"] },
-  { kind: "Pages", title: "Theming", href: "/docs/theming", summary: "Your own colours, depth and roundness.", also: ["colours colors palette dark mode css variables tokens radius", "tema warna mode gelap terang"] },
+  { kind: "Pages", title: "Theming", href: "/docs/theming", summary: "Your own colours, depth and roundness.", also: ["colours colors palette dark mode css variables tokens radius secondary seed", "tema warna kedua sekunder mode gelap terang"] },
   { kind: "Pages", title: "All components", href: "/docs/components", summary: "Everything on one page.", also: ["list overview", "semua komponen daftar"] },
   { kind: "Pages", title: "Playground", href: "/", summary: "Make a theme from one colour.", also: ["home palette generator seed colours colors", "beranda coba warna tema"] },
   { kind: "Pages", title: "All examples", href: "/examples", summary: "Whole pages to build on.", also: ["blocks templates", "contoh semua templat halaman"] },

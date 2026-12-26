@@ -14,6 +14,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/registry/squish/ui/dropdown-menu"
 
@@ -91,8 +92,23 @@ function PhoneMenu() {
   )
 }
 
+const AUTOMATIC = "automatic"
+
+function PresetItems() {
+  return PRESETS.map((preset) => (
+    <DropdownMenuRadioItem key={preset.seed} value={preset.seed}>
+      {preset.name}
+      <span
+        aria-hidden
+        className="ml-auto size-5 rounded-full"
+        style={{ background: preset.seed }}
+      />
+    </DropdownMenuRadioItem>
+  ))
+}
+
 export function ColourMenu() {
-  const { seed, change } = useColours()
+  const { seed, secondary, change } = useColours()
 
   return (
     <DropdownMenu>
@@ -103,17 +119,17 @@ export function ColourMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup value={seed} onValueChange={(next) => change({ seed: next })}>
-          <DropdownMenuLabel>Theme colour</DropdownMenuLabel>
-          {PRESETS.map((preset) => (
-            <DropdownMenuRadioItem key={preset.seed} value={preset.seed}>
-              {preset.name}
-              <span
-                aria-hidden
-                className="ml-auto size-5 rounded-full"
-                style={{ background: preset.seed }}
-              />
-            </DropdownMenuRadioItem>
-          ))}
+          <DropdownMenuLabel>Main colour</DropdownMenuLabel>
+          <PresetItems />
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuRadioGroup
+          value={secondary ?? AUTOMATIC}
+          onValueChange={(next) => change({ secondary: next === AUTOMATIC ? null : next })}
+        >
+          <DropdownMenuLabel>Secondary colour</DropdownMenuLabel>
+          <DropdownMenuRadioItem value={AUTOMATIC}>Automatic</DropdownMenuRadioItem>
+          <PresetItems />
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

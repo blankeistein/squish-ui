@@ -85,22 +85,23 @@ Each command adds one with every component it needs:
 
 ## Make it yours
 
-Open the [playground](https://squish-ui-eight.vercel.app/), pick a seed colour,
-depth and roundness, then choose **Copy theme** and replace the `:root` and
+Open the [playground](https://squish-ui-eight.vercel.app/), pick a main
+colour, a secondary colour if you like, depth and roundness, then choose **Copy theme** and replace the `:root` and
 `.dark` tokens in your CSS.
 
 Button labels are white by default, which looks playful but falls below the WCAG
 AA contrast of 4.5:1 on bright fills such as yellow. Turn off **White labels** to
 use dark text where it is needed for AA. All other text meets 4.5:1 for any seed.
-With white labels your seed colour is used exactly as picked, except very dark
-seeds, which are lightened so the edge stays visible. Dark mode may lighten a
-seed so it stands out from the page.
+With white labels your colours are used exactly as picked, except very dark ones,
+which are lightened so the edge stays visible. Dark mode may lighten a colour so
+it stands out from the page.
 
 | Token | Meaning |
 | --- | --- |
 | `--depth` | How far a control drops |
 | `--*-edge` | The darker side below each fill |
-| `--pop` | The contrasting second colour |
+| `--pop` | The secondary colour. It contrasts with the main colour until you pick one |
+| `--secondary` | A pale version of the same |
 
 To give your own element the same press, add `squish` and an edge colour:
 

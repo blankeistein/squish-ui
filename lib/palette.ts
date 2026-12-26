@@ -1,6 +1,6 @@
 /**
- * Squish UI palette engine: one seed colour in, a full light and dark token set
- * out. No dependencies, so it runs in the browser, in Node and in build scripts.
+ * Squish UI palette engine: one seed colour in, and a second one if you like, a
+ * full light and dark token set out. No dependencies, so it runs in the browser, in Node and in build scripts.
  *
  * Guarantees, covered by tests/palette.test.ts:
  * - body, muted and link text has at least 4.5:1 contrast
@@ -225,18 +225,29 @@ function series(first: string, popHue: number, options: Candidate[]): Tokens {
   return Object.fromEntries(picked.map(({ hex }, i) => [`chart-${i + 1}`, hex]))
 }
 
-export function generatePalette(
-  seedInput: string,
-  label: Label = "white"
-): Palette {
-  const hex = normalizeHex(seedInput)
-  if (!hex) throw new Error(`Invalid seed colour: ${seedInput}`)
+const isGrey = (color: Oklch) => color.c < 0.03
 
+function readSeed(input: string) {
+  const hex = normalizeHex(input)
+  if (!hex) throw new Error(`Invalid seed colour: ${input}`)
   const raw = hexToOklch(hex)
   // Very dark seeds are lightened, or there is no room for a darker edge.
-  const seed = { ...raw, l: Math.max(raw.l, 0.45) }
-  const grey = raw.c < 0.03
-  const popHue = (seed.h + 170) % 360
+  return { ...raw, l: Math.max(raw.l, 0.45) }
+}
+
+/**
+ * Without `secondaryInput` the second colour contrasts with the seed. With one it
+ * is used for `pop`, and tints `secondary`.
+ */
+export function generatePalette(
+  seedInput: string,
+  label: Label = "white",
+  secondaryInput?: string | null
+): Palette {
+  const seed = readSeed(seedInput)
+  const second = secondaryInput ? readSeed(secondaryInput) : null
+  const grey = isGrey(seed)
+  const popHue = second && !isGrey(second) ? second.h : (seed.h + 170) % 360
   // Neutrals take the cooler of the two hues: warm ones turn muddy when dark.
   const toCool = (h: number) => Math.abs(((h - 255 + 540) % 360) - 180)
   const neutralHue = toCool(seed.h) < toCool(popHue) ? seed.h : popHue
@@ -245,7 +256,10 @@ export function generatePalette(
     c: grey ? 0 : c,
     h: neutralHue,
   })
-  const pop: Oklch = { l: 0.68, c: 0.16, h: popHue }
+  const paleSecond = (l: number, c: number): Oklch | null =>
+    second && { l, c: isGrey(second) ? 0 : c, h: second.h }
+  // Dark yellow is brown, so those keep the tint of the page in dark mode.
+  const muddy = second !== null && !isGrey(second) && second.h >= 48 && second.h <= 135
   const danger: Oklch = { l: 0.57, c: 0.21, h: 25 }
   const success: Oklch = { l: 0.64, c: 0.17, h: 150 }
   const warning: Oklch = { l: 0.7, c: 0.17, h: 55 }
@@ -269,10 +283,11 @@ export function generatePalette(
     const muted = toHex(n.muted)
     const secondary = toHex(n.secondary)
     const foreground = toHex(n.foreground)
-    const primary =
-      n.away > 0
-        ? hexToOklch(ensure(seed, [background, card], 3, n.away))
-        : seed
+    // A chosen colour stays as it is, unless it would vanish against a dark page.
+    const visible = (color: Oklch) =>
+      n.away > 0 ? hexToOklch(ensure(color, [background, card], 3, n.away)) : color
+    const primary = visible(seed)
+    const pop = second ? visible(second) : { l: 0.68, c: 0.16, h: popHue }
 
     return {
       background,
@@ -321,8 +336,8 @@ export function generatePalette(
       foreground: tint(0.27, 0.055),
       muted: tint(0.93, 0.03),
       mutedForeground: tint(0.5, 0.05),
-      secondary: tint(0.9, 0.045),
-      secondaryEdge: tint(0.77, 0.07),
+      secondary: paleSecond(0.91, 0.07) ?? tint(0.9, 0.045),
+      secondaryEdge: paleSecond(0.78, 0.11) ?? tint(0.77, 0.07),
       border: tint(0.85, 0.045),
       input: tint(0.67, 0.15),
       off: tint(0.68, 0.06),
@@ -334,8 +349,8 @@ export function generatePalette(
       foreground: tint(0.96, 0.014),
       muted: tint(0.31, 0.045),
       mutedForeground: tint(0.75, 0.04),
-      secondary: tint(0.4, 0.06),
-      secondaryEdge: tint(0.3, 0.055),
+      secondary: (!muddy && paleSecond(0.4, 0.07)) || tint(0.4, 0.06),
+      secondaryEdge: (!muddy && paleSecond(0.3, 0.06)) || tint(0.3, 0.055),
       border: tint(0.38, 0.055),
       input: tint(0.64, 0.13),
       off: tint(0.55, 0.06),
