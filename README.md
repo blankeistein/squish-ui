@@ -2,12 +2,15 @@
 
 # Squish UI
 
-74 open source [shadcn/ui](https://ui.shadcn.com) components with real depth: every
+83 open source [shadcn/ui](https://ui.shadcn.com) components with real depth: every
 control drops when pressed and springs back. One seed colour recolours
 everything. Built on Base UI and Tailwind CSS v4.
 
 **[Try it live](https://squish-ui-eight.vercel.app/)** or
 **[read the docs](https://squish-ui-eight.vercel.app/docs)**
+
+Making an app with Flutter? Use
+[squish_ui](https://pub.dev/packages/squish_ui), with the same look and colours.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/components-dark.png">
