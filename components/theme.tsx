@@ -25,8 +25,15 @@ const COLOURS = {
 }
 type Colours = typeof COLOURS
 
-const themeCss = ({ seed, secondary, label, shape }: Colours) =>
-  toCss(generatePalette(seed, label, secondary), shape)
+let latest = { key: "", css: "" }
+
+/** Remembers the latest, as several parts of a page ask for the same one. */
+function themeCss({ seed, secondary, label, shape }: Colours) {
+  const key = JSON.stringify([seed, secondary, label, shape])
+  if (key !== latest.key)
+    latest = { key, css: toCss(generatePalette(seed, label, secondary), shape) }
+  return latest.css
+}
 
 /** Doubled selectors win from the stylesheet, whichever of the two loads last. */
 const siteCss = (colours: Colours) =>

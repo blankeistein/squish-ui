@@ -18,6 +18,7 @@ export const COMPONENTS = [
   { name: "checkbox", title: "Checkbox", group: "Forms", summary: "A small key that stays pushed in when ticked." },
   { name: "code-block", title: "Code Block", group: "Display", summary: "Code in the colours of your theme, with a copy button." },
   { name: "collapsible", title: "Collapsible", group: "Display", summary: "A key that folds one part open and shut." },
+  { name: "color-picker", title: "Color Picker", group: "Forms", summary: "Any colour, by dragging, typing or picking a ready-made one." },
   { name: "combobox", title: "Combobox", group: "Forms", summary: "A list you can search by typing." },
   { name: "command", title: "Command", group: "Actions", summary: "Search for something to do, and do it." },
   { name: "confetti", title: "Confetti", group: "Feedback", summary: "Paper in the colours of your theme, for a big moment." },

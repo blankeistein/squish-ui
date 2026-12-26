@@ -629,6 +629,33 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Any colour, by dragging, typing or picking a ready-made one.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/drawer",
+        "blankeistein/squish-ui/input",
+        "blankeistein/squish-ui/popover",
+        "blankeistein/squish-ui/pressable",
+        "blankeistein/squish-ui/slider",
+        "blankeistein/squish-ui/use-phone"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",

@@ -41,3 +41,17 @@ test("a secondary colour can be picked, typed and made automatic again", async (
   await expect.poll(pop).toBe(automatic)
   await expect(page.getByRole("textbox", { name: "Main colour", exact: true })).toHaveValue("#ffb01f")
 })
+
+test("the picker of the playground recolours the page", async ({ page }) => {
+  await open(page, "/docs/theming")
+  const primary = () =>
+    page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--primary").trim())
+  await page.getByRole("button", { name: "Pick a main colour" }).click()
+  const dialog = page.getByRole("dialog", { name: "Main colour" })
+  await dialog.getByRole("button", { name: "Grape" }).click()
+  await expect.poll(primary).toBe("#8b4dff")
+  await dialog.getByRole("slider", { name: "Hue" }).press("Home")
+  await dialog.getByLabel("Hex code").fill("#123")
+  await expect.poll(primary).not.toBe("#8b4dff")
+  await expect(dialog.getByLabel("Hex code")).toHaveValue("#123")
+})

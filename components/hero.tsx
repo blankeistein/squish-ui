@@ -6,20 +6,29 @@ import { cn } from "cn"
 
 import { generatePalette, normalizeHex, type Label } from "@/lib/palette"
 import { Button, buttonVariants } from "@/registry/squish/ui/button"
+import { ColorPicker } from "@/registry/squish/ui/color-picker"
 import { Input } from "@/registry/squish/ui/input"
 import { Slider } from "@/registry/squish/ui/slider"
 import { Switch } from "@/registry/squish/ui/switch"
+import { useIsPhone } from "@/registry/squish/ui/use-phone"
 
 import { CopyButton } from "./copy-button"
 import { PRESETS, useColours, useDark } from "./theme"
 
+/** The palettes of the letters never change. */
+const keyStyles = new Map<string, React.CSSProperties>()
+
 function keyStyle(seed: string, label: Label) {
+  const known = keyStyles.get(seed + label)
+  if (known) return known
   const t = generatePalette(seed, label).light
-  return {
+  const style = {
     "--primary": t.primary,
     "--primary-foreground": t["primary-foreground"],
     "--primary-edge": t["primary-edge"],
   } as React.CSSProperties
+  keyStyles.set(seed + label, style)
+  return style
 }
 
 export function Hero() {
@@ -79,20 +88,19 @@ function Field({
   )
 }
 
+const COLOURS = PRESETS.map(({ name, seed }) => ({ label: name, value: seed }))
+
 /** A colour to pick or to type. */
 function ColourField({
   id,
   label,
   value,
-  fill,
   onChange,
   children,
 }: {
   id: string
   label: string
   value: string
-  /** The colour of the key, and of its edge. */
-  fill: string
   onChange: (hex: string) => void
   /** Below the text of the label, at the end. */
   children?: React.ReactNode
@@ -100,20 +108,34 @@ function ColourField({
   /** What is being typed. Null shows the current colour. */
   const [draft, setDraft] = React.useState<string | null>(null)
 
+  // On a phone the sheet covers the page, and recolouring all of it is slow. It
+  // follows as soon as the finger rests.
+  const isPhone = useIsPhone()
+  const [picked, setPicked] = React.useState<string | null>(null)
+  const timer = React.useRef<number>(undefined)
+  React.useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  function pick(next: string) {
+    window.clearTimeout(timer.current)
+    if (!isPhone) return onChange(next)
+    setPicked(next)
+    timer.current = window.setTimeout(() => {
+      onChange(next)
+      setPicked(null)
+    }, 180)
+  }
+
   return (
     <div className="flex items-end gap-3">
-      <label
-        className="squish relative block size-12 shrink-0 cursor-pointer rounded-(--radius) focus-within:outline-3 focus-within:outline-offset-8 focus-within:outline-ring"
-        style={{ background: `var(--${fill})`, "--edge": `var(--${fill}-edge)` } as React.CSSProperties}
-      >
-        <span className="sr-only">Pick a {label.toLowerCase()}</span>
-        <input
-          type="color"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="absolute inset-0 size-full cursor-pointer opacity-0"
-        />
-      </label>
+      <ColorPicker
+        variant="swatch"
+        aria-label={`Pick a ${label.toLowerCase()}`}
+        title={label}
+        value={picked ?? value}
+        onValueChange={pick}
+        presets={COLOURS}
+        className="mb-(--depth)"
+      />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex justify-between gap-2 text-sm font-bold">
           <label htmlFor={id}>{label}</label>
@@ -153,14 +175,12 @@ export function ThemePanel({ narrow = false }: { narrow?: boolean }) {
         id="seed-hex"
         label="Main colour"
         value={seed}
-        fill="primary"
         onChange={(next) => change({ seed: next })}
       />
       <ColourField
         id="secondary-hex"
         label="Secondary colour"
         value={secondary ?? generatePalette(seed, label).light.pop}
-        fill="pop"
         onChange={(next) => change({ secondary: next })}
       >
         {secondary ? (

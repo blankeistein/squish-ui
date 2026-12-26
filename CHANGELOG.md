@@ -15,6 +15,8 @@ Components are copied into your project, so updates do not arrive by themselves.
 - **A secondary colour of your own.** The playground and the colour menu let you
   pick it, for `--pop` and a pale `--secondary`. Without one it still contrasts
   with your main colour.
+- **New: Color Picker.** Drag, type a hex code or press a ready-made colour. A
+  popover on a computer and a bottom sheet on a phone. The playground uses it too.
 - New: `RadioCardIcon`, for an icon next to the title of a Radio Card.
 - The website has a search, with Ctrl+K or a slash. It knows English and
   Indonesian words.

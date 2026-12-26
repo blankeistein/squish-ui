@@ -119,3 +119,55 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await expect(page.locator("[data-slot=confetti]")).toHaveCount(0, { timeout: 9000 })
   })
 }
+
+test("a colour picker follows the finger, the keyboard and a hex code", async ({ page, isMobile }) => {
+  await open(page, "/docs/components/color-picker")
+  const field = page.locator("[data-preview=color-picker-demo]").getByLabel("Bedroom wall")
+  await expect(field).toHaveText("#1fbf8f")
+  await field.click()
+  const dialog = page.getByRole("dialog", { name: "Pick a colour" })
+  await expect(dialog).toBeVisible()
+  const hex = dialog.getByLabel("Hex code")
+
+  // The top right corner is the brightest colour there is, and the bottom is black.
+  const area = dialog.locator("[data-slot=color-area]")
+  const still = async () => {
+    const before = await area.boundingBox()
+    await page.waitForTimeout(80)
+    return JSON.stringify(before) === JSON.stringify(await area.boundingBox())
+  }
+  await expect.poll(still).toBe(true)
+  const box = (await area.boundingBox())!
+  const finger = await pointer(page)
+  await finger.down({ x: box.x + 60, y: box.y + 60 })
+  await finger.move({ x: box.x + box.width - 5, y: box.y + 40 })
+  await finger.move({ x: box.x + box.width + 30, y: box.y - 10 })
+  await expect(hex).toHaveValue("#00ffb3")
+  await finger.move({ x: box.x + box.width / 2, y: box.y + box.height + 20 })
+  await expect(hex).toHaveValue("#000000")
+  // Back up again, black has not forgotten the hue. The sheet did not move along.
+  await finger.move({ x: box.x + box.width + 30, y: box.y - 10 })
+  await expect(hex).toHaveValue("#00ffb3")
+  await finger.up()
+  expect((await area.boundingBox())!.y).toBe(box.y)
+
+  await dialog.getByRole("slider", { name: "Hue" }).press("Home")
+  await expect(hex).toHaveValue("#ff0000")
+  const saturation = dialog.getByRole("slider", { name: "Saturation" })
+  await saturation.press("Shift+ArrowLeft")
+  await saturation.press("Shift+ArrowDown")
+  await expect(hex).toHaveValue("#e61717")
+  await expect(dialog.getByRole("slider", { name: "Brightness" })).toHaveValue("90")
+
+  await hex.fill("not a colour")
+  await expect(hex).toHaveAttribute("aria-invalid", "true")
+  await hex.fill("#0f8")
+  await expect(field).toHaveText("#00ff88")
+  await dialog.getByRole("button", { name: "Grape" }).click()
+  await expect(dialog.getByRole("button", { name: "Grape" })).toHaveAttribute("aria-pressed", "true")
+
+  if (isMobile) await dialog.getByRole("button", { name: "Done" }).click()
+  else await page.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+  await expect(field).toHaveText("#8b4dff")
+})

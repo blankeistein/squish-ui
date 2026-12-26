@@ -305,6 +305,30 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "CollapsibleContent", name: "keepMounted", type: "boolean", initial: "false", text: "Keeps the content in the page while it is closed, so a form does not lose what was typed." },
     ],
   },
+  "color-picker": {
+    text: "Drag through the colours, type a hex code or press a ready-made one. It opens next to the key on a computer, and as a bottom sheet on a phone.",
+    examples: [
+      { file: "color-picker-demo", title: "Preview" },
+      { file: "color-picker-presets", title: "Your own colours", text: "Pass the ready-made colours yourself. A label is what a screen reader says." },
+      { file: "color-picker-swatch", title: "Only the colour", text: "A small key in the colour itself, for a toolbar or next to something else." },
+      { file: "color-picker-panel", title: "Always open", text: "ColorPickerPanel is the picker without a button around it." },
+    ],
+    props: [
+      { on: "ColorPicker", name: "value", type: "string", text: "Such as #ffb01f. Use defaultValue to let it keep track by itself." },
+      { on: "ColorPicker", name: "onValueChange", type: "(value: string) => void", text: "Called with each new colour as #rrggbb, also while dragging." },
+      { on: "ColorPicker", name: "presets", type: "(string | { value, label })[]", initial: "six colours", text: "Ready-made colours. Pass an empty array for none." },
+      { on: "ColorPicker", name: "variant", type: '"field" | "swatch"', initial: '"field"', text: "A wide field, or a square key that needs an aria-label." },
+      { on: "ColorPicker", name: "placeholder", type: "string", initial: '"Pick a colour"', text: "Shown until there is a colour." },
+      { on: "ColorPicker", name: "title", type: "string", text: "The heading of the sheet. Uses the placeholder if you leave it out." },
+      { on: "ColorPicker", name: "doneLabel", type: "string", initial: '"Done"', text: "The button that closes the sheet." },
+      { on: "ColorPicker", name: "labels", type: "object", text: "What a screen reader calls the parts, to translate them: saturation, brightness, hue, hex, presets and eyedropper." },
+      { on: "ColorPicker", name: "name", type: "string", text: "Sends the colour along with a form." },
+    ],
+    notes: [
+      "A button to pick a colour from the screen appears in browsers that can do that, such as Chrome and Edge on a computer.",
+      "In the big square, the arrow keys go in all four directions. Hold Shift to go faster.",
+    ],
+  },
   combobox: {
     text: "A list you can search by typing. Use it instead of Select when there are more options than fit on the screen.",
     base: "combobox",
