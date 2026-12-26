@@ -46,7 +46,7 @@ const DEFAULT_LABELS = {
 /** Accepts `#rgb` and `#rrggbb`, with or without the hash. */
 function readHex(text: string) {
   const raw = text.trim().replace(/^#/, "").toLowerCase()
-  if (/^[0-9a-f]{3}$/.test(raw)) return "#" + [...raw].map((c) => c + c).join("")
+  if (/^[0-9a-f]{3}$/.test(raw)) return "#" + raw.replace(/./g, "$&$&")
   return /^[0-9a-f]{6}$/.test(raw) ? "#" + raw : null
 }
 
