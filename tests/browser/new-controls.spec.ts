@@ -171,3 +171,22 @@ test("a colour picker follows the finger, the keyboard and a hex code", async ({
   await expect(dialog).toBeHidden()
   await expect(field).toHaveText("#8b4dff")
 })
+
+test("a hex code keeps its hash in front when the page reads from the right", async ({ page }) => {
+  await open(page, "/docs/components/color-picker")
+  await page.evaluate(() => (document.documentElement.dir = "rtl"))
+  const field = page.locator("[data-preview=color-picker-demo]").getByLabel("Bedroom wall")
+  const hashFirst = () => field.locator("bdi").evaluate((element) => {
+    const text = element.firstChild!
+    const left = (at: number) => {
+      const range = document.createRange()
+      range.setStart(text, at)
+      range.setEnd(text, at + 1)
+      return range.getBoundingClientRect().left
+    }
+    text.nodeValue = "#ffb01f"
+    return left(0) < left(1)
+  })
+  // On a phone the field is replaced once the page knows that it is one.
+  await expect.poll(hashFirst).toBe(true)
+})

@@ -300,6 +300,8 @@ function ColorPickerPanel({
       <div className="flex items-start gap-2.5">
         <Input
           aria-label={labels.hex}
+          // A code reads the same way everywhere.
+          dir="ltr"
           value={draft ?? hex}
           spellCheck={false}
           autoCapitalize="none"
@@ -450,7 +452,7 @@ function ColorPicker({
           id={textId}
           className={swatch ? "sr-only" : cn("min-w-0 flex-1 truncate", hex && "uppercase")}
         >
-          {hex ?? placeholder}
+          {hex ? <bdi dir="ltr">{hex}</bdi> : placeholder}
         </span>
       </>
     ),
