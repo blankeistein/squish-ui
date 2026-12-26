@@ -3,25 +3,38 @@
 Components are copied into your project, so updates do not arrive by themselves.
 [How to update](README.md#update).
 
-## Unreleased
+## 1.1.0 (2026-12-26)
 
+15 new components, which makes 83. Names and props from 1.0.0 stay the same.
+
+- **Learning and playing.** Lesson Path with levels along a winding path,
+  Leaderboard with a podium, Streak, Reward Chest and Confetti.
+- **Forms.** Color Picker, Time Picker, Number Field, Rating, File Upload and
+  Sortable List. The two pickers open as a bottom sheet on a phone.
+- **And more.** Progress Ring, Stepper, Audio Player, and a Tour that lights up
+  one thing at a time.
 - **Brighter outlines** for fields, selects, checkboxes, radio cards and sliders.
-  What you choose is outlined in your main colour. For this, `--input` is now a
-  bright colour, and the new `--off` is the old one, for a switch that is off.
-  Copy your theme again to get both.
-- **Six new components:** Number Field, Rating, File Upload, Streak, Reward Chest
-  and Confetti. The flame and the chest move with two new animations in the
-  theme, which the CLI adds for you.
+  What you choose is outlined in your main colour.
 - **A secondary colour of your own.** The playground and the colour menu let you
   pick it, for `--pop` and a pale `--secondary`. Without one it still contrasts
   with your main colour.
-- **New: Color Picker.** Drag, type a hex code or press a ready-made colour. A
-  popover on a computer and a bottom sheet on a phone. The playground uses it too.
-- **Eight more components:** Lesson Path, Progress Ring, Stepper, Time Picker,
-  Tour, Audio Player, Sortable List and Leaderboard.
 - New: `RadioCardIcon`, for an icon next to the title of a Radio Card.
+- Fixed: the chat example compiles with older TypeScript settings.
 - The website has a search, with Ctrl+K or a slash. It knows English and
   Indonesian words.
+- There is a [version for Flutter](https://pub.dev/packages/squish_ui).
+
+### Coming from 1.0.0
+
+New components work next to the ones you have. The CLI adds what they need to your
+theme and keeps your colours.
+
+For the brighter outlines, pick your colours in the
+[playground](https://squish-ui-eight.vercel.app/) and copy your theme again. In it
+`--input` is now bright, and the new `--off` is what it was before. So update these
+too, if you use them: Switch, Carousel, Input OTP, Scroll Area, Code Block and
+Message Scroller. Adding `theme` with the CLI also works, but sets every colour back
+to the yellow ones.
 
 ## 1.0.0 (2026-12-25)
 

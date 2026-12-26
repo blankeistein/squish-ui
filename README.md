@@ -50,6 +50,11 @@ page with examples and props:
   <img src="docs/more-light.png" alt="A calendar with a range of days, a list of people, a menu bar, a bar chart, chat bubbles, a code field, breadcrumbs, a questionnaire and a donut chart in the Squish UI style">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/play-dark.png">
+  <img src="docs/play-light.png" alt="A winding path of levels, a flame with a 12 day streak, an open chest with gems, a star rating, a leaderboard, a stepper and an audio player in the Squish UI style">
+</picture>
+
 ![A dialog with an open select over an app, and a success toast in the corner](docs/overlays.png)
 
 For toasts, wrap your app in `<Toaster>` once, then call
