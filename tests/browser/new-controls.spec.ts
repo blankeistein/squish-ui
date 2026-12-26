@@ -96,3 +96,26 @@ test("today joins the streak", async ({ page }) => {
   await expect(example.getByText("12", { exact: true })).toBeVisible()
   await expect(example.getByText("Friday, done")).toHaveCount(1)
 })
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`confetti shows up with motion set to ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    await open(page, "/docs/components/confetti")
+    await page.getByRole("button", { name: "I did it!" }).click()
+    const drawn = () =>
+      page.evaluate(() => {
+        const canvas = document.querySelector<HTMLCanvasElement>("[data-slot=confetti]")
+        if (!canvas) return 0
+        // Reads a copy, because a browser warns about reading the same canvas often.
+        const copy = document.createElement("canvas")
+        copy.width = canvas.width
+        copy.height = canvas.height
+        const context = copy.getContext("2d", { willReadFrequently: true })!
+        context.drawImage(canvas, 0, 0)
+        const { data } = context.getImageData(0, 0, copy.width, copy.height)
+        return data.filter((value, index) => index % 4 === 3 && value > 0).length
+      })
+    await expect.poll(drawn).toBeGreaterThan(1000)
+    await expect(page.locator("[data-slot=confetti]")).toHaveCount(0, { timeout: 9000 })
+  })
+}

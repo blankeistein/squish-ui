@@ -351,7 +351,7 @@ export const DOCS: Record<ComponentName, Doc> = {
       { on: "confetti", name: "from", type: "Element | { x, y }", text: "Where it comes from, on the screen." },
       { on: "confetti", name: "count", type: "number", initial: "80", text: "How many pieces. It goes in the second argument, as { count }." },
     ],
-    notes: ["People who asked their device for less motion get no confetti, so also say the good news in words."],
+    notes: ["On a device that is set to less motion, or that saves its battery, the confetti fades in and out instead of flying. Screen readers do not notice it, so also say the good news in words."],
   },
   "context-menu": {
     text: "Actions for one thing, right where you click it. Opens with a right-click, or by pressing and holding on a phone.",
