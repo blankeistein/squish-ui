@@ -123,50 +123,61 @@ function Calendar({
 
   const rtl = useDirection() === "rtl"
 
+  const root = cn(
+    // On phones the days follow the width of the screen.
+    "w-fit [--caption-size:2.5rem] [--cell-size:min(2.75rem,10.5vw)]",
+    className
+  )
+
   return (
-    <DayPicker
-      // Turns the arrow keys around too.
-      dir={rtl ? "rtl" : undefined}
-      showOutsideDays={showOutsideDays}
-      // Always six rows, so the height stays the same from month to month.
-      fixedWeeks={fixedWeeks}
-      className={cn(
-        // On phones the days follow the width of the screen.
-        "w-fit [--caption-size:2.5rem] [--cell-size:min(2.75rem,10.5vw)]",
-        className
-      )}
-      classNames={{
-        months: "relative flex flex-col gap-6 md:flex-row",
-        month: "flex flex-col gap-2",
-        nav: "pointer-events-none absolute inset-x-0 top-0 z-10 flex h-(--caption-size) items-center justify-between *:pointer-events-auto",
-        button_previous: navButton,
-        button_next: navButton,
-        month_caption: "flex h-(--caption-size) items-center justify-center px-12",
-        caption_label:
-          "flex items-center gap-1 text-lg font-extrabold select-none [&_svg]:size-4 [&_svg]:stroke-3 [&_svg]:text-muted-foreground",
-        dropdowns: "flex items-center justify-center gap-1.5",
-        dropdown_root:
-          "relative rounded-[calc(var(--radius)*0.5)] px-2 py-1 hover:bg-accent has-focus-visible:outline-3 has-focus-visible:outline-solid has-focus-visible:outline-ring",
-        dropdown: "absolute inset-0 cursor-pointer bg-popover text-popover-foreground opacity-0",
-        month_grid: "border-separate border-spacing-x-0 border-spacing-y-1",
-        weekday: "h-8 text-sm font-bold text-muted-foreground select-none",
-        week_number_header: "w-(--cell-size)",
-        week_number:
-          "size-(--cell-size) text-center text-sm font-bold text-muted-foreground tabular-nums",
-        day: cn(
-          "p-0 text-center",
-          "data-[range=middle]:bg-secondary data-[range=middle]:text-secondary-foreground data-[range=middle]:first:rounded-s-[calc(var(--radius)*0.75)] data-[range=middle]:last:rounded-e-[calc(var(--radius)*0.75)]",
-          "data-[range=end]:bg-linear-to-l data-[range=end]:first:bg-none data-[range=start]:bg-linear-to-r data-[range=start]:last:bg-none data-range:from-transparent data-range:from-50% data-range:to-secondary data-range:to-50% rtl:data-[range=end]:bg-linear-to-r rtl:data-[range=start]:bg-linear-to-l"
-        ),
-        outside: "opacity-45",
-        disabled: "opacity-35",
-        hidden: "invisible",
-        footer: "pt-3 text-center text-sm text-muted-foreground",
-        ...classNames,
-      }}
-      components={{ ...calendarComponents, ...components }}
-      {...props}
-    />
+    // Today depends on the clock, which Next.js wants to wait for when it prerenders.
+    <React.Suspense
+      fallback={
+        <div data-slot="calendar" className={root}>
+          <div className="h-[calc(var(--cell-size)*6+7rem)] w-[calc(var(--cell-size)*7)]" />
+        </div>
+      }
+    >
+      <DayPicker
+        // Turns the arrow keys around too.
+        dir={rtl ? "rtl" : undefined}
+        showOutsideDays={showOutsideDays}
+        // Always six rows, so the height stays the same from month to month.
+        fixedWeeks={fixedWeeks}
+        className={root}
+        classNames={{
+          months: "relative flex flex-col gap-6 md:flex-row",
+          month: "flex flex-col gap-2",
+          nav: "pointer-events-none absolute inset-x-0 top-0 z-10 flex h-(--caption-size) items-center justify-between *:pointer-events-auto",
+          button_previous: navButton,
+          button_next: navButton,
+          month_caption: "flex h-(--caption-size) items-center justify-center px-12",
+          caption_label:
+            "flex items-center gap-1 text-lg font-extrabold select-none [&_svg]:size-4 [&_svg]:stroke-3 [&_svg]:text-muted-foreground",
+          dropdowns: "flex items-center justify-center gap-1.5",
+          dropdown_root:
+            "relative rounded-[calc(var(--radius)*0.5)] px-2 py-1 hover:bg-accent has-focus-visible:outline-3 has-focus-visible:outline-solid has-focus-visible:outline-ring",
+          dropdown: "absolute inset-0 cursor-pointer bg-popover text-popover-foreground opacity-0",
+          month_grid: "border-separate border-spacing-x-0 border-spacing-y-1",
+          weekday: "h-8 text-sm font-bold text-muted-foreground select-none",
+          week_number_header: "w-(--cell-size)",
+          week_number:
+            "size-(--cell-size) text-center text-sm font-bold text-muted-foreground tabular-nums",
+          day: cn(
+            "p-0 text-center",
+            "data-[range=middle]:bg-secondary data-[range=middle]:text-secondary-foreground data-[range=middle]:first:rounded-s-[calc(var(--radius)*0.75)] data-[range=middle]:last:rounded-e-[calc(var(--radius)*0.75)]",
+            "data-[range=end]:bg-linear-to-l data-[range=end]:first:bg-none data-[range=start]:bg-linear-to-r data-[range=start]:last:bg-none data-range:from-transparent data-range:from-50% data-range:to-secondary data-range:to-50% rtl:data-[range=end]:bg-linear-to-r rtl:data-[range=start]:bg-linear-to-l"
+          ),
+          outside: "opacity-45",
+          disabled: "opacity-35",
+          hidden: "invisible",
+          footer: "pt-3 text-center text-sm text-muted-foreground",
+          ...classNames,
+        }}
+        components={{ ...calendarComponents, ...components }}
+        {...props}
+      />
+    </React.Suspense>
   )
 }
 

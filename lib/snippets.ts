@@ -10,6 +10,24 @@ export default function Page() {
   return <Button>Get started</Button>
 }`,
   },
+  font: {
+    lang: "tsx",
+    code: `import { M_PLUS_Rounded_1c } from "next/font/google"
+
+const rounded = M_PLUS_Rounded_1c({
+  variable: "--font-sans",
+  weight: ["500", "700", "800", "900"],
+  subsets: ["latin"],
+})
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={rounded.variable}>
+      <body>{children}</body>
+    </html>
+  )
+}`,
+  },
   providers: {
     lang: "tsx",
     code: `import { Toaster } from "@/components/ui/toast"

@@ -51,6 +51,9 @@ jobs:
       - name: Types
         if: ${{ !cancelled() }}
         run: npm run typecheck
+      - name: Every example prerenders
+        if: ${{ !cancelled() }}
+        run: npm run test:prerender
 
   build:
     name: Build

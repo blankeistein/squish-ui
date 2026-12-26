@@ -3,6 +3,14 @@
 Components are copied into your project, so updates do not arrive by themselves.
 [How to update](README.md#update).
 
+## 1.1.1 (2026-12-26)
+
+- Fixed: a page with a **Chart** or a **Calendar**, such as the dashboard example,
+  did not build in new Next.js projects, which turn on `cacheComponents`. If you
+  have one of these components, add it again.
+- The docs show how to add the rounded letters, and what a **Code Block** on the
+  server needs with `cacheComponents`.
+
 ## 1.1.0 (2026-12-26)
 
 15 new components, which makes 83. Names and props from 1.0.0 stay the same.

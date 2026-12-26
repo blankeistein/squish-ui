@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs" },
 }
 
-const SECTIONS = ["Before you start", "Add the theme", "Add a component", "Toasts and tooltips", "Update"]
+const SECTIONS = ["Before you start", "Add the theme", "Add a component", "The rounded letters", "Toasts and tooltips", "Update"]
 
 export default function Page() {
   return (
@@ -51,12 +51,24 @@ export default function Page() {
       </Section>
       <Section title={SECTIONS[3]}>
         <p>
+          The components use the font of your project. The one on this site is M
+          PLUS Rounded 1c, which is free. With Next.js, load it in{" "}
+          <Code>app/layout.tsx</Code> as <Code>--font-sans</Code>:
+        </p>
+        <Snippet name="font" />
+        <p>
+          In a new Next.js project all letters can turn into Times, because{" "}
+          <Code>--font-sans</Code> has no value yet. This fixes that too.
+        </p>
+      </Section>
+      <Section title={SECTIONS[4]}>
+        <p>
           These two need a wrapper around your app: <Code>Toaster</Code> and{" "}
           <Code>TooltipProvider</Code>. Skip this if you do not use them.
         </p>
         <Snippet name="providers" />
       </Section>
-      <Section title={SECTIONS[4]}>
+      <Section title={SECTIONS[5]}>
         <p>
           The code is yours, so updates do not arrive by themselves. See what is
           new in the{" "}

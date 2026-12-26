@@ -67,11 +67,14 @@ function ChartContainer({
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer
-          initialDimension={initialDimension}
-        >
-          {children}
-        </RechartsPrimitive.ResponsiveContainer>
+        {/* Recharts makes a random id, which Next.js wants to wait for when it prerenders. */}
+        <React.Suspense fallback={null}>
+          <RechartsPrimitive.ResponsiveContainer
+            initialDimension={initialDimension}
+          >
+            {children}
+          </RechartsPrimitive.ResponsiveContainer>
+        </React.Suspense>
       </div>
     </ChartContext.Provider>
   )

@@ -32,6 +32,9 @@ Then add the components you need:
 npx shadcn@latest add blankeistein/squish-ui/button
 ```
 
+The letters in the pictures are M PLUS Rounded 1c. The
+[docs](https://squish-ui-eight.vercel.app/docs) show how to add them.
+
 Each [component](https://squish-ui-eight.vercel.app/docs/components) has its own
 page with examples and props:
 

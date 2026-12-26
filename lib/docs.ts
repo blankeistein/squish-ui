@@ -306,6 +306,7 @@ export const DOCS: Record<ComponentName, Doc> = {
     notes: [
       "useHighlightedCode(code, language) colours code in the browser, also while an assistant is still writing it. Until the language has loaded, the code is plain.",
       "The list of languages is in highlighter.tsx. Add the ones you need.",
+      'With cacheComponents in Next.js, put "use cache" at the top of the component that calls highlightCode.',
       "To change a colour, set a variable such as --syntax-token-string on the CodeBlock.",
     ],
   },

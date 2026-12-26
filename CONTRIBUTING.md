@@ -65,9 +65,14 @@ npm run dev              # site on localhost:3000
 npm test
 npm run lint
 npm run typecheck
+npm run test:prerender
 npm run build
 npm run test:browser     # after the build
 ```
+
+`test:prerender` builds every example with `cacheComponents`, which new Next.js
+projects turn on. It fails when a component reads the clock or a random value
+while it renders.
 
 The browser tests press, drag and swipe in Chromium, on a computer and a phone
 screen. They also open every page to look for errors and things that do not fit.
