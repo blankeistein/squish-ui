@@ -1,0 +1,7 @@
+{
+  // Components land in projects with older settings too. No newer than this, or
+  // things such as spreading a Map stop them from building.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "target": "es5", "incremental": false },
+  "include": ["next-env.d.ts", "registry/**/*.ts", "registry/**/*.tsx"]
+}

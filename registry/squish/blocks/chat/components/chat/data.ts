@@ -181,9 +181,14 @@ export const CHATS: Chat[] = [
 export const summaryOf = ({ text, files = [] }: Message) =>
   text || (files.length > 1 ? `${files.length} files` : (files[0]?.name ?? ""))
 
+// Written as text, because older TypeScript settings refuse the u of a literal.
+const BIG_EMOJI = new RegExp(
+  "^(?:\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier}|\\u200D\\p{Extended_Pictographic})*\\s*){1,3}$",
+  "u"
+)
+
 /** Up to three emoji and nothing else are shown big. */
-export const isBigEmoji = (text: string) =>
-  /^(?:\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic})*\s*){1,3}$/u.test(text)
+export const isBigEmoji = (text: string) => BIG_EMOJI.test(text)
 
 export function sizeText(bytes: number) {
   if (bytes < 1024) return `${bytes} B`

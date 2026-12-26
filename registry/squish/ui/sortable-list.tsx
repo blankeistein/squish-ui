@@ -77,7 +77,7 @@ function SortableList({
     const row = event.currentTarget.closest<HTMLElement>("[data-slot=sortable-item]")
     if (event.button !== 0 || held.current || !list || !row) return
     // Read once: nothing changes place until you let go.
-    const rows = [...list.children] as HTMLElement[]
+    const rows = Array.from(list.children) as HTMLElement[]
     const tops = rows.map((other) => other.offsetTop)
     const heights = rows.map((other) => other.offsetHeight)
     const from = rows.indexOf(row)

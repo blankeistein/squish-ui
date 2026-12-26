@@ -13,9 +13,9 @@ function useReorder(
 
   React.useLayoutEffect(() => {
     if (held?.current) return
-    const children = [...(list.current?.children ?? [])] as HTMLElement[]
+    const children = Array.from(list.current?.children ?? []) as HTMLElement[]
     const known = children.filter((child) => last.current.has(child))
-    const before = [...last.current.keys()].filter((child) => children.includes(child as HTMLElement))
+    const before = Array.from(last.current.keys()).filter((child) => children.includes(child as HTMLElement))
     const moved = known.some((child, index) => child !== before[index])
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
