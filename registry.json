@@ -228,6 +228,22 @@
       ]
     },
     {
+      "name": "use-reorder",
+      "type": "registry:ui",
+      "title": "Use Reorder",
+      "description": "Lets rows glide to their new place when their order changes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/use-reorder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "highlighter",
       "type": "registry:ui",
       "title": "Highlighter",
@@ -358,6 +374,29 @@
       "files": [
         {
           "path": "registry/squish/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "Plays a sound, with big keys and a track to drag.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/slider",
+        "blankeistein/squish-ui/spinner",
+        "blankeistein/squish-ui/toggle"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/audio-player.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1061,6 +1100,47 @@
       ]
     },
     {
+      "name": "leaderboard",
+      "type": "registry:ui",
+      "title": "Leaderboard",
+      "description": "Who is first, second and third, and who is climbing.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/use-reorder"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/leaderboard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lesson-path",
+      "type": "registry:ui",
+      "title": "Lesson Path",
+      "description": "Levels along a winding path, one opening after another.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/pressable",
+        "blankeistein/squish-ui/progress-ring"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/lesson-path.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
@@ -1259,6 +1339,26 @@
       "files": [
         {
           "path": "registry/squish/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-ring",
+      "type": "registry:ui",
+      "title": "Progress Ring",
+      "description": "A round progress bar with room in the middle.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/progress-ring.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1552,6 +1652,26 @@
       ]
     },
     {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable List",
+      "description": "Rows you put in order by dragging them.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/use-reorder"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/sortable-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1565,6 +1685,26 @@
       "files": [
         {
           "path": "registry/squish/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Shows which step you are on, and what comes next.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/pressable"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/stepper.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1666,6 +1806,30 @@
       ]
     },
     {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "Wheels you spin to a time. On phones it is a bottom sheet.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button",
+        "blankeistein/squish-ui/drawer",
+        "blankeistein/squish-ui/popover",
+        "blankeistein/squish-ui/pressable",
+        "blankeistein/squish-ui/use-phone"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
@@ -1743,6 +1907,27 @@
       "files": [
         {
           "path": "registry/squish/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "Shows people around, one thing at a time.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/tour.tsx",
           "type": "registry:ui"
         }
       ]

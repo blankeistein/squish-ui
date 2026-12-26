@@ -42,7 +42,7 @@ export function SiteHeader() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.svg" alt="" className="size-8" />
-          Squish UI
+          <span className="whitespace-nowrap max-[22rem]:sr-only">Squish UI</span>
         </Link>
         <nav aria-label="Main" className="flex items-center font-bold max-sm:hidden">
           {LINKS.map((link) => (

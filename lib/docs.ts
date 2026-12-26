@@ -107,6 +107,23 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["AttachmentTrigger and AttachmentAction have no text of their own, so give both an aria-label with the name of the file."],
   },
+  "audio-player": {
+    text: "For lessons, podcasts and music. Drag the track to jump, change the speed, or let it repeat. When one starts, any other one stops.",
+    examples: [
+      { file: "audio-player-demo", title: "Preview" },
+      { file: "audio-player-small", title: "Small", text: "One row, for a list or a question in a lesson." },
+    ],
+    props: [
+      { on: "AudioPlayer", name: "src", type: "string", text: "The address of the sound. Everything else an audio element knows works too, such as onEnded." },
+      { on: "AudioPlayer", name: "title", type: "ReactNode", text: "What is playing." },
+      { on: "AudioPlayer", name: "description", type: "ReactNode", text: "A line below the title, such as who made it." },
+      { on: "AudioPlayer", name: "cover", type: "string | ReactNode", text: "The address of a picture, or something of your own. Without it there is a note." },
+      { on: "AudioPlayer", name: "size", type: '"default" | "sm"', initial: '"default"', text: "A card, or one row." },
+      { on: "AudioPlayer", name: "speeds", type: "number[]", initial: "[1, 1.25, 1.5, 2]", text: "What the speed key goes through." },
+      { on: "AudioPlayer", name: "skip", type: "number", initial: "10", text: "How many seconds the two keys next to play jump." },
+      { on: "AudioPlayer", name: "labels", type: "object", text: "The words screen readers say, for another language." },
+    ],
+  },
   avatar: {
     text: "Shows initials until the picture loads, and keeps showing them if it never does.",
     base: "avatar",
@@ -644,6 +661,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { file: "label-wrap", title: "Around a control", text: "Wrapped like this, you do not need htmlFor and id." },
     ],
   },
+  leaderboard: {
+    text: "A ranking for games, lessons and teams. When the order changes, the rows glide to their new place.",
+    examples: [
+      { file: "leaderboard-demo", title: "Preview", text: "Earn some points and climb." },
+      { file: "leaderboard-podium", title: "Podium", text: "For the first three. Write them from first to third, which is also how they are read out." },
+    ],
+    props: [
+      { on: "LeaderboardItem", name: "rank", type: "number", text: "The place. The first three get a medal." },
+      { on: "LeaderboardItem", name: "you", type: "boolean", initial: "false", text: "Puts an outline around your own row." },
+      { on: "LeaderboardItem", name: "change", type: "number", initial: "0", text: "How many places it went up, or down when it is below zero." },
+      { on: "LeaderboardPlace", name: "place", type: "1 | 2 | 3", text: "Which stand of the podium." },
+    ],
+    notes: ["Give each row a key that belongs to the person, not to the place, or the rows cannot glide."],
+  },
+  "lesson-path": {
+    text: "A path of levels that swings from side to side. The current level has a ring that fills up and a bubble that hops, and the ones after it are locked.",
+    examples: [
+      { file: "lesson-path-demo", title: "Preview", text: "Press the star a few times to finish the level." },
+      { file: "lesson-path-chest", title: "Icons, names and a chest", text: "A stop can be anything, such as a Reward Chest." },
+    ],
+    props: [
+      { on: "LessonPathNode", name: "state", type: '"done" | "current" | "locked"', initial: '"locked"', text: "Where you are with this level." },
+      { on: "LessonPathNode", name: "label", type: "string", text: "What screen readers call it." },
+      { on: "LessonPathNode", name: "stateLabel", type: "string", text: "What screen readers say after the name, for another language." },
+      { on: "LessonPathNode", name: "progress", type: "number", initial: "0", text: "How full the ring of the current level is, from 0 to 100." },
+      { on: "LessonPathNode", name: "hint", type: "ReactNode", text: "The bubble above the current level, such as Start." },
+    ],
+    notes: [
+      "The key passes everything on, so it can open a Popover, a Sheet or a Dialog. Add disabled if a locked level should do nothing.",
+      "The path swings by itself. To place a stop yourself, give the item a class such as [--turn:1]. Below zero is to the left.",
+    ],
+  },
   marker: {
     text: "Something that happened in a chat but that nobody said: a new day, someone who joined, or a task still going on.",
     examples: [
@@ -793,6 +842,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { file: "progress-indeterminate", title: "Unknown amount", text: "Pass null while you do not know how much is left." },
     ],
     props: [{ on: "Progress", name: "value", type: "number | null", text: "From 0 to 100." }],
+  },
+  "progress-ring": {
+    text: "The round sibling of Progress, for a goal or a score. What you put inside goes in the middle.",
+    base: "progress",
+    examples: [
+      { file: "progress-ring-demo", title: "Preview" },
+      { file: "progress-ring-sizes", title: "Sizes and colours" },
+      { file: "progress-ring-nested", title: "Several goals", text: "Put one ring inside another. Name them next to it, because colour alone is not enough." },
+      { file: "progress-ring-loading", title: "Without a value", text: "Spins while you do not know how long it takes." },
+    ],
+    props: [
+      { on: "ProgressRing", name: "value", type: "number | null", text: "How far it is. With null it spins." },
+      { on: "ProgressRing", name: "max", type: "number", initial: "100", text: "The value at which it is full." },
+      { on: "ProgressRing", name: "variant", type: '"default" | "pop" | "success" | "warning"', initial: '"default"', text: "The colour." },
+      { on: "ProgressRing", name: "thickness", type: "number", initial: "13", text: "How thick the ring is, as a percentage of its size." },
+    ],
+    notes: ["Set the size with a class such as size-20."],
   },
   questionnaire: {
     text: "Asks one question at a time, with large answers and a bar that fills up. Good for a first visit, a quiz or a short survey.",
@@ -1029,6 +1095,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ],
     notes: ["You do not need theme or richColors here. The colours come from your own theme, in light and dark."],
   },
+  "sortable-list": {
+    text: "Drag a row by its handle and the others make room. It works with a mouse, a finger and the arrow keys, and scrolls along near the edge of the screen.",
+    examples: [
+      { file: "sortable-list-demo", title: "Preview" },
+      { file: "sortable-list-rows", title: "With a switch and the handle on the right" },
+    ],
+    props: [
+      { on: "SortableList", name: "value", type: "string[]", text: "The order, as one id per row." },
+      { on: "SortableList", name: "onValueChange", type: "(value: string[]) => void", text: "Runs with the new order when you let go." },
+      { on: "SortableList", name: "hint", type: "string", text: "What screen readers say about the handles." },
+      { on: "SortableList", name: "getMovedText", type: "(label, place, count) => string", text: "What screen readers say after a move with the keyboard." },
+      { on: "SortableItem", name: "value", type: "string", text: "The id of the row. Use it as the key too." },
+      { on: "SortableItem", name: "label", type: "string", text: "What screen readers call the row." },
+    ],
+    notes: ["Escape puts the row back while you are dragging."],
+  },
   spinner: {
     text: "Three dots that hop in turn. It takes the size and colour of an icon, so it fits wherever an icon does.",
     examples: [
@@ -1036,6 +1118,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { file: "spinner-inline", title: "Inside other components" },
     ],
     notes: ["When you know how much is left, use Progress. When you know the layout, use Skeleton."],
+  },
+  stepper: {
+    text: "For something with a few steps, such as an order or signing up. A step that is done becomes a key, so people can go back to it.",
+    examples: [
+      { file: "stepper-demo", title: "Preview" },
+      { file: "stepper-vertical", title: "From top to bottom", text: "With more room for text. Without onValueChange nothing can be pressed." },
+    ],
+    props: [
+      { on: "Stepper", name: "value", type: "number", text: "The step you are on, counting from 1. One past the last means all is done." },
+      { on: "Stepper", name: "onValueChange", type: "(value: number) => void", text: "Runs when someone goes back to a step. Leave it out to only show them." },
+      { on: "Stepper", name: "orientation", type: '"horizontal" | "vertical"', initial: '"horizontal"', text: "Which way the steps go." },
+      { on: "StepperItem", name: "step", type: "number", text: "Which step it is, counting from 1." },
+      { on: "StepperItem", name: "doneLabel", type: "string", initial: '"Done"', text: "What screen readers say before a step that is done." },
+    ],
+    notes: ["From left to right, keep it to four steps with short names. Otherwise use a vertical one."],
   },
   streak: {
     text: "Shows how many days in a row someone came back. The flame flickers while the streak is alive, and goes grey when there is still something to do today.",
@@ -1096,6 +1193,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { file: "textarea-field", title: "With a character limit" },
     ],
     notes: ["To stop it growing, add a height such as h-32, or a limit such as max-h-60."],
+  },
+  "time-picker": {
+    text: "Spin the wheels, press a number or type it. On a computer it opens next to the field, and on a phone it slides up as a bottom sheet.",
+    examples: [
+      { file: "time-picker-demo", title: "Preview" },
+      { file: "time-picker-24h", title: "24 hours and other languages", text: "The language decides whether there is AM and PM. Set hour12 to decide it yourself." },
+    ],
+    props: [
+      { on: "TimePicker", name: "value", type: "string", text: "The time in 24 hours, such as 19:30. Use defaultValue to let it keep track by itself." },
+      { on: "TimePicker", name: "onValueChange", type: "(value: string) => void", text: "Runs on every change." },
+      { on: "TimePicker", name: "minuteStep", type: "number", initial: "5", text: "The minutes between two choices." },
+      { on: "TimePicker", name: "startAt", type: "string", initial: '"09:00"', text: "Where the wheels stand while there is no time yet." },
+      { on: "TimePicker", name: "locale", type: "string", initial: '"en-US"', text: "The language, such as en-GB or id." },
+      { on: "TimePicker", name: "hour12", type: "boolean", text: "With AM and PM. Follows the language if you leave it out." },
+      { on: "TimePicker", name: "title", type: "string", text: "The heading of the sheet. Uses the placeholder if you leave it out." },
+      { on: "TimePicker", name: "doneLabel", type: "string", initial: '"Done"', text: "The key that closes it." },
+      { on: "TimePicker", name: "name", type: "string", text: "Sends the time along with a form." },
+    ],
   },
   toast: {
     text: "Short messages that stack in the corner. Hover to spread them out, swipe to dismiss.",
@@ -1182,6 +1297,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { on: "TooltipProvider", name: "delay", type: "number", initial: "200", text: "How long to wait before showing, in milliseconds." },
       { on: "TooltipContent", name: "side", type: '"top" | "right" | "bottom" | "left"', initial: '"top"', text: "Where it shows. It flips when there is no room." },
     ],
+  },
+  tour: {
+    text: "Lights up one part of the page after another, with a card that tells what it is for. It scrolls to a part that is out of sight.",
+    examples: [
+      { file: "tour-demo", title: "Preview" },
+    ],
+    props: [
+      { on: "Tour", name: "steps", type: "TourStep[]", text: "What to show. Each step has a title, and may have a description, a target and a side." },
+      { on: "TourStep", name: "target", type: "string | RefObject", text: "A selector such as #streak, or a ref. Without it the card is in the middle." },
+      { on: "Tour", name: "open", type: "boolean", text: "Whether it is showing. It always starts at the first step." },
+      { on: "Tour", name: "onOpenChange", type: "(open: boolean) => void", text: "Runs when it ends, or when someone skips it." },
+      { on: "Tour", name: "onFinish", type: "() => void", text: "Runs only when someone reaches the end." },
+      { on: "Tour", name: "labels", type: "object", text: "The words on the keys: next, back, done and close." },
+    ],
+    notes: ["Keep it to four or five steps, and remember that someone has seen it, so it does not come back every time."],
   },
   trace: {
     text: "What an assistant or a long task is doing, step by step. Every step has a round badge in the colour of its status, and can hide details.",

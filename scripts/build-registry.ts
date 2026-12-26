@@ -110,6 +110,11 @@ const components = [
     summary: "Tells whether the screen is as narrow as a phone.",
   },
   {
+    name: "use-reorder",
+    title: "Use Reorder",
+    summary: "Lets rows glide to their new place when their order changes.",
+  },
+  {
     name: "highlighter",
     title: "Highlighter",
     summary: "Colours code in the browser or on the server.",
