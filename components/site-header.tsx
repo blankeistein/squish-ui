@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/squish/ui/dropdown-menu"
 
+import { SiteSearch } from "./site-search"
 import { PRESETS, useColours, useDark } from "./theme"
 
 const LINKS = [
@@ -57,7 +58,8 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2.5 pb-(--depth)">
+        <div className="ml-auto flex items-center gap-2 pb-(--depth) sm:gap-2.5">
+          <SiteSearch />
           <ColourMenu />
           <DarkButton />
           <PhoneMenu />

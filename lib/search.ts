@@ -1,0 +1,154 @@
+import { BLOCKS } from "./blocks"
+import { COMPONENTS, type ComponentName } from "./components"
+
+/**
+ * What people may call a component when they do not know our name for it, with the
+ * most common name first.
+ */
+const ALSO: Partial<Record<ComponentName, string>> = {
+  accordion: "faq questions expand",
+  alert: "banner callout notice warning error",
+  "alert-dialog": "confirm confirmation modal",
+  attachment: "upload file image",
+  avatar: "profile picture user photo",
+  badge: "tag chip pill status",
+  breadcrumb: "path",
+  bubble: "chat message",
+  "button-group": "split button",
+  card: "panel box tile",
+  carousel: "slider slideshow gallery swiper",
+  chart: "graph bar line pie donut",
+  checkbox: "tick check",
+  "code-block": "snippet syntax highlight",
+  collapsible: "expand show more disclosure",
+  combobox: "autocomplete typeahead search select multiselect tags",
+  command: "palette search cmdk spotlight",
+  "context-menu": "right click long press",
+  "data-table": "datagrid sort filter",
+  "date-picker": "calendar day range",
+  dialog: "modal popup lightbox",
+  direction: "rtl right to left",
+  drawer: "bottom sheet",
+  "dropdown-menu": "actions options kebab",
+  empty: "no results placeholder",
+  field: "form label error validation",
+  "hover-card": "preview",
+  input: "text field textbox form",
+  "input-group": "search field icon prefix suffix",
+  "input-otp": "pin code verification one time password",
+  item: "list row",
+  kbd: "keyboard shortcut key",
+  "message-scroller": "chat list",
+  "native-select": "dropdown",
+  "navigation-menu": "navbar header mega menu",
+  popover: "popup",
+  progress: "loading bar",
+  questionnaire: "survey onboarding wizard steps quiz",
+  "radio-card": "choice options plan",
+  "radio-group": "radio button choice",
+  resizable: "split pane splitter",
+  "scroll-area": "scrollbar",
+  select: "dropdown picker listbox",
+  separator: "divider line",
+  sheet: "side panel offcanvas",
+  sidebar: "navigation drawer menu",
+  skeleton: "loading placeholder shimmer",
+  slider: "range",
+  sonner: "toast notification",
+  spinner: "loading loader",
+  switch: "toggle on off",
+  table: "grid rows",
+  tabs: "segmented control",
+  textarea: "multiline text field",
+  toast: "notification snackbar message",
+  toggle: "button on off pressed",
+  "toggle-group": "segmented control toolbar",
+  tooltip: "hint",
+  trace: "steps timeline",
+  typography: "heading text prose font",
+}
+
+export type SearchEntry = {
+  kind: "Pages" | "Examples" | "Components"
+  title: string
+  href: string
+  summary: string
+  /** Other names. They are not shown. */
+  also?: string
+}
+
+export const SEARCH_KINDS = ["Pages", "Examples", "Components"] as const
+
+export const SEARCH: SearchEntry[] = [
+  { kind: "Pages", title: "Installation", href: "/docs", summary: "Add Squish UI to your project.", also: "install setup start get started introduction docs cli shadcn update" },
+  { kind: "Pages", title: "Theming", href: "/docs/theming", summary: "Your own colours, depth and roundness.", also: "colours colors palette dark mode css variables tokens radius" },
+  { kind: "Pages", title: "All components", href: "/docs/components", summary: "Everything on one page.", also: "list overview" },
+  { kind: "Pages", title: "Playground", href: "/", summary: "Make a theme from one colour.", also: "home palette generator seed colours colors" },
+  { kind: "Pages", title: "All examples", href: "/examples", summary: "Whole pages to build on.", also: "blocks templates" },
+  ...BLOCKS.map(({ name, title, summary }) => ({
+    kind: "Examples" as const,
+    title: `${title} example`,
+    href: `/examples/${name}`,
+    summary,
+    also: "block page template",
+  })),
+  ...COMPONENTS.map(({ name, title, group, summary }) => ({
+    kind: "Components" as const,
+    title,
+    href: `/docs/components/${name}`,
+    summary,
+    also: `${ALSO[name] ?? ""} ${group}`,
+  })),
+]
+
+const words = (text: string): string[] => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+
+/** Whether `a` becomes `b` with one letter changed, added, left out or swapped. */
+function almost(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false
+  let start = 0
+  while (start < a.length && a[start] === b[start]) start++
+  let end = 0
+  while (end < Math.min(a.length, b.length) - start && a.at(-1 - end) === b.at(-1 - end)) end++
+  const left = a.slice(start, a.length - end)
+  const right = b.slice(start, b.length - end)
+  return (
+    (left.length <= 1 && right.length <= 1) ||
+    (left.length === 2 && left === right[1] + right[0])
+  )
+}
+
+/**
+ * How well something fits what was typed, from 0 to 1. Every word that was typed
+ * has to fit somewhere, and a title counts for more than the rest.
+ */
+export function searchScore(entry: SearchEntry, typed: string): number {
+  const wanted = words(typed)
+  if (!wanted.length) return typed.trim() ? 0 : 1
+  const title = words(entry.title)
+  const joined = title.join("")
+  const query = wanted.join("")
+  // "datepicker" and "date-picker" are both the Date Picker.
+  if (joined === query) return 1
+  if (joined.startsWith(query)) return 0.9
+
+  const also = words(entry.also ?? "")
+  const summary = words(entry.summary)
+  const fit = (word: string): number => {
+    const starts = (all: string[]) => all.some((other) => other.startsWith(word))
+    if (title.includes(word)) return 0.8
+    if (starts(title)) return 0.7
+    if (also[0] === word) return 0.6
+    if (also.includes(word)) return 0.5
+    if (starts(also)) return 0.4
+    if (starts(summary)) return 0.2
+    // You may still be typing, so it can be the start of a word too.
+    const typo = title.some((other) =>
+      [0, 1].some((more) => almost(word, other.slice(0, word.length + more)))
+    )
+    return word.length > 3 && typo ? 0.1 : 0
+  }
+  const scores = wanted.map(fit)
+  if (scores.includes(0)) return 0
+  return scores.reduce((sum, score) => sum + score) / scores.length
+}

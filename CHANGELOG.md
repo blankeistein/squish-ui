@@ -10,6 +10,7 @@ Components are copied into your project, so updates do not arrive by themselves.
   bright colour, and the new `--off` is the old one, for a switch that is off.
   Copy your theme again to get both.
 - New: `RadioCardIcon`, for an icon next to the title of a Radio Card.
+- The website has a search, with Ctrl+K or a slash.
 
 ## 1.0.0 (2026-12-25)
 
