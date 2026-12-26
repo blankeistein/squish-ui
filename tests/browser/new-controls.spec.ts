@@ -79,7 +79,7 @@ test("a chest opens once, and tells what is inside", async ({ page }) => {
   await expect(chest).toHaveAttribute("aria-expanded", "false")
   await chest.click()
   await expect(chest).toHaveAttribute("aria-expanded", "true")
-  await expect(example.getByRole("status")).toContainText("+50 cookies")
+  await expect(example.getByRole("status")).toContainText("+50 gems")
   // The confetti cleans up after itself.
   const confetti = page.locator("[data-slot=confetti]")
   await expect(confetti).toHaveCount(1)

@@ -860,14 +860,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     text: "It wiggles until someone presses it. Then the lid springs open, and out comes whatever you put inside, with confetti.",
     examples: [
       { file: "reward-chest-demo", title: "Preview" },
+      { file: "reward-chest-gift", title: "A gift", text: "The same, wrapped as a present." },
       { file: "reward-chest-locked", title: "Still locked", text: "A disabled chest is grey and sits still, until it is earned." },
     ],
     props: [
       { on: "RewardChest", name: "children", type: "ReactNode", text: "What is inside. Screen readers read it out when it opens." },
+      { on: "RewardChest", name: "look", type: '"chest" | "gift"', initial: '"chest"', text: "A treasure chest, or a present with a bow." },
       { on: "RewardChest", name: "open", type: "boolean", text: "Set it yourself to remember an opened chest, or to close it again." },
       { on: "RewardChest", name: "onOpenChange", type: "(open: boolean) => void", text: "Called when someone opens it." },
       { on: "RewardChest", name: "celebrate", type: "boolean", initial: "true", text: "Throws confetti when it opens." },
       { on: "RewardChest", name: "disabled", type: "boolean", initial: "false", text: "Keeps it locked." },
+      { on: "RewardChestIcon", name: "children", type: "ReactNode", text: "An icon, shown on a coin above the reward. Colour it with a class." },
     ],
   },
   "scroll-area": {
