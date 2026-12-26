@@ -135,6 +135,31 @@
             "translate": "0 -90%"
           }
         },
+        "@keyframes squish-flicker": {
+          "0%, 100%": {
+            "scale": "1 1",
+            "rotate": "-1.5deg"
+          },
+          "30%": {
+            "scale": "0.96 1.06",
+            "rotate": "1.5deg"
+          },
+          "60%": {
+            "scale": "1.04 0.95",
+            "rotate": "0deg"
+          }
+        },
+        "@keyframes squish-wiggle": {
+          "0%, 72%, 100%": {
+            "rotate": "0deg"
+          },
+          "76%, 84%, 92%": {
+            "rotate": "-4deg"
+          },
+          "80%, 88%, 96%": {
+            "rotate": "4deg"
+          }
+        },
         "@utility squish-edge": {
           "box-shadow": "0 var(--depth) 0 0 var(--edge)"
         },
@@ -647,6 +672,22 @@
       ]
     },
     {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "Paper in the colours of your theme, for a big moment.",
+      "dependencies": [],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/confetti.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
@@ -830,6 +871,28 @@
       "files": [
         {
           "path": "registry/squish/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "A big key to press, or to drop your files on.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/attachment",
+        "blankeistein/squish-ui/pressable",
+        "blankeistein/squish-ui/progress"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/file-upload.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1091,6 +1154,28 @@
       ]
     },
     {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "A number with a minus and a plus key. Hold to go faster.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/button"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
@@ -1215,6 +1300,25 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars to press, or to slide over with your thumb.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
@@ -1229,6 +1333,26 @@
       "files": [
         {
           "path": "registry/squish/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reward-chest",
+      "type": "registry:ui",
+      "title": "Reward Chest",
+      "description": "A chest that springs open, with a surprise inside.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme",
+        "blankeistein/squish-ui/confetti",
+        "blankeistein/squish-ui/pressable"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/reward-chest.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1414,6 +1538,25 @@
       "files": [
         {
           "path": "registry/squish/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "streak",
+      "type": "registry:ui",
+      "title": "Streak",
+      "description": "A flame that burns for every day in a row.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "blankeistein/squish-ui/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/squish/ui/streak.tsx",
           "type": "registry:ui"
         }
       ]

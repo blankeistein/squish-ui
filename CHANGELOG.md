@@ -9,6 +9,9 @@ Components are copied into your project, so updates do not arrive by themselves.
   What you choose is outlined in your main colour. For this, `--input` is now a
   bright colour, and the new `--off` is the old one, for a switch that is off.
   Copy your theme again to get both.
+- **Six new components:** Number Field, Rating, File Upload, Streak, Reward Chest
+  and Confetti. The flame and the chest move with two new animations in the
+  theme, which the CLI adds for you.
 - New: `RadioCardIcon`, for an icon next to the title of a Radio Card.
 - The website has a search, with Ctrl+K or a slash. It knows English and
   Indonesian words.

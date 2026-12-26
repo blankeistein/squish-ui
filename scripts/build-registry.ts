@@ -31,6 +31,16 @@ const css: Css = {
     "0%, 60%, 100%": { translate: "0 0" },
     "30%": { translate: "0 -90%" },
   },
+  "@keyframes squish-flicker": {
+    "0%, 100%": { scale: "1 1", rotate: "-1.5deg" },
+    "30%": { scale: "0.96 1.06", rotate: "1.5deg" },
+    "60%": { scale: "1.04 0.95", rotate: "0deg" },
+  },
+  "@keyframes squish-wiggle": {
+    "0%, 72%, 100%": { rotate: "0deg" },
+    "76%, 84%, 92%": { rotate: "-4deg" },
+    "80%, 88%, 96%": { rotate: "4deg" },
+  },
   "@utility squish-edge": {
     "box-shadow": "0 var(--depth) 0 0 var(--edge)",
   },

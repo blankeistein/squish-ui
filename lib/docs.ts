@@ -341,6 +341,18 @@ export const DOCS: Record<ComponentName, Doc> = {
     ],
     notes: ["The searching is done by cmdk, which installs along with it. To pick a value in a form, use Combobox."],
   },
+  confetti: {
+    text: "Call confetti() when something good happens. It is thrown from the element you pass, in the colours of your theme, and never gets in the way of a press.",
+    examples: [
+      { file: "confetti-demo", title: "Preview" },
+      { file: "confetti-point", title: "More, from anywhere", text: "Without an element it comes from the middle of the screen. You can also pass a point." },
+    ],
+    props: [
+      { on: "confetti", name: "from", type: "Element | { x, y }", text: "Where it comes from, on the screen." },
+      { on: "confetti", name: "count", type: "number", initial: "80", text: "How many pieces. It goes in the second argument, as { count }." },
+    ],
+    notes: ["People who asked their device for less motion get no confetti, so also say the good news in words."],
+  },
   "context-menu": {
     text: "Actions for one thing, right where you click it. Opens with a right-click, or by pressing and holding on a phone.",
     base: "context-menu",
@@ -495,6 +507,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { on: "FieldError", name: "errors", type: "{ message?: string }[]", text: "Messages from a form library. Repeats are shown once." },
     ],
     notes: ["Connect the parts yourself: htmlFor on the label, id on the control, and aria-describedby for help and errors."],
+  },
+  "file-upload": {
+    text: "Press it to pick files, or drop them on it. It checks the type and size, then hands you the files. The upload itself is up to you, and each file shows how far along it is.",
+    examples: [
+      { file: "file-upload-demo", title: "Preview", text: "Files over 5 MB are turned down. Nothing leaves your browser here, the upload is only played." },
+      { file: "file-upload-photo", title: "One photo", text: "Without multiple, a new file replaces the one before it." },
+    ],
+    props: [
+      { on: "FileUpload", name: "onFiles", type: "(files: File[]) => void", text: "Gets the files that fit." },
+      { on: "FileUpload", name: "onReject", type: "(rejected: RejectedFile[]) => void", text: 'Gets the others, each with a reason: "type", "size" or "count".' },
+      { on: "FileUpload", name: "accept", type: "string", text: "What fits, such as image/*,.pdf. Dropped files are checked too." },
+      { on: "FileUpload", name: "maxSize", type: "number", text: "The largest file that fits, in bytes." },
+      { on: "FileUpload", name: "multiple", type: "boolean", initial: "false", text: "Takes more than one file at a time." },
+      { on: "FileUploadItem", name: "file", type: "File", text: "Shows its name and size, and a preview when it is a picture." },
+      { on: "FileUploadItem", name: "progress", type: "number", text: "From 0 to 100. Leave it out before and after the upload." },
+      { on: "FileUploadItem", name: "error", type: "ReactNode", text: "What went wrong. It turns the file red." },
+      { on: "FileUploadItem", name: "onRemove", type: "() => void", text: "Adds a cross to remove the file." },
+    ],
+    notes: ["People can change what a browser sends, so check the type and size on your server as well."],
   },
   "hover-card": {
     text: "Shows a bit of what is behind a link, so people can decide whether to follow it. Opens when the mouse rests on the link.",
@@ -681,6 +712,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ],
     notes: ["For the menu of an app, use Sidebar. It also becomes a drawer on phones."],
   },
+  "number-field": {
+    text: "For amounts that are easier to press than to type. Hold a key and the number runs. You can type in the middle too, or use the arrow keys.",
+    base: "number-field",
+    examples: [
+      { file: "number-field-demo", title: "Preview", text: "At its lowest and highest number, a key switches itself off." },
+      { file: "number-field-format", title: "Money and steps", text: "The format takes the options of Intl.NumberFormat." },
+      { file: "number-field-sizes", title: "Sizes and quieter keys" },
+    ],
+    props: [
+      { on: "NumberField", name: "value", type: "number | null", text: "Null while it is empty." },
+      { on: "NumberField", name: "onValueChange", type: "(value) => void", text: "Called with each new number." },
+      { on: "NumberField", name: "min, max, step", type: "number", initial: "none, none, 1", text: "The limits, and how far one press goes." },
+      { on: "NumberField", name: "format", type: "Intl.NumberFormatOptions", text: "How the number is written, such as money or a percentage." },
+      size("NumberField", '"sm" | "default" | "lg"'),
+      { on: "NumberField", name: "variant", type: "Button variant", initial: '"default"', text: "The look of the two keys." },
+      { on: "NumberField", name: "decreaseLabel, increaseLabel", type: "string", initial: '"Decrease", "Increase"', text: "What screen readers call the keys." },
+    ],
+  },
   pagination: {
     text: "A row of keys, one per page. The current page takes your theme colour. On phones the keys get smaller and Previous and Next lose their text.",
     examples: [
@@ -768,6 +817,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ],
     notes: ["Arrow keys move the choice, so the group is one Tab stop."],
   },
+  rating: {
+    text: "Press a star, or slide over them until it feels right. The star under your finger drops, and the new ones pop up.",
+    examples: [
+      { file: "rating-demo", title: "Preview" },
+      { file: "rating-half", title: "Halves", text: "Set step to 0.5." },
+      { file: "rating-read-only", title: "Just to show", text: "With readOnly it can show any part of a star, and lies flat." },
+      { file: "rating-hearts", title: "Hearts, and sizes" },
+    ],
+    props: [
+      { on: "Rating", name: "value", type: "number", text: "How many stars. 0 is none." },
+      { on: "Rating", name: "onValueChange", type: "(value: number) => void", text: "Called with each new value, also while sliding." },
+      { on: "Rating", name: "max", type: "number", initial: "5", text: "How many stars there are." },
+      { on: "Rating", name: "step", type: "number", initial: "1", text: "Use 0.5 for halves." },
+      { on: "Rating", name: "icon", type: '"star" | "heart"', initial: '"star"', text: "The shape. Hearts are red." },
+      size("Rating", '"sm" | "default" | "lg"'),
+      { on: "Rating", name: "readOnly", type: "boolean", initial: "false", text: "Only shows the value." },
+      { on: "Rating", name: "getValueText", type: "(value, max) => string", initial: '"3 of 5"', text: "What a screen reader says for a value." },
+    ],
+    notes: ["To take a rating back, slide past the first star or press the Home key."],
+  },
   resizable: {
     text: "Panels side by side or on top of each other, with a line between them that you can drag. The grip lights up while you hold it. The arrow keys work too.",
     examples: [
@@ -785,6 +854,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "It fills its parent, so the parent needs a height.",
       "Give each ResizableHandle an aria-label that says what it resizes.",
       "It is built on react-resizable-panels. Its documentation has all the props, and shows how to remember the sizes.",
+    ],
+  },
+  "reward-chest": {
+    text: "It wiggles until someone presses it. Then the lid springs open, and out comes whatever you put inside, with confetti.",
+    examples: [
+      { file: "reward-chest-demo", title: "Preview" },
+      { file: "reward-chest-locked", title: "Still locked", text: "A disabled chest is grey and sits still, until it is earned." },
+    ],
+    props: [
+      { on: "RewardChest", name: "children", type: "ReactNode", text: "What is inside. Screen readers read it out when it opens." },
+      { on: "RewardChest", name: "open", type: "boolean", text: "Set it yourself to remember an opened chest, or to close it again." },
+      { on: "RewardChest", name: "onOpenChange", type: "(open: boolean) => void", text: "Called when someone opens it." },
+      { on: "RewardChest", name: "celebrate", type: "boolean", initial: "true", text: "Throws confetti when it opens." },
+      { on: "RewardChest", name: "disabled", type: "boolean", initial: "false", text: "Keeps it locked." },
     ],
   },
   "scroll-area": {
@@ -926,6 +1009,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       { file: "spinner-inline", title: "Inside other components" },
     ],
     notes: ["When you know how much is left, use Progress. When you know the layout, use Skeleton."],
+  },
+  streak: {
+    text: "Shows how many days in a row someone came back. The flame flickers while the streak is alive, and goes grey when there is still something to do today.",
+    examples: [
+      { file: "streak-demo", title: "Preview", text: "Press the button and today is added." },
+      { file: "streak-frozen", title: "Missed and frozen days" },
+      { file: "streak-small", title: "Small, for a header" },
+    ],
+    props: [
+      { on: "StreakFlame", name: "lit", type: "boolean", initial: "true", text: "Whether it burns. Set the size with a class such as h-8." },
+      { on: "StreakDay", name: "state", type: '"done" | "frozen" | "missed" | "upcoming"', initial: '"upcoming"', text: "What happened that day." },
+      { on: "StreakDay", name: "today", type: "boolean", initial: "false", text: "Puts a ring around it." },
+      { on: "StreakDay", name: "label", type: "string", text: "What screen readers say, such as Monday, done." },
+    ],
   },
   switch: {
     text: "The thumb is a tiny keycap that stretches towards the other side while you hold it. For settings that apply right away.",
