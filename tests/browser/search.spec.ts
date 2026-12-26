@@ -8,6 +8,8 @@ test("the search finds a component and goes there", async ({ page }) => {
   await expect(input).toBeFocused()
   await expect(dialog).toBeInViewport({ ratio: 1 })
 
+  await input.fill("tombol")
+  await expect(dialog.getByRole("option").first()).toContainText("Button")
   await input.fill("snackbar")
   await expect(dialog.getByRole("option").first()).toContainText("Toast")
   await input.press("Enter")

@@ -68,36 +68,114 @@ const ALSO: Partial<Record<ComponentName, string>> = {
   typography: "heading text prose font",
 }
 
+/** The same in Indonesian. */
+const INDONESIAN: Record<ComponentName, string> = {
+  accordion: "lipat buka tutup pertanyaan tanya jawab",
+  alert: "peringatan pemberitahuan pesan kesalahan",
+  "alert-dialog": "konfirmasi yakin hapus persetujuan",
+  "aspect-ratio": "rasio ukuran gambar video",
+  attachment: "lampiran berkas unggah foto",
+  avatar: "foto profil pengguna wajah",
+  badge: "lencana label tanda status",
+  breadcrumb: "jejak lokasi halaman",
+  bubble: "gelembung balon obrolan percakapan",
+  button: "tombol tekan klik",
+  "button-group": "grup kelompok tombol",
+  calendar: "kalender tanggal bulan hari",
+  card: "kartu kotak panel",
+  carousel: "geser galeri gambar korsel",
+  chart: "grafik diagram bagan statistik",
+  checkbox: "centang kotak pilihan",
+  "code-block": "kode program salin",
+  collapsible: "lipat buka tutup sembunyikan",
+  combobox: "pencarian cari pilih daftar",
+  command: "perintah pencarian cari",
+  "context-menu": "klik kanan menu",
+  "data-table": "data tabel urutkan saring",
+  "date-picker": "tanggal pilih kalender",
+  dialog: "jendela dialog muncul",
+  direction: "arah kanan kiri arab",
+  drawer: "laci panel bawah geser",
+  "dropdown-menu": "menu pilihan tarik turun",
+  empty: "kosong tidak ada data",
+  field: "kolom isian formulir label kesalahan",
+  "hover-card": "pratinjau kartu arahkan",
+  input: "isian masukan kolom teks formulir",
+  "input-group": "grup isian ikon pencarian",
+  "input-otp": "kode verifikasi sandi pin",
+  item: "baris daftar",
+  kbd: "pintasan papan tombol keyboard",
+  label: "nama keterangan formulir",
+  marker: "penanda pembatas tanggal obrolan",
+  menubar: "bilah menu",
+  message: "pesan obrolan percakapan",
+  "message-scroller": "gulir pesan obrolan",
+  "native-select": "pilihan pilih bawaan hp",
+  "navigation-menu": "navigasi menu situs",
+  pagination: "halaman nomor berikutnya sebelumnya",
+  popover: "munculan kartu kecil",
+  progress: "kemajuan proses persen bilah",
+  questionnaire: "kuesioner survei kuis pertanyaan",
+  "radio-card": "pilihan kartu pilih satu",
+  "radio-group": "pilihan pilih satu",
+  resizable: "ukuran ubah panel geser",
+  "scroll-area": "gulir area",
+  select: "pilih pilihan daftar",
+  separator: "pemisah garis pembatas",
+  sheet: "lembar panel samping",
+  sidebar: "samping bilah menu navigasi",
+  skeleton: "kerangka memuat tunggu",
+  slider: "geser penggeser rentang volume",
+  sonner: "notifikasi pemberitahuan",
+  spinner: "memuat tunggu putar",
+  switch: "sakelar saklar nyala mati hidup",
+  table: "tabel baris kolom",
+  tabs: "tab pindah bagian",
+  textarea: "paragraf area teks panjang isian",
+  toast: "notifikasi pemberitahuan pesan singkat",
+  toggle: "sakelar nyala mati aktif",
+  "toggle-group": "grup pilihan tombol aktif",
+  tooltip: "petunjuk keterangan bantuan",
+  trace: "langkah tahapan proses",
+  typography: "tulisan huruf judul teks tipografi",
+}
+
+const BLOCKS_INDONESIAN: Record<(typeof BLOCKS)[number]["name"], string> = {
+  dashboard: "dasbor toko roti pesanan penjualan",
+  quiz: "kuis pertanyaan belajar",
+  chat: "obrolan percakapan pesan",
+}
+
 export type SearchEntry = {
   kind: "Pages" | "Examples" | "Components"
   title: string
   href: string
   summary: string
-  /** Other names. They are not shown. */
-  also?: string
+  /** Other names, one text for each language. They are not shown. */
+  also: string[]
 }
 
 export const SEARCH_KINDS = ["Pages", "Examples", "Components"] as const
 
 export const SEARCH: SearchEntry[] = [
-  { kind: "Pages", title: "Installation", href: "/docs", summary: "Add Squish UI to your project.", also: "install setup start get started introduction docs cli shadcn update" },
-  { kind: "Pages", title: "Theming", href: "/docs/theming", summary: "Your own colours, depth and roundness.", also: "colours colors palette dark mode css variables tokens radius" },
-  { kind: "Pages", title: "All components", href: "/docs/components", summary: "Everything on one page.", also: "list overview" },
-  { kind: "Pages", title: "Playground", href: "/", summary: "Make a theme from one colour.", also: "home palette generator seed colours colors" },
-  { kind: "Pages", title: "All examples", href: "/examples", summary: "Whole pages to build on.", also: "blocks templates" },
+  { kind: "Pages", title: "Installation", href: "/docs", summary: "Add Squish UI to your project.", also: ["install setup start get started introduction docs cli shadcn update", "pasang instalasi mulai cara memasang dokumentasi perbarui"] },
+  { kind: "Pages", title: "Theming", href: "/docs/theming", summary: "Your own colours, depth and roundness.", also: ["colours colors palette dark mode css variables tokens radius", "tema warna mode gelap terang"] },
+  { kind: "Pages", title: "All components", href: "/docs/components", summary: "Everything on one page.", also: ["list overview", "semua komponen daftar"] },
+  { kind: "Pages", title: "Playground", href: "/", summary: "Make a theme from one colour.", also: ["home palette generator seed colours colors", "beranda coba warna tema"] },
+  { kind: "Pages", title: "All examples", href: "/examples", summary: "Whole pages to build on.", also: ["blocks templates", "contoh semua templat halaman"] },
   ...BLOCKS.map(({ name, title, summary }) => ({
     kind: "Examples" as const,
     title: `${title} example`,
     href: `/examples/${name}`,
     summary,
-    also: "block page template",
+    also: ["block page template", `${BLOCKS_INDONESIAN[name]} contoh halaman`],
   })),
   ...COMPONENTS.map(({ name, title, group, summary }) => ({
     kind: "Components" as const,
     title,
     href: `/docs/components/${name}`,
     summary,
-    also: `${ALSO[name] ?? ""} ${group}`,
+    also: [`${ALSO[name] ?? ""} ${group}`, INDONESIAN[name]],
   })),
 ]
 
@@ -132,13 +210,14 @@ export function searchScore(entry: SearchEntry, typed: string): number {
   if (joined === query) return 1
   if (joined.startsWith(query)) return 0.9
 
-  const also = words(entry.also ?? "")
+  const names = entry.also.map(words)
+  const also = names.flat()
   const summary = words(entry.summary)
   const fit = (word: string): number => {
     const starts = (all: string[]) => all.some((other) => other.startsWith(word))
     if (title.includes(word)) return 0.8
     if (starts(title)) return 0.7
-    if (also[0] === word) return 0.6
+    if (names.some(([first]) => first === word)) return 0.6
     if (also.includes(word)) return 0.5
     if (starts(also)) return 0.4
     if (starts(summary)) return 0.2

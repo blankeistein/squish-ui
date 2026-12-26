@@ -33,9 +33,34 @@ test("finds things however you write or call them", () => {
   }
 })
 
+test("knows Indonesian too", () => {
+  for (const [typed, title] of [
+    ["tombol", "Button"],
+    ["kalender", "Calendar"],
+    ["kartu", "Card"],
+    ["centang", "Checkbox"],
+    ["tanggal", "Date Picker"],
+    ["grafik", "Chart"],
+    ["tabel", "Table"],
+    ["pilih tanggal", "Date Picker"],
+    ["foto profil", "Avatar"],
+    ["konfirmasi", "Alert Dialog"],
+    ["notifikasi", "Toast"],
+    ["sakelar", "Switch"],
+    ["pilih", "Select"],
+    ["obrolan", "Chat example"],
+    ["mode gelap", "Theming"],
+    ["pasang", "Installation"],
+    ["kuis", "Quiz example"],
+  ] as const) {
+    assert.ok(search(typed).slice(0, 2).includes(title), `${typed}: ${search(typed).slice(0, 5)}`)
+  }
+})
+
 test("puts the most common meaning first", () => {
   assert.equal(search("modal")[0], "Dialog")
   assert.equal(search("notification")[0], "Toast")
+  assert.equal(search("tabel")[0], "Table")
 })
 
 test("forgives a typing mistake", () => {
